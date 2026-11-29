@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Host Grotesk';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/hostgrotesk/v5/co3BmWBnlCJ3U42vbbfdwMjZpFjm.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'Kalnia';
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/kalnia/v6/11hdGpPCwUbbYwZZP0RBuDY62BQZhjvO4N8XQQ.woff2) format('woff2');
+}
+
+@layer tokens, base, atoms, layout, sections, scenes;
+
+@layer tokens {
+  :root {
+    --color-1: #101D2B; /* Midnight Navy — primary dark ground */
+    --color-2: #F3EDE0; /* Warm Ivory — light ground & type on dark */
+    --color-3: #192A3D; /* Deep Lab Navy — secondary dark surface */
+    --color-4: #243B53; /* Steel Navy — hero gradient base */
+    --color-5: #FFFFFF; /* Technical White */
+    --color-6: #5C5349; /* Caption on light */
+    --color-7: #9FB0C2; /* Caption on dark */
+    --color-8: #A86C3B; /* Copper — thread lines, rings, craftsmanship */
+    --color-cyan: #00A6C7; /* Electric Cyan — engineering telemetry & interactive accent */
+    --font-kalnia: "Kalnia", Georgia, serif;
+    --font-host-grotesk: "Host Grotesk", system-ui, sans-serif;
+    --font-1: var(--font-kalnia);
+    --font-2: var(--font-host-grotesk);
+    --radius-1: 8px;
+    --radius-2: 4px;
+    --radius-3: 999px 999px 0 0;
+    --shadow-1: 0 24px 60px -24px color-mix(in srgb, var(--color-1) 75%, transparent);
+    --space-1: clamp(16px, 4vw, 56px);
+  }
+}
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background: var(--color-1);
+    color: var(--color-2);
+    font-family: var(--font-2);
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 3px;
+  }
+}
+
+@layer atoms {
+  .z-display {
+    font-family: var(--font-1);
+    font-size: clamp(44px, 6.8vw, 108px);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.025em;
+  }
+  .z-headline-md {
+    font-family: var(--font-1);
+    font-size: clamp(24px, 2.4vw, 34px);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+  .z-tagline {
+    font-family: var(--font-1);
+    font-size: clamp(19px, 1.8vw, 24px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .z-body {
+    font-family: var(--font-2);
+    font-size: clamp(15px, 0.35vw + 13.6px, 17px);
+    font-weight: 400;
+    line-height: 1.55;
+  }
+  .z-label {
+    font-family: var(--font-2);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+  }
+  .z-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-2);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    padding: 4px 12px;
+  }
+
+  /* Preserved template corner-dot primary & secondary buttons */
+  .z-btn-primary,
+  .z-btn-secondary {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 54px;
+    min-width: 196px;
+    padding: 10px 14px 12px 14px;
+    border-radius: var(--radius-2);
+    font-family: var(--font-2);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: left;
+    overflow: hidden;
+    cursor: pointer;
+    transition: color 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease;
+  }
+  .z-btn-primary {
+    background: var(--color-5);
+    color: var(--color-1);
+    border: 1px solid var(--color-5);
+  }
+  .z-btn-secondary {
+    background: var(--color-1);
+    color: var(--color-2);
+    border: 1px solid var(--color-1);
+  }
+  .z-btn-primary .z-btn-dot,
+  .z-btn-secondary .z-btn-dot {
+    align-self: flex-end;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 0;
+  }
+  .z-btn-primary .z-btn-dot {
+    background: var(--color-1);
+  }
+  .z-btn-secondary .z-btn-dot {
+    background: var(--color-2);
+  }
+  .z-btn-primary span,
+  .z-btn-secondary span {
+    position: relative;
+    z-index: 1;
+  }
+  .z-btn-primary:hover .z-btn-dot,
+  .z-btn-secondary:hover .z-btn-dot {
+    transform: scale(64);
+  }
+  .z-btn-primary:hover {
+    color: var(--color-2);
+  }
+  .z-btn-secondary:hover {
+    color: var(--color-1);
+  }
+
+  .z-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 6px 15px;
+    border-radius: var(--radius-2);
+    background: color-mix(in srgb, var(--color-2) 12%, transparent);
+    color: var(--color-2);
+    font-family: var(--font-2);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: background-color 0.22s ease, color 0.22s ease;
+  }
+  .z-nav-pill:hover {
+    background: var(--color-2);
+    color: var(--color-1);
+  }
+
+  .z-arch {
+    border-radius: var(--radius-3);
+    overflow: hidden;
+  }
+
+  .z-gutter {
+    padding-left: var(--space-1);
+    padding-right: var(--space-1);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .z-btn-primary .z-btn-dot,
+  .z-btn-secondary .z-btn-dot {
+    transition: none;
+  }
+}
