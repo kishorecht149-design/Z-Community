@@ -375,6 +375,42 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @keyframes op-bob { from { transform: translateY(-20px) rotate(-10deg); } to { transform: translateY(20px) rotate(12deg); } }
 @keyframes op-bob-2 { from { transform: translate(-14px, 16px) rotate(8deg); } to { transform: translate(14px, -16px) rotate(-14deg); } }
 }
+
+/* Transplanted Hardware Supply flying component-tile hero */
+#opening { --opening-kx: 1.55; --opening-ky: 1; --opening-size: 1; }
+#opening .opening__stage { position: relative; z-index: 3; height: 100svh; min-height: 620px; overflow: clip; display: grid; place-items: center; background: var(--color-1); }
+#opening .opening__space { position: absolute; inset: 0; perspective: 800px; perspective-origin: 50% 50%; pointer-events: none; }
+#opening .opening__field { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+#opening .opening__star { position: absolute; left: 0; top: 0; width: calc(var(--w) * var(--opening-size)); height: calc(var(--h) * var(--opening-size)); margin: calc(var(--h) * var(--opening-size) / -2) 0 0 calc(var(--w) * var(--opening-size) / -2); transform: translate3d(calc(var(--x) * var(--opening-kx)), calc(var(--y) * var(--opening-ky)), calc(-2400px + 2933px * var(--phase))); opacity: clamp(0, calc(var(--phase) * 2.6 - 1), 1); backface-visibility: hidden; }
+#opening .opening__star .m-tile { display: block; position: relative; overflow: hidden; width: 100%; height: 100%; border: 2px solid var(--color-2); border-radius: 6px; background: color-mix(in oklab, var(--layout-tone, var(--color-3)) 65%, var(--color-9)); }
+#opening .opening__star .m-tile__img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+#opening [data-tone="1"] { --layout-tone: var(--color-5); }
+#opening [data-tone="2"] { --layout-tone: var(--color-8); }
+#opening [data-tone="3"] { --layout-tone: var(--color-6); }
+#opening [data-tone="4"] { --layout-tone: var(--color-4); }
+#opening [data-tone="5"] { --layout-tone: var(--color-7); }
+#opening .opening__fog { position: absolute; left: 50%; top: 50%; width: min(980px, 92vw); height: 460px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, var(--color-1) 0 48%, color-mix(in srgb, var(--color-1) 70%, transparent) 70%, transparent 100%); }
+#opening .opening__copy { position: relative; z-index: 1; display: grid; justify-items: center; gap: 34px; padding: 0 var(--space-1); text-align: center; }
+#opening .opening__title { max-width: 11.5em; }
+#opening .opening__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+@media (prefers-reduced-motion: no-preference) {
+  #opening .opening__star { animation: opening-fly 16s linear var(--delay) infinite; }
+  #opening .opening__title-in { animation: opening-title-in 1s cubic-bezier(.2, .7, .1, 1) backwards; }
+  #opening .opening__actions { animation: opening-actions-in .8s cubic-bezier(.2, .7, .1, 1) .25s backwards; }
+}
+@keyframes opening-fly {
+  0% { transform: translate3d(calc(var(--x) * var(--opening-kx)), calc(var(--y) * var(--opening-ky)), -2400px); opacity: 0; }
+  45% { opacity: .18; }
+  80% { opacity: 1; }
+  100% { transform: translate3d(calc(var(--x) * var(--opening-kx)), calc(var(--y) * var(--opening-ky)), 533px); opacity: 1; }
+}
+@keyframes opening-title-in { from { transform: translateY(34px); clip-path: inset(0 0 42% 0); } to { transform: none; clip-path: inset(0 0 -20% 0); } }
+@keyframes opening-actions-in { from { transform: translateY(18px); opacity: 0; } }
+@media (max-width: 759px) {
+  #opening { --opening-kx: .5; --opening-ky: 1.12; --opening-size: .62; }
+  #opening .opening__copy { gap: 28px; }
+}
+
 </style>
 <style data-8b-part="section:classes">
 @layer sections {
@@ -902,27 +938,44 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <!-- opening: two screens: a jumping photo between the halves of the h1 "Sweat like it's 1986" with stickers, then a sunset floor with a three-line promise and two snapshots (animation: scene:opening) -->
 <section id="opening" data-8b-section="opening" aria-labelledby="opening-title">
   <div class="op__dusk" aria-hidden="true"></div>
-  <div class="op__s1">
-    <h1 class="op__title m-text-2" id="opening-title">
-      <span class="op__half op__half--a"><span class="op__in">Engineering</span></span>
-      <span class="op__half op__half--b"><span class="op__in">Possibility</span></span>
-    </h1>
-    <div class="op__copy">
-      <p class="m-text-5">Z-Electronics: FROM COMPONENTS TO CREATIONS. Precision silicon, MEMS sensors, RF telemetry, and Core Team audited hardware.</p>
+  <div class="opening__stage">
+    <div class="opening__space" aria-hidden="true">
+      <div class="opening__field">
+<span class="opening__star" style="--x:348px;--y:-44px;--w:112px;--h:112px;--delay:-0.09s;--phase:0.006"><span class="m-tile" data-tone="1"><img class="m-tile__img" src="./images/components/stm32.jpg" alt="" width="480" height="320" decoding="async"></span></span>
+<span class="opening__star" style="--x:335px;--y:57px;--w:112px;--h:146px;--delay:-6.94s;--phase:0.434"><span class="m-tile" data-tone="2"><img class="m-tile__img" src="./images/components/esp32.jpg" alt="" width="480" height="320" decoding="async"></span></span>
+<span class="opening__star" style="--x:357px;--y:169px;--w:146px;--h:112px;--delay:-13.78s;--phase:0.861"><span class="m-tile" data-tone="3"><img class="m-tile__img" src="./images/components/imu.jpg" alt="" width="480" height="320" decoding="async"></span></span>
+<span class="opening__star" style="--x:258px;--y:233px;--w:112px;--h:112px;--delay:-4.51s;--phase:0.282"><span class="m-tile" data-tone="4"><img fetchpriority="high" class="m-tile__img" src="./images/components/resistors.jpg" alt="" width="480" height="318" decoding="async"></span></span>
+<span class="opening__star" style="--x:128px;--y:222px;--w:95px;--h:129px;--delay:-11.2s;--phase:0.700"><span class="m-tile" data-tone="5"><img class="m-tile__img" src="./images/components/capacitors.jpg" alt="" width="480" height="276" decoding="async"></span></span>
+<span class="opening__star" style="--x:74px;--y:230px;--w:140px;--h:106px;--delay:-1.86s;--phase:0.116"><span class="m-tile" data-tone="1"><img class="m-tile__img" src="./images/components/diodes.jpg" alt="" width="480" height="320" decoding="async"></span></span>
+<span class="opening__star" style="--x:17px;--y:223px;--w:112px;--h:112px;--delay:-8.91s;--phase:0.557"><span class="m-tile" data-tone="2"><img class="m-tile__img" src="./images/components/mosfet.jpg" alt="" width="480" height="360" decoding="async"></span></span>
+<span class="opening__star" style="--x:-45px;--y:225px;--w:112px;--h:146px;--delay:-15.55s;--phase:0.972"><span class="m-tile" data-tone="3"><img class="m-tile__img" src="./images/components/arduino-uno.jpg" alt="" width="480" height="270" decoding="async"></span></span>
+<span class="opening__star" style="--x:-118px;--y:233px;--w:146px;--h:112px;--delay:-6.36s;--phase:0.397"><span class="m-tile" data-tone="4"><img class="m-tile__img" src="./images/components/rpi5.jpg" alt="" width="480" height="253" decoding="async"></span></span>
+<span class="opening__star" style="--x:-176px;--y:244px;--w:112px;--h:112px;--delay:-13.21s;--phase:0.826"><span class="m-tile" data-tone="5"><img class="m-tile__img" src="./images/components/buck-converter.jpg" alt="" width="480" height="320" decoding="async"></span></span>
+<span class="opening__star" style="--x:-240px;--y:226px;--w:95px;--h:129px;--delay:-3.96s;--phase:0.248"><span class="m-tile" data-tone="1"><img class="m-tile__img" src="./images/components/stm32.jpg" alt="" width="480" height="320" decoding="async"></span></span>
+<span class="opening__star" style="--x:-311px;--y:180px;--w:140px;--h:106px;--delay:-10.56s;--phase:0.660"><span class="m-tile" data-tone="2"><img class="m-tile__img" src="./images/components/esp32.jpg" alt="" width="480" height="320" decoding="async"></span></span>
+<span class="opening__star" style="--x:-306px;--y:81px;--w:112px;--h:112px;--delay:-1.53s;--phase:0.096"><span class="m-tile" data-tone="3"><img class="m-tile__img" src="./images/components/imu.jpg" alt="" width="480" height="320" decoding="async"></span></span>
+<span class="opening__star" style="--x:-335px;--y:-5px;--w:112px;--h:146px;--delay:-8.28s;--phase:0.518"><span class="m-tile" data-tone="4"><img class="m-tile__img" src="./images/components/resistors.jpg" alt="" width="480" height="320" decoding="async"></span></span>
+<span class="opening__star" style="--x:-323px;--y:-43px;--w:146px;--h:112px;--delay:-14.95s;--phase:0.934"><span class="m-tile" data-tone="5"><img class="m-tile__img" src="./images/components/capacitors.jpg" alt="" width="480" height="320" decoding="async"></span></span>
+<span class="opening__star" style="--x:-314px;--y:-166px;--w:112px;--h:112px;--delay:-5.6s;--phase:0.350"><span class="m-tile" data-tone="1"><img class="m-tile__img" src="./images/components/diodes.jpg" alt="" width="480" height="270" decoding="async"></span></span>
+<span class="opening__star" style="--x:-195px;--y:-212px;--w:95px;--h:129px;--delay:-12.42s;--phase:0.777"><span class="m-tile" data-tone="2"><img class="m-tile__img" src="./images/components/mosfet.jpg" alt="" width="480" height="360" decoding="async"></span></span>
+<span class="opening__star" style="--x:-172px;--y:-229px;--w:140px;--h:106px;--delay:-3.37s;--phase:0.211"><span class="m-tile" data-tone="3"><img class="m-tile__img" src="./images/components/arduino-uno.jpg" alt="" width="480" height="320" decoding="async"></span></span>
+<span class="opening__star" style="--x:-78px;--y:-209px;--w:112px;--h:112px;--delay:-9.98s;--phase:0.623"><span class="m-tile" data-tone="5"><img class="m-tile__img" src="./images/components/rpi5.jpg" alt="" width="480" height="320" decoding="async"></span></span>
+<span class="opening__star" style="--x:-42px;--y:-237px;--w:112px;--h:146px;--delay:-0.75s;--phase:0.047"><span class="m-tile" data-tone="1"><img class="m-tile__img" src="./images/components/buck-converter.jpg" alt="" width="480" height="320" decoding="async"></span></span>
+<span class="opening__star" style="--x:18px;--y:-226px;--w:146px;--h:112px;--delay:-7.58s;--phase:0.474"><span class="m-tile" data-tone="2"><img class="m-tile__img" src="./images/components/stm32.jpg" alt="" width="480" height="320" decoding="async"></span></span>
+<span class="opening__star" style="--x:74px;--y:-244px;--w:112px;--h:112px;--delay:-14.3s;--phase:0.894"><span class="m-tile" data-tone="3"><img class="m-tile__img" src="./images/components/esp32.jpg" alt="" width="480" height="318" decoding="async"></span></span>
+<span class="opening__star" style="--x:201px;--y:-241px;--w:95px;--h:129px;--delay:-5.13s;--phase:0.320"><span class="m-tile" data-tone="4"><img class="m-tile__img" src="./images/components/imu.jpg" alt="" width="480" height="276" decoding="async"></span></span>
+<span class="opening__star" style="--x:252px;--y:-221px;--w:140px;--h:106px;--delay:-11.91s;--phase:0.745"><span class="m-tile" data-tone="5"><img class="m-tile__img" src="./images/components/resistors.jpg" alt="" width="480" height="320" decoding="async"></span></span>
+<span class="opening__star" style="--x:313px;--y:-122px;--w:112px;--h:112px;--delay:-2.69s;--phase:0.168"><span class="m-tile" data-tone="1"><img class="m-tile__img" src="./images/components/capacitors.jpg" alt="" width="480" height="360" decoding="async"></span></span>
+<span class="opening__star" style="--x:325px;--y:-102px;--w:112px;--h:146px;--delay:-9.34s;--phase:0.584"><span class="m-tile" data-tone="2"><img class="m-tile__img" src="./images/components/diodes.jpg" alt="" width="480" height="270" decoding="async"></span></span>
+      </div>
+      <div class="opening__fog"></div>
     </div>
-    <div class="op__actions">
-      <a class="m-btn" href="http://localhost:3000/components"><span class="m-btn__label">Explore Components</span></a>
-      <a class="m-btn-2" href="http://localhost:3000/projects"><span class="m-btn__label">Explore Projects</span></a>
-    </div>
-    <figure class="op__frame">
-      <div class="op__frame-in m-photo"><img src="./images/components/stm32.jpg" alt="A smiling woman in black workout kit mid-jump, knees tucked, against a pale pink backdrop" width="2673" height="4009" fetchpriority="high"></div>
-    </figure>
-    <div class="op__stickers" aria-hidden="true">
-      <span class="op__st op__st--1"><span class="op__pop"><span class="op__bob"><svg class="m-sticker" aria-hidden="true" focusable="false"><use href="#st-arc"/></svg></span></span></span>
-      <span class="op__st op__st--2"><span class="op__pop"><span class="op__bob"><svg class="m-sticker-2" aria-hidden="true" focusable="false"><use href="#st-disc"/></svg></span></span></span>
-      <span class="op__st op__st--3"><span class="op__pop"><span class="op__bob"><svg class="m-sticker-3" aria-hidden="true" focusable="false"><use href="#st-bolt"/></svg></span></span></span>
-      <span class="op__st op__st--4"><span class="op__pop"><span class="op__bob"><svg class="m-sticker-4" aria-hidden="true" focusable="false"><use href="#st-arc"/></svg></span></span></span>
-      <span class="op__st op__st--5"><span class="op__pop"><span class="op__bob"><svg class="m-sticker" aria-hidden="true" focusable="false"><use href="#st-tri"/></svg></span></span></span>
+    <div class="opening__copy">
+      <div class="opening__title-in"><h1 class="m-text-2 opening__title" id="opening-title" style="font-size:clamp(44px,6.8vw,108px);line-height:0.94">Engineering begins with possibility.</h1></div>
+      <div class="opening__actions">
+        <a class="m-btn-2" href="http://localhost:3000/components"><span class="m-btn__dot" aria-hidden="true"></span><span class="m-btn__label">Explore Components</span></a>
+        <a class="m-btn-3" href="http://localhost:3000/projects"><span class="m-btn-3__label">Explore Projects</span></a>
+      </div>
     </div>
   </div>
   <div class="op__s2">
@@ -1431,7 +1484,7 @@ motionKit.scene('opening', () => {
   const section = document.getElementById('opening');
   const second = section.querySelector('.op__s2');
   const sky = section.querySelector('.op__sky');
-  const frame = section.querySelector('.op__frame');
+  const frame = section.querySelector('.opening__stage') || section.querySelector('.op__frame');
   motionKit.measure(() => motionKit.set(section, {
     '--opening-t': second.offsetHeight / 1.05 + 'px',
     '--opening-travel': second.offsetTop + sky.offsetHeight - frame.offsetTop + innerHeight * .55 + 'px'
