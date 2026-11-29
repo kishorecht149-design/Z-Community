@@ -24,7 +24,8 @@ export function CatalogueClient({
     return initialProducts.filter((p) => {
       if (selectedCategory && p.category_slug !== selectedCategory) return false;
       if (inStockOnly && p.stock_available <= 0) return false;
-      if (voltageFilter && !p.operating_voltage.toLowerCase().includes(voltageFilter)) return false;
+      if (voltageFilter && !p.operating_voltage.toLowerCase().includes(voltageFilter))
+        return false;
       if (q) {
         const hay = `${p.name} ${p.sku} ${p.manufacturer} ${p.interface_type} ${p.category_name}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -35,16 +36,16 @@ export function CatalogueClient({
 
   return (
     <div>
-      {/* Filter & Search Bar */}
-      <div className="rounded-[10px] bg-[#192A3D] border border-[#F3EDE0]/15 p-5 mb-8 grid md:grid-cols-12 gap-4 items-center">
+      {/* Kinetic Filter & Search Panel */}
+      <div className="k-panel p-5 mb-7 grid md:grid-cols-12 gap-4 items-center">
         <div className="md:col-span-5 relative">
-          <Search className="w-4 h-4 text-[#9FB0C2] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#111014] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search SKU, STM32, LoRa, MOSFET, SPI..."
-            className="w-full bg-[#101D2B] border border-[#F3EDE0]/15 rounded-[4px] pl-9 pr-3 py-2.5 text-sm text-[#F3EDE0] placeholder:text-[#9FB0C2]/60 focus:outline-none focus:border-[#00A6C7]"
+            placeholder="Search SKU, Arduino, ESP32, Sensor, Relay..."
+            className="k-input pl-10 pr-3 py-2.5"
           />
         </div>
 
@@ -52,10 +53,10 @@ export function CatalogueClient({
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="w-full bg-[#101D2B] border border-[#F3EDE0]/15 rounded-[4px] px-3 py-2.5 text-sm text-[#F3EDE0] focus:outline-none focus:border-[#00A6C7]"
+            className="k-input px-3 py-2.5 cursor-pointer"
             aria-label="Filter by category"
           >
-            <option value="">All 14 Categories</option>
+            <option value="">All {categories.length} Categories</option>
             {categories.map((c) => (
               <option key={c.id} value={c.slug}>
                 {c.name}
@@ -68,7 +69,7 @@ export function CatalogueClient({
           <select
             value={voltageFilter}
             onChange={(e) => setVoltageFilter(e.target.value)}
-            className="w-full bg-[#101D2B] border border-[#F3EDE0]/15 rounded-[4px] px-3 py-2.5 text-sm text-[#F3EDE0] focus:outline-none focus:border-[#00A6C7]"
+            className="k-input px-3 py-2.5 cursor-pointer"
             aria-label="Filter by voltage"
           >
             <option value="">All Voltages</option>
@@ -78,28 +79,26 @@ export function CatalogueClient({
           </select>
         </div>
 
-        <div className="md:col-span-2 flex items-center justify-end">
-          <label className="inline-flex items-center gap-2 text-xs text-[#F3EDE0] cursor-pointer">
+        <div className="md:col-span-2 flex items-center md:justify-end">
+          <label className="k-pill !py-2 !px-3.5 select-none">
             <input
               type="checkbox"
               checked={inStockOnly}
               onChange={(e) => setInStockOnly(e.target.checked)}
-              className="accent-[#00A6C7]"
+              className="accent-[#111014] w-3.5 h-3.5 cursor-pointer"
             />
-            <SlidersHorizontal className="w-3.5 h-3.5 text-[#00A6C7]" />
-            <span>In Stock Only</span>
+            <SlidersHorizontal className="w-3.5 h-3.5" />
+            <span>In Stock</span>
           </label>
         </div>
       </div>
 
-      {/* Category Pills */}
-      <div className="flex flex-wrap gap-2 mb-8">
+      {/* Category Filter Pills */}
+      <div className="flex flex-wrap gap-2.5 mb-8">
         <button
           type="button"
           onClick={() => setSelectedCategory('')}
-          className={`z-nav-pill cursor-pointer ${
-            selectedCategory === '' ? '!bg-[#00A6C7] !text-[#101D2B] font-semibold' : ''
-          }`}
+          className={`k-pill ${selectedCategory === '' ? 'is-active' : ''}`}
         >
           All ({initialProducts.length})
         </button>
@@ -108,23 +107,37 @@ export function CatalogueClient({
             key={c.id}
             type="button"
             onClick={() => setSelectedCategory(c.slug)}
-            className={`z-nav-pill cursor-pointer ${
-              selectedCategory === c.slug ? '!bg-[#00A6C7] !text-[#101D2B] font-semibold' : ''
-            }`}
+            className={`k-pill ${selectedCategory === c.slug ? 'is-active' : ''}`}
           >
             {c.name}
           </button>
         ))}
       </div>
 
+      {/* Results */}
       {filtered.length === 0 ? (
-        <div className="rounded-[10px] border border-[#F3EDE0]/15 p-12 text-center text-[#9FB0C2]">
-          No components matched your filter criteria. Try clearing your search or voltage filter.
+        <div className="k-panel p-12 text-center">
+          <p className="k-display-title text-2xl mb-2">No matching hardware</p>
+          <p className="text-sm text-[#111014]/70 mb-5">
+            No components matched your filter criteria. Try clearing your search or voltage filter.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setQuery('');
+              setSelectedCategory('');
+              setVoltageFilter('');
+              setInStockOnly(false);
+            }}
+            className="m-btn k-btn-sm"
+          >
+            <span>Reset Filters</span>
+          </button>
         </div>
       ) : (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {filtered.map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {filtered.map((product, index) => (
+            <ProductCard key={product.id} product={product} index={index} />
           ))}
         </div>
       )}

@@ -1,10 +1,10 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import { readDb } from '@/lib/data/ecosystem-store';
-import { Navbar } from '@/components/storefront/Navbar';
-import { Footer } from '@/components/storefront/Footer';
+import { KineticShell } from '@/components/storefront/KineticShell';
 import { ProductDetailClient } from '@/components/storefront/ProductDetailClient';
 import { ZAssistantWidget } from '@/components/storefront/ZAssistantWidget';
+import '@/app/kinetic-home.css';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,13 +25,11 @@ export default async function ComponentDetailPage({
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#101D2B] text-[#F3EDE0]">
-      <Navbar />
-      <main className="flex-1 z-gutter py-12">
+    <KineticShell activeRoute="/components">
+      <section className="max-w-[1380px] mx-auto px-[var(--space-1)] py-10 sm:py-14">
         <ProductDetailClient product={product} related={related} />
-      </main>
-      <Footer />
+      </section>
       <ZAssistantWidget />
-    </div>
+    </KineticShell>
   );
 }
