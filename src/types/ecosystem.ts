@@ -26,6 +26,7 @@ export interface Product {
   package_type: string;
   datasheet_url: string;
   model_3d_type: 'ic_chip' | 'dev_board' | 'sensor' | 'capacitor' | 'resistor' | 'module';
+  model_3d_url?: string;
   image_url: string;
   gallery_urls: string[];
   is_featured: boolean;

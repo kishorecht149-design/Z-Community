@@ -40,6 +40,11 @@ export function ProductCard({ product }: { product: Product }) {
           <span className="absolute bottom-2.5 left-2.5 z-badge bg-[#101D2B]/88 text-[#F3EDE0] border border-[#F3EDE0]/20">
             {product.sku}
           </span>
+          {product.model_3d_url && (
+            <span className="absolute top-2.5 left-2.5 z-badge bg-[#00A6C7] text-[#101D2B] font-semibold">
+              3D Model
+            </span>
+          )}
         </div>
 
         <div className="mt-4 flex items-center justify-between text-[11px] uppercase tracking-[0.08em] text-[#5C5349]">

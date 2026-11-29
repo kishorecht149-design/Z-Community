@@ -6,6 +6,7 @@ import { Check, FileText, Heart, ShoppingBag, Cpu } from 'lucide-react';
 import type { Product } from '@/types/ecosystem';
 import { useCart } from '@/components/storefront/CartProvider';
 import { CircuitBoard3D } from '@/components/three/CircuitBoard3D';
+import { GlbModelViewer } from '@/components/three/GlbModelViewer';
 
 export function ProductDetailClient({
   product,
@@ -39,8 +40,12 @@ export function ProductDetailClient({
               className="w-full h-full object-cover"
             />
           </div>
-          <div className="h-[300px] rounded-[12px] overflow-hidden border border-[#A86C3B]/40 bg-[#0b1520]">
-            <CircuitBoard3D variant="product" />
+          <div className="h-[340px] rounded-[12px] overflow-hidden border border-[#A86C3B]/40 bg-[#0b1520]">
+            {product.model_3d_url ? (
+              <GlbModelViewer url={product.model_3d_url} title={product.sku} />
+            ) : (
+              <CircuitBoard3D variant="product" />
+            )}
           </div>
         </div>
 
