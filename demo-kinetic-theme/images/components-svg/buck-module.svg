@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 140">
+  <rect x="14" y="16" width="182" height="108" rx="8" fill="#17423a" stroke="#111014" stroke-width="2.5"/>
+  <rect x="30" y="34" width="54" height="54" rx="6" fill="#334155" stroke="#111014" stroke-width="2"/>
+  <text x="57" y="65" font-family="monospace" font-size="13" font-weight="bold" fill="#e2e8f0" text-anchor="middle">33µH</text>
+  <rect x="102" y="34" width="32" height="44" rx="3" fill="#2563eb" stroke="#111014" stroke-width="2"/>
+  <circle cx="118" cy="46" r="6" fill="#eab308" stroke="#111014" stroke-width="1.5"/>
+  <circle cx="162" cy="70" r="20" fill="#1e293b" stroke="#111014" stroke-width="2"/>
+  <circle cx="162" cy="70" r="14" fill="#cbd5e1"/>
+</svg>

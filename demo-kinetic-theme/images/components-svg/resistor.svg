@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 100">
+  <defs>
+    <linearGradient id="lead" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0"/><stop offset="50%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="rbody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60a5fa"/><stop offset="30%" stop-color="#2563eb"/><stop offset="80%" stop-color="#1e40af"/><stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="46" width="244" height="8" rx="4" fill="url(#lead)" stroke="#111014" stroke-width="2"/>
+  <path d="M62 28 C62 20, 82 20, 88 26 L172 26 C178 20, 198 20, 198 28 L198 72 C198 80, 178 80, 172 74 L88 74 C82 80, 62 80, 62 72 Z" fill="url(#rbody)" stroke="#111014" stroke-width="2.5"/>
+  <rect x="86" y="26" width="11" height="48" fill="#92400e"/>
+  <rect x="108" y="26" width="11" height="48" fill="#111014"/>
+  <rect x="130" y="26" width="11" height="48" fill="#dc2626"/>
+  <rect x="162" y="26" width="10" height="48" fill="#d97706"/>
+  <path d="M72 32 H186" stroke="rgba(255,255,255,0.35)" stroke-width="3" stroke-linecap="round"/>
+</svg>
