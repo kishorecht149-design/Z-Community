@@ -33,864 +33,2165 @@ export const SEED_CATEGORIES: Category[] = [
 
 export const SEED_PRODUCTS: Product[] = [
   {
-    id: 'prod-stm32h7',
-    sku: 'ZE-MCU-STM32H743',
-    name: 'STM32H743VIT6 High-Performance Cortex-M7 Carrier',
-    slug: 'stm32h743vit6-cortex-m7-carrier',
-    category_id: 'cat-mcu',
-    category_name: 'Microcontrollers',
-    category_slug: 'microcontrollers',
-    manufacturer: 'STMicroelectronics / Z-Labs',
-    short_description: '480 MHz ARM Cortex-M7 with 2 MB Flash, 1 MB SRAM, and dual-bank precision ADC.',
-    description: 'Engineered for deterministic motor control, DSP audio synthesis, and industrial telemetry. Features gold-plated ENIG headers, onboard 25 MHz crystal, and dedicated analog reference filtering.',
-    price_inr: 2450,
-    discount_percent: 8,
-    gst_rate: 18,
-    operating_voltage: '1.62V – 3.6V (USB-C 5V regulated)',
-    current_rating: '240 mA max @ 480 MHz',
-    interface_type: 'USB-C, 3x SPI, 4x I2C, CAN-FD, SDMMC',
-    package_type: 'LQFP-100 Carrier Module',
-    datasheet_url: 'https://www.st.com/resource/en/datasheet/stm32h743vi.pdf',
-    model_3d_type: 'dev_board',
-    image_url: '/images/components/stm32.jpg',
-    gallery_urls: ['/images/components/stm32.jpg'],
-    is_featured: true,
-    is_bestseller: true,
-    is_archived: false,
-    stock_available: 64,
-    reorder_level: 15,
-    supplier_name: 'Mouser Industrial Direct',
-    warehouse_bin: 'A-01-M7',
-    compatibility_tags: ['3.3V-Logic', 'CAN-FD', 'SPI', 'I2C', 'SWD', 'Industrial'],
-    related_product_ids: ['prod-esp32s3', 'prod-imu6050', 'prod-buck5v'],
-    specifications: [
-      { spec_key: 'Core Architecture', spec_value: 'ARM Cortex-M7 @ 480 MHz (DP-FPU)' },
-      { spec_key: 'Flash / SRAM', spec_value: '2 MB Flash / 1 MB SRAM' },
-      { spec_key: 'ADC Resolution', spec_value: '16-bit (3.6 MSPS)' },
-      { spec_key: 'Operating Temp', spec_value: '-40°C to +85°C' },
+    "id": "prod-esp32",
+    "sku": "ZE-ESP-WROOM32",
+    "name": "ESP32 Wi-Fi + BLE Dual-Core Board",
+    "slug": "esp32-ze-esp-wroom32",
+    "category_id": "cat-esp",
+    "category_name": "ESP32 Boards",
+    "category_slug": "esp32-boards",
+    "manufacturer": "Espressif Systems",
+    "short_description": "3D-inspected ESP32 Wi-Fi + BLE Dual-Core Board (3.3V (5V USB), Wi-Fi, BLE, SPI, I2C, UART).",
+    "description": "Genuine ESP32 Wi-Fi + BLE Dual-Core Board from Espressif Systems. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 650,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "3.3V (5V USB)",
+    "current_rating": "500 mA",
+    "interface_type": "Wi-Fi, BLE, SPI, I2C, UART",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/esp32.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
     ],
-    rating_avg: 4.9,
-    review_count: 28,
+    "is_featured": true,
+    "is_bestseller": true,
+    "is_archived": false,
+    "stock_available": 25,
+    "reorder_level": 15,
+    "supplier_name": "Espressif Systems",
+    "warehouse_bin": "Z-01",
+    "compatibility_tags": [
+      "3.3V",
+      "Wi-Fi"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "3.3V (5V USB)"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "500 mA"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "Wi-Fi, BLE, SPI, I2C, UART"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 12
   },
   {
-    id: 'prod-esp32s3',
-    model_3d_url: '/models/esp32.glb',
-    sku: 'ZE-ESP-S3WROOM1',
-    name: 'ESP32-S3-DevKit Lab Edition (16MB Flash / 8MB PSRAM)',
-    slug: 'esp32-s3-devkit-lab-edition',
-    category_id: 'cat-esp',
-    category_name: 'ESP32 Boards',
-    category_slug: 'esp32-boards',
-    manufacturer: 'Espressif Systems',
-    short_description: 'Dual-core LX7 MCU with vector AI acceleration, Wi-Fi 4, BLE 5.0 Mesh, and USB-OTG.',
-    description: 'Ideal for edge AI vision, wireless sensor nodes, and Matter/Thread smart instrumentation. Includes dual USB-C ports (native USB + UART bridge) and ESD-protected GPIO.',
-    price_inr: 1180,
-    discount_percent: 5,
-    gst_rate: 18,
-    operating_voltage: '3.3V logic (5V USB-C input)',
-    current_rating: '500 mA peak TX',
-    interface_type: 'Wi-Fi, BLE 5.0, SPI, I2S, UART, Camera DVP',
-    package_type: 'DIP-44 Dev Board',
-    datasheet_url: 'https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf',
-    model_3d_type: 'dev_board',
-    image_url: '/images/components/esp32.jpg',
-    gallery_urls: ['/images/components/esp32.jpg'],
-    is_featured: true,
-    is_bestseller: true,
-    is_archived: false,
-    stock_available: 142,
-    reorder_level: 25,
-    supplier_name: 'Espressif Authorized India',
-    warehouse_bin: 'B-04-ESP',
-    compatibility_tags: ['3.3V-Logic', 'Wi-Fi', 'BLE', 'I2C', 'SPI', 'Edge-AI'],
-    related_product_ids: ['prod-lora-sx1262', 'prod-imu6050'],
-    specifications: [
-      { spec_key: 'CPU', spec_value: 'Dual-core Xtensa LX7 @ 240 MHz' },
-      { spec_key: 'Memory', spec_value: '16 MB Quad SPI Flash + 8 MB Octal PSRAM' },
-      { spec_key: 'RF Output', spec_value: '+20.5 dBm' },
-      { spec_key: 'USB', spec_value: 'Full-Speed USB OTG + Hardware JTAG' },
+    "id": "prod-esp8266",
+    "sku": "ZE-ESP-8266",
+    "name": "ESP8266 NodeMCU Wi-Fi IoT Module",
+    "slug": "esp8266-ze-esp-8266",
+    "category_id": "cat-esp",
+    "category_name": "ESP32 Boards",
+    "category_slug": "esp32-boards",
+    "manufacturer": "Espressif Systems",
+    "short_description": "3D-inspected ESP8266 NodeMCU Wi-Fi IoT Module (3.3V (5V USB), Wi-Fi 802.11 b/g/n, UART, SPI).",
+    "description": "Genuine ESP8266 NodeMCU Wi-Fi IoT Module from Espressif Systems. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 390,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "3.3V (5V USB)",
+    "current_rating": "300 mA",
+    "interface_type": "Wi-Fi 802.11 b/g/n, UART, SPI",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/esp8266.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
     ],
-    rating_avg: 4.8,
-    review_count: 43,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 32,
+    "reorder_level": 15,
+    "supplier_name": "Espressif Systems",
+    "warehouse_bin": "Z-02",
+    "compatibility_tags": [
+      "3.3V",
+      "Wi-Fi 802.11 b/g/n"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "3.3V (5V USB)"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "300 mA"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "Wi-Fi 802.11 b/g/n, UART, SPI"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 13
   },
   {
-    id: 'prod-imu6050',
-    model_3d_url: '/models/mpu_6050_free_download.glb',
-    sku: 'ZE-SEN-ICM42688P',
-    name: 'ICM-42688-P Ultra-Low-Noise 6-Axis Precision IMU',
-    slug: 'icm-42688-p-precision-imu',
-    category_id: 'cat-sen',
-    category_name: 'Sensors',
-    category_slug: 'sensors',
-    manufacturer: 'TDK InvenSense / Z-Labs',
-    short_description: 'High-precision 6-axis MEMS gyro + accelerometer with 20-bit FIFO and APEX motion engine.',
-    description: 'Designed for flight controllers, robotic stabilization, and precision inertial navigation. Mounted on a 4-layer impedance-controlled breakout with Qwiic/STEMMA QT and 2.54mm headers.',
-    price_inr: 890,
-    discount_percent: 0,
-    gst_rate: 18,
-    operating_voltage: '1.71V – 3.6V',
-    current_rating: '0.88 mA active',
-    interface_type: 'SPI (24 MHz) / I2C (1 MHz)',
-    package_type: 'Breakout Module (LGA-14)',
-    datasheet_url: 'https://invensense.tdk.com/wp-content/uploads/2020/04/ds-000347_icm-42688-p-datasheet.pdf',
-    model_3d_type: 'sensor',
-    image_url: '/images/components/imu.jpg',
-    gallery_urls: ['/images/components/imu.jpg'],
-    is_featured: true,
-    is_bestseller: true,
-    is_archived: false,
-    stock_available: 11,
-    reorder_level: 20,
-    supplier_name: 'DigiKey Express',
-    warehouse_bin: 'C-02-MEMS',
-    compatibility_tags: ['3.3V-Logic', 'SPI', 'I2C', 'Robotics', 'Drones'],
-    related_product_ids: ['prod-stm32h7', 'prod-esp32s3'],
-    specifications: [
-      { spec_key: 'Gyro Noise', spec_value: '2.8 mdps/√Hz' },
-      { spec_key: 'Accel Range', spec_value: '±2g / ±4g / ±8g / ±16g' },
-      { spec_key: 'Gyro Range', spec_value: '±15.6 to ±2000 dps' },
-      { spec_key: 'Clock Input', spec_value: 'External 32.768 kHz CLKIN supported' },
+    "id": "prod-esp32cam",
+    "sku": "ZE-ESP-CAM",
+    "name": "ESP32-CAM Wi-Fi + OV2640 Camera Shield",
+    "slug": "esp32cam-ze-esp-cam",
+    "category_id": "cat-esp",
+    "category_name": "ESP32 Boards",
+    "category_slug": "esp32-boards",
+    "manufacturer": "Ai-Thinker",
+    "short_description": "3D-inspected ESP32-CAM Wi-Fi + OV2640 Camera Shield (5V DC (3.3V I/O), Wi-Fi, BLE, microSD, UART).",
+    "description": "Genuine ESP32-CAM Wi-Fi + OV2640 Camera Shield from Ai-Thinker. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 690,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "5V DC (3.3V I/O)",
+    "current_rating": "310 mA",
+    "interface_type": "Wi-Fi, BLE, microSD, UART",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/camera_shield_esp32-cam__wemos_d1_mini.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
     ],
-    rating_avg: 4.9,
-    review_count: 19,
+    "is_featured": true,
+    "is_bestseller": true,
+    "is_archived": false,
+    "stock_available": 39,
+    "reorder_level": 15,
+    "supplier_name": "Ai-Thinker",
+    "warehouse_bin": "Z-03",
+    "compatibility_tags": [
+      "5V",
+      "Wi-Fi"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "5V DC (3.3V I/O)"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "310 mA"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "Wi-Fi, BLE, microSD, UART"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 14
   },
   {
-    id: 'prod-lora-sx1262',
-    model_3d_url: '/models/transmissor_rf_433mhz.glb',
-    sku: 'ZE-COM-SX1262-868',
-    name: 'SX1262 Sub-GHz LoRa Long-Range Transceiver (865–868 MHz)',
-    slug: 'sx1262-lora-transceiver-868mhz',
-    category_id: 'cat-com',
-    category_name: 'Communication Modules',
-    category_slug: 'communication-modules',
-    manufacturer: 'Semtech / Z-Labs',
-    short_description: '+22 dBm India-band 865–868 MHz LoRa transceiver with TCXO and SMA RF connector.',
-    description: 'Long-range telemetry transceiver tuned for the Indian ISM band (865–867 MHz). Features an onboard temperature-compensated crystal oscillator for narrow-band stability and 15 km line-of-sight range.',
-    price_inr: 1350,
-    discount_percent: 10,
-    gst_rate: 18,
-    operating_voltage: '1.8V – 3.7V',
-    current_rating: '118 mA @ +22 dBm TX, 4.6 mA RX',
-    interface_type: 'SPI + DIO1/BUSY',
-    package_type: 'Shielded RF Module + SMA',
-    datasheet_url: 'https://www.semtech.com/products/wireless-rf/lora-connect/sx1262',
-    model_3d_type: 'module',
-    image_url: 'https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=1000&q=80',
-    gallery_urls: ['https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=1000&q=80'],
-    is_featured: true,
-    is_bestseller: true,
-    is_archived: false,
-    stock_available: 39,
-    reorder_level: 12,
-    supplier_name: 'Semtech Asia',
-    warehouse_bin: 'D-01-RF',
-    compatibility_tags: ['3.3V-Logic', 'SPI', 'LoRa', 'Telemetry', '868MHz'],
-    related_product_ids: ['prod-esp32s3', 'prod-stm32h7'],
-    specifications: [
-      { spec_key: 'Frequency Band', spec_value: '865 – 868 MHz (India ISM)' },
-      { spec_key: 'Link Budget', spec_value: '170 dB' },
-      { spec_key: 'Sensitivity', spec_value: '-148 dBm' },
-      { spec_key: 'Antenna Port', spec_value: '50 Ω Gold SMA Female' },
+    "id": "prod-uno",
+    "sku": "ZE-ARD-UNO",
+    "name": "Arduino UNO Development Board",
+    "slug": "uno-ze-ard-uno",
+    "category_id": "cat-ard",
+    "category_name": "Arduino Boards",
+    "category_slug": "arduino-boards",
+    "manufacturer": "Arduino S.r.l.",
+    "short_description": "3D-inspected Arduino UNO Development Board (5V (7\u201312V VIN), USB-B, UART, SPI, I2C).",
+    "description": "Genuine Arduino UNO Development Board from Arduino S.r.l.. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 1450,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "5V (7\u201312V VIN)",
+    "current_rating": "200 mA",
+    "interface_type": "USB-B, UART, SPI, I2C",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/arduino_uno.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
     ],
-    rating_avg: 4.8,
-    review_count: 15,
+    "is_featured": true,
+    "is_bestseller": true,
+    "is_archived": false,
+    "stock_available": 46,
+    "reorder_level": 15,
+    "supplier_name": "Arduino S.r.l.",
+    "warehouse_bin": "Z-04",
+    "compatibility_tags": [
+      "5V",
+      "USB-B"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "5V (7\u201312V VIN)"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "200 mA"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "USB-B, UART, SPI, I2C"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 15
   },
   {
-    id: 'prod-res-kit',
-    model_3d_url: '/models/resistor_680ohms.glb',
-    sku: 'ZE-RES-0603-PRO',
-    name: '0603 0.1% Thin-Film Precision Resistor Laboratory Book (170 Values)',
-    slug: '0603-precision-resistor-lab-book',
-    category_id: 'cat-res',
-    category_name: 'Resistors',
-    category_slug: 'resistors',
-    manufacturer: 'Vishay / Yageo',
-    short_description: '8,500-piece 0603 SMD precision resistor binder (10 Ω to 10 MΩ, ±0.1% tolerance, 25 ppm/°C).',
-    description: 'Essential benchtop binder for analog front-end design, Wheatstone bridges, and precision op-amp gain networks. Each strip is laser-labelled with resistance, tolerance, and TCR.',
-    price_inr: 1650,
-    discount_percent: 0,
-    gst_rate: 18,
-    operating_voltage: '75V max working',
-    current_rating: '0.1W power rating',
-    interface_type: 'SMD 0603 (1608 Metric)',
-    package_type: 'Lab Sample Book (8,500 pcs)',
-    datasheet_url: 'https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RT_1-to-0.01_RoHS_L_14.pdf',
-    model_3d_type: 'resistor',
-    image_url: '/images/components/resistors.jpg',
-    gallery_urls: ['/images/components/resistors.jpg'],
-    is_featured: false,
-    is_bestseller: false,
-    is_archived: false,
-    stock_available: 28,
-    reorder_level: 10,
-    supplier_name: 'Element14 India',
-    warehouse_bin: 'R-01-BOOK',
-    compatibility_tags: ['SMD-0603', 'Analog', 'Precision', 'Lab-Kit'],
-    related_product_ids: ['prod-cap-mlcc', 'prod-mosfet-irfb'],
-    specifications: [
-      { spec_key: 'Tolerance', spec_value: '±0.1%' },
-      { spec_key: 'Temp Coefficient', spec_value: '±25 ppm/°C' },
-      { spec_key: 'Total Pieces', spec_value: '8,500 (50 pcs × 170 values)' },
+    "id": "prod-uno-board",
+    "sku": "ZE-ARD-UNOBRD",
+    "name": "Arduino UNO Prototyping Carrier",
+    "slug": "uno-board-ze-ard-unobrd",
+    "category_id": "cat-ard",
+    "category_name": "Arduino Boards",
+    "category_slug": "arduino-boards",
+    "manufacturer": "Arduino S.r.l.",
+    "short_description": "3D-inspected Arduino UNO Prototyping Carrier (5V (7\u201312V VIN), USB, UART, SPI, I2C).",
+    "description": "Genuine Arduino UNO Prototyping Carrier from Arduino S.r.l.. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 1290,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "5V (7\u201312V VIN)",
+    "current_rating": "200 mA",
+    "interface_type": "USB, UART, SPI, I2C",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/arduino_uno_board.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
     ],
-    rating_avg: 4.9,
-    review_count: 34,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 53,
+    "reorder_level": 15,
+    "supplier_name": "Arduino S.r.l.",
+    "warehouse_bin": "Z-05",
+    "compatibility_tags": [
+      "5V",
+      "USB"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "5V (7\u201312V VIN)"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "200 mA"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "USB, UART, SPI, I2C"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 16
   },
   {
-    id: 'prod-cap-mlcc',
-    sku: 'ZE-CAP-X7R-SET',
-    name: 'Murata X7R / C0G MLCC Decoupling Capacitor Assortment (0805)',
-    slug: 'murata-x7r-c0g-mlcc-assortment',
-    category_id: 'cat-cap',
-    category_name: 'Capacitors',
-    category_slug: 'capacitors',
-    manufacturer: 'Murata Electronics',
-    short_description: '4,000-piece 0805 ceramic capacitor kit spanning 10 pF C0G to 22 µF X7R at 16V–50V.',
-    description: 'Zero-piezoelectric C0G for oscillator/filter stability paired with high-capacitance X7R rails for low-noise MCU decoupling.',
-    price_inr: 1420,
-    discount_percent: 0,
-    gst_rate: 18,
-    operating_voltage: '16V – 50V DC',
-    current_rating: 'Low ESR < 15 mΩ',
-    interface_type: 'SMD 0805',
-    package_type: 'ESD Reel Assortment',
-    datasheet_url: 'https://www.murata.com/en-global/products/capacitor/mlcc',
-    model_3d_type: 'capacitor',
-    image_url: '/images/components/capacitors.jpg',
-    gallery_urls: ['/images/components/capacitors.jpg'],
-    is_featured: false,
-    is_bestseller: false,
-    is_archived: false,
-    stock_available: 45,
-    reorder_level: 12,
-    supplier_name: 'Murata Authorized',
-    warehouse_bin: 'C-07-MLCC',
-    compatibility_tags: ['SMD-0805', 'Power-Decoupling', 'RF-Filter'],
-    related_product_ids: ['prod-res-kit', 'prod-buck5v'],
-    specifications: [
-      { spec_key: 'Dielectric', spec_value: 'C0G (NP0) & X7R' },
-      { spec_key: 'Voltage Rating', spec_value: '50V (≤100nF), 25V/16V (≥1µF)' },
+    "id": "prod-uno-elegoo",
+    "sku": "ZE-ARD-UNOR3",
+    "name": "Arduino UNO R3 Lab Edition",
+    "slug": "uno-elegoo-ze-ard-unor3",
+    "category_id": "cat-ard",
+    "category_name": "Arduino Boards",
+    "category_slug": "arduino-boards",
+    "manufacturer": "Elegoo / Arduino",
+    "short_description": "3D-inspected Arduino UNO R3 Lab Edition (5V (7\u201312V VIN), USB-B, UART, SPI, I2C).",
+    "description": "Genuine Arduino UNO R3 Lab Edition from Elegoo / Arduino. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 1350,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "5V (7\u201312V VIN)",
+    "current_rating": "200 mA",
+    "interface_type": "USB-B, UART, SPI, I2C",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/arduino_uno_r3_elegoo.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
     ],
-    rating_avg: 4.7,
-    review_count: 14,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 60,
+    "reorder_level": 15,
+    "supplier_name": "Elegoo / Arduino",
+    "warehouse_bin": "Z-06",
+    "compatibility_tags": [
+      "5V",
+      "USB-B"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "5V (7\u201312V VIN)"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "200 mA"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "USB-B, UART, SPI, I2C"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 17
   },
   {
-    id: 'prod-dio-schottky',
-    sku: 'ZE-DIO-SS34-PACK',
-    name: 'SS34 3A 40V Low-Vf Schottky Barrier Rectifier (Pack of 50)',
-    slug: 'ss34-schottky-rectifier-pack',
-    category_id: 'cat-dio',
-    category_name: 'Diodes',
-    category_slug: 'diodes',
-    manufacturer: 'ON Semiconductor',
-    short_description: 'Ultra-low forward voltage drop (0.5V @ 3A) SMC package Schottky diodes for reverse-polarity & buck stages.',
-    description: 'High-efficiency freewheeling and OR-ing Schottky rectifiers engineered for solar MPPT, Li-Ion BMS, and synchronous buck converters.',
-    price_inr: 340,
-    discount_percent: 0,
-    gst_rate: 18,
-    operating_voltage: '40V Vrrm',
-    current_rating: '3.0A continuous (100A surge)',
-    interface_type: 'DO-214AB (SMC)',
-    package_type: 'Cut Tape (50 pcs)',
-    datasheet_url: 'https://www.onsemi.com/pdf/datasheet/ss34-d.pdf',
-    model_3d_type: 'ic_chip',
-    image_url: '/images/components/diodes.jpg',
-    gallery_urls: ['/images/components/diodes.jpg'],
-    is_featured: false,
-    is_bestseller: false,
-    is_archived: false,
-    stock_available: 190,
-    reorder_level: 30,
-    supplier_name: 'Onsemi Direct',
-    warehouse_bin: 'D-04-SMC',
-    compatibility_tags: ['Power-Protection', 'Buck-Converter', 'Solar'],
-    related_product_ids: ['prod-mosfet-irfb', 'prod-buck5v'],
-    specifications: [
-      { spec_key: 'Forward Voltage', spec_value: '0.50 V max @ 3 A' },
-      { spec_key: 'Junction Temp', spec_value: '-55°C to +150°C' },
+    "id": "prod-nano",
+    "sku": "ZE-ARD-NANO",
+    "name": "Arduino Nano V3 Compact MCU",
+    "slug": "nano-ze-ard-nano",
+    "category_id": "cat-ard",
+    "category_name": "Arduino Boards",
+    "category_slug": "arduino-boards",
+    "manufacturer": "Arduino S.r.l.",
+    "short_description": "3D-inspected Arduino Nano V3 Compact MCU (5V (7\u201312V VIN), Mini-USB, UART, SPI, I2C).",
+    "description": "Genuine Arduino Nano V3 Compact MCU from Arduino S.r.l.. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 540,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "5V (7\u201312V VIN)",
+    "current_rating": "150 mA",
+    "interface_type": "Mini-USB, UART, SPI, I2C",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/arduino_nano_bella.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
     ],
-    rating_avg: 4.8,
-    review_count: 11,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 67,
+    "reorder_level": 15,
+    "supplier_name": "Arduino S.r.l.",
+    "warehouse_bin": "Z-07",
+    "compatibility_tags": [
+      "5V",
+      "Mini-USB"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "5V (7\u201312V VIN)"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "150 mA"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "Mini-USB, UART, SPI, I2C"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 18
   },
   {
-    id: 'prod-mosfet-irfb',
-    sku: 'ZE-TRN-IRLB3034',
-    name: 'IRLB3034PBF Logic-Level N-Channel Power MOSFET (195A, 40V)',
-    slug: 'irlb3034-logic-level-power-mosfet',
-    category_id: 'cat-trn',
-    category_name: 'Transistors',
-    category_slug: 'transistors',
-    manufacturer: 'Infineon Technologies',
-    short_description: '1.4 mΩ ultra-low Rds(on) TO-220 MOSFET drivable directly from 3.3V/5V MCU GPIO.',
-    description: 'Engineered for high-current BLDC motor drivers, solid-state relays, and spot-welding controllers.',
-    price_inr: 620,
-    discount_percent: 0,
-    gst_rate: 18,
-    operating_voltage: '40V Vdss (±20V Vgs)',
-    current_rating: '195A continuous (silicon limited)',
-    interface_type: 'TO-220AB Through-Hole',
-    package_type: 'Tube (5 pcs)',
-    datasheet_url: 'https://www.infineon.com/dgdl/Infineon-IRLB3034PBF-DataSheet-v01_01-EN.pdf',
-    model_3d_type: 'ic_chip',
-    image_url: '/images/components/mosfet.jpg',
-    gallery_urls: ['/images/components/mosfet.jpg'],
-    is_featured: false,
-    is_bestseller: false,
-    is_archived: false,
-    stock_available: 84,
-    reorder_level: 20,
-    supplier_name: 'Infineon India',
-    warehouse_bin: 'T-02-TO220',
-    compatibility_tags: ['3.3V-Logic', '5V-Logic', 'Motor-Control', 'High-Current'],
-    related_product_ids: ['prod-dio-schottky', 'prod-stm32h7'],
-    specifications: [
-      { spec_key: 'Rds(on) @ 4.5V', spec_value: '2.0 mΩ max' },
-      { spec_key: 'Total Gate Charge', spec_value: '108 nC' },
+    "id": "prod-nano-shield",
+    "sku": "ZE-ARD-NANOSHV",
+    "name": "Arduino Nano Servo & Sensor Expansion Shield",
+    "slug": "nano-shield-ze-ard-nanoshv",
+    "category_id": "cat-ard",
+    "category_name": "Arduino Boards",
+    "category_slug": "arduino-boards",
+    "manufacturer": "Z-Labs Hardware",
+    "short_description": "3D-inspected Arduino Nano Servo & Sensor Expansion Shield (5V DC, PWM, I2C, UART).",
+    "description": "Genuine Arduino Nano Servo & Sensor Expansion Shield from Z-Labs Hardware. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 320,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "5V DC",
+    "current_rating": "2.0A Servo Rail",
+    "interface_type": "PWM, I2C, UART",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/arduino_nano_servo_shield.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
     ],
-    rating_avg: 4.9,
-    review_count: 22,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 74,
+    "reorder_level": 15,
+    "supplier_name": "Z-Labs Hardware",
+    "warehouse_bin": "Z-08",
+    "compatibility_tags": [
+      "5V",
+      "PWM"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "5V DC"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "2.0A Servo Rail"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "PWM, I2C, UART"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 19
   },
   {
-    id: 'prod-arduino-giga',
-    model_3d_url: '/models/arduino_uno.glb',
-    sku: 'ZE-ARD-R4WIFI',
-    name: 'Arduino UNO R4 WiFi (Renesas RA4M1 + ESP32-S3)',
-    slug: 'arduino-uno-r4-wifi',
-    category_id: 'cat-ard',
-    category_name: 'Arduino Boards',
-    category_slug: 'arduino-boards',
-    manufacturer: 'Arduino S.r.l.',
-    short_description: '32-bit Arm Cortex-M4 at 48 MHz with onboard 12×8 LED matrix, CAN bus, DAC, and Wi-Fi/BLE.',
-    description: 'Drop-in mechanical and 5V electrical compatibility with classic UNO shields while adding 32-bit DSP performance and Qwiic I2C expansion.',
-    price_inr: 2650,
-    discount_percent: 5,
-    gst_rate: 18,
-    operating_voltage: '5V logic (6–24V VIN)',
-    current_rating: '8 mA per GPIO',
-    interface_type: 'USB-C, Wi-Fi, BLE, CAN, Qwiic I2C',
-    package_type: 'Standard UNO Form Factor',
-    datasheet_url: 'https://docs.arduino.cc/resources/datasheets/ABX00087-datasheet.pdf',
-    model_3d_type: 'dev_board',
-    image_url: '/images/components/resistors.jpg',
-    gallery_urls: ['/images/components/resistors.jpg'],
-    is_featured: false,
-    is_bestseller: false,
-    is_archived: false,
-    stock_available: 53,
-    reorder_level: 15,
-    supplier_name: 'Arduino Official',
-    warehouse_bin: 'A-09-UNO',
-    compatibility_tags: ['5V-Logic', 'Wi-Fi', 'BLE', 'CAN', 'Qwiic'],
-    related_product_ids: ['prod-imu6050', 'prod-buck5v'],
-    specifications: [
-      { spec_key: 'MCU', spec_value: 'Renesas RA4M1 (Arm Cortex-M4)' },
-      { spec_key: 'Co-processor', spec_value: 'ESP32-S3-MINI-1' },
+    "id": "prod-breadboard",
+    "sku": "ZE-KIT-BB830",
+    "name": "830-Point Solderless Prototyping Breadboard",
+    "slug": "breadboard-ze-kit-bb830",
+    "category_id": "cat-kit",
+    "category_name": "Electronic Kits",
+    "category_slug": "electronic-kits",
+    "manufacturer": "Z-Labs Prototyping",
+    "short_description": "3D-inspected 830-Point Solderless Prototyping Breadboard (Up to 30V, 2.54mm Pitch Tie-Points).",
+    "description": "Genuine 830-Point Solderless Prototyping Breadboard from Z-Labs Prototyping. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 190,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "Up to 30V",
+    "current_rating": "1.0A",
+    "interface_type": "2.54mm Pitch Tie-Points",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/arduino_breadboard_-_low_poly.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
     ],
-    rating_avg: 4.8,
-    review_count: 31,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 81,
+    "reorder_level": 15,
+    "supplier_name": "Z-Labs Prototyping",
+    "warehouse_bin": "Z-01",
+    "compatibility_tags": [
+      "Up",
+      "2.54mm Pitch Tie-Points"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "Up to 30V"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "1.0A"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "2.54mm Pitch Tie-Points"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 20
   },
   {
-    id: 'prod-rpi-nvme',
-    model_3d_url: '/models/raspberry_pi_3.glb',
-    sku: 'ZE-RPI-PCIE-NVME',
-    name: 'Raspberry Pi 5 PCIe Gen3 M.2 NVMe Base HAT+',
-    slug: 'raspberry-pi-5-pcie-nvme-hat',
-    category_id: 'cat-rpi',
-    category_name: 'Raspberry Pi Accessories',
-    category_slug: 'raspberry-pi-accessories',
-    manufacturer: 'Z-Labs Hardware',
-    short_description: 'Impedance-matched PCIe Gen3 x1 M.2 2280 NVMe carrier board with integrated 5V 5A Buck.',
-    description: 'Transforms Raspberry Pi 5 into a silent industrial edge workstation with 850 MB/s NVMe boot throughput and CNC-milled thermal clearance.',
-    price_inr: 1890,
-    discount_percent: 0,
-    gst_rate: 18,
-    operating_voltage: '5V PCIe FFC + Pogo',
-    current_rating: '3.0A NVMe rail',
-    interface_type: 'PCIe Gen3 x1 (M-Key 2230/2242/2280)',
-    package_type: 'HAT+ Form Factor',
-    datasheet_url: 'https://www.raspberrypi.com/documentation/accessories/m2-hat-plus.html',
-    model_3d_type: 'dev_board',
-    image_url: '/images/components/rpi5.jpg',
-    gallery_urls: ['/images/components/rpi5.jpg'],
-    is_featured: false,
-    is_bestseller: false,
-    is_archived: false,
-    stock_available: 33,
-    reorder_level: 10,
-    supplier_name: 'Z-Labs Peenya Fab',
-    warehouse_bin: 'P-03-HAT',
-    compatibility_tags: ['Raspberry-Pi-5', 'PCIe-Gen3', 'NVMe', 'Edge-Compute'],
-    related_product_ids: ['prod-buck5v'],
-    specifications: [
-      { spec_key: 'Bus Speed', spec_value: 'PCIe 3.0 x1 (8 GT/s)' },
-      { spec_key: 'Supported SSDs', spec_value: '2230, 2242, 2280 M-Key' },
+    "id": "prod-rpi3",
+    "sku": "ZE-RPI-3B",
+    "name": "Raspberry Pi 3 Model B Single-Board Computer",
+    "slug": "rpi3-ze-rpi-3b",
+    "category_id": "cat-rpi",
+    "category_name": "Raspberry Pi Accessories",
+    "category_slug": "raspberry-pi-accessories",
+    "manufacturer": "Raspberry Pi Foundation",
+    "short_description": "3D-inspected Raspberry Pi 3 Model B Single-Board Computer (5V 2.5A Micro-USB, Wi-Fi, BLE, Ethernet, 40-Pin GPIO).",
+    "description": "Genuine Raspberry Pi 3 Model B Single-Board Computer from Raspberry Pi Foundation. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 3850,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "5V 2.5A Micro-USB",
+    "current_rating": "2.5A",
+    "interface_type": "Wi-Fi, BLE, Ethernet, 40-Pin GPIO",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/raspberry_pi_3.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
     ],
-    rating_avg: 4.9,
-    review_count: 17,
+    "is_featured": true,
+    "is_bestseller": true,
+    "is_archived": false,
+    "stock_available": 88,
+    "reorder_level": 15,
+    "supplier_name": "Raspberry Pi Foundation",
+    "warehouse_bin": "Z-02",
+    "compatibility_tags": [
+      "5V",
+      "Wi-Fi"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "5V 2.5A Micro-USB"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "2.5A"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "Wi-Fi, BLE, Ethernet, 40-Pin GPIO"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 21
   },
   {
-    id: 'prod-buck5v',
-    sku: 'ZE-PWR-TPS54302-5V',
-    name: 'Isolated 24V-to-5V 5A Precision Laboratory Buck Module',
-    slug: 'isolated-24v-to-5v-5a-buck-module',
-    category_id: 'cat-pwr',
-    category_name: 'Power Supplies',
-    category_slug: 'power-supplies',
-    manufacturer: 'Texas Instruments / Z-Labs',
-    short_description: '96% efficiency synchronous step-down converter with <12 mVpp output ripple and OVP/OCP.',
-    description: 'Built for sensitive analog/RF instrumentation powered from 12V/24V industrial rails or 6S LiPo packs.',
-    price_inr: 780,
-    discount_percent: 0,
-    gst_rate: 18,
-    operating_voltage: '7V – 36V DC Input → 5.00V ±1% Out',
-    current_rating: '5.0A continuous',
-    interface_type: 'Screw Terminal + 2.54mm Pin Header',
-    package_type: '4-Layer Shielded PCB',
-    datasheet_url: 'https://www.ti.com/lit/ds/symlink/tps54302.pdf',
-    model_3d_type: 'module',
-    image_url: '/images/components/buck-converter.jpg',
-    gallery_urls: ['/images/components/buck-converter.jpg'],
-    is_featured: false,
-    is_bestseller: false,
-    is_archived: false,
-    stock_available: 8,
-    reorder_level: 18,
-    supplier_name: 'TI Store India',
-    warehouse_bin: 'PW-01-BUCK',
-    compatibility_tags: ['5V-Rail', 'Low-Ripple', 'Industrial-24V'],
-    related_product_ids: ['prod-stm32h7', 'prod-rpi-nvme'],
-    specifications: [
-      { spec_key: 'Efficiency', spec_value: '96.2% @ 24V→5V 2.5A' },
-      { spec_key: 'Switching Freq', spec_value: '400 kHz' },
+    "id": "prod-rpi-core",
+    "sku": "ZE-RPI-SBC",
+    "name": "Raspberry Pi Embedded Compute Board",
+    "slug": "rpi-core-ze-rpi-sbc",
+    "category_id": "cat-rpi",
+    "category_name": "Raspberry Pi Accessories",
+    "category_slug": "raspberry-pi-accessories",
+    "manufacturer": "Raspberry Pi Foundation",
+    "short_description": "3D-inspected Raspberry Pi Embedded Compute Board (5V DC, HDMI, USB, 40-Pin GPIO).",
+    "description": "Genuine Raspberry Pi Embedded Compute Board from Raspberry Pi Foundation. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 4200,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "5V DC",
+    "current_rating": "3.0A",
+    "interface_type": "HDMI, USB, 40-Pin GPIO",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/raspberry.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
     ],
-    rating_avg: 4.8,
-    review_count: 26,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 95,
+    "reorder_level": 15,
+    "supplier_name": "Raspberry Pi Foundation",
+    "warehouse_bin": "Z-03",
+    "compatibility_tags": [
+      "5V",
+      "HDMI"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "5V DC"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "3.0A"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "HDMI, USB, 40-Pin GPIO"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 22
   },
   {
-    id: 'prod-fpga-ice40',
-    sku: 'ZE-DEV-ICE40UP5K',
-    name: 'Lattice iCE40UP5K Open-Source FPGA Development Board',
-    slug: 'lattice-ice40up5k-fpga-board',
-    category_id: 'cat-dev',
-    category_name: 'Development Boards',
-    category_slug: 'development-boards',
-    manufacturer: 'Lattice Semiconductor',
-    short_description: '5,280 LUT FPGA with 128 KB SPRAM, 8 DSP blocks, and full IceStorm open-source toolchain support.',
-    description: 'Ideal for hardware-in-the-loop timing, high-speed protocol bridging, and RISC-V soft-core research.',
-    price_inr: 3850,
-    discount_percent: 0,
-    gst_rate: 18,
-    operating_voltage: '3.3V I/O (USB-C 5V)',
-    current_rating: '150 mA typical',
-    interface_type: 'USB-C FT2232H, 32x PMOD GPIO',
-    package_type: '6-Layer ENIG Evaluation Board',
-    datasheet_url: 'https://www.latticesemi.com/iCE40UltraPlus',
-    model_3d_type: 'dev_board',
-    image_url: '/images/components/stm32.jpg',
-    gallery_urls: ['/images/components/stm32.jpg'],
-    is_featured: false,
-    is_bestseller: false,
-    is_archived: false,
-    stock_available: 21,
-    reorder_level: 8,
-    supplier_name: 'Mouser Industrial Direct',
-    warehouse_bin: 'F-01-ICE40',
-    compatibility_tags: ['FPGA', '3.3V-Logic', 'RISC-V', 'PMOD'],
-    related_product_ids: ['prod-stm32h7'],
-    specifications: [
-      { spec_key: 'Logic Cells', spec_value: '5,280 LUT4' },
-      { spec_key: 'Toolchain', spec_value: 'Yosys + nextpnr-ice40' },
+    "id": "prod-mpu6050",
+    "sku": "ZE-SEN-MPU6050",
+    "name": "MPU-6050 6-Axis Gyroscope + Accelerometer",
+    "slug": "mpu6050-ze-sen-mpu6050",
+    "category_id": "cat-sen",
+    "category_name": "Sensors",
+    "category_slug": "sensors",
+    "manufacturer": "TDK InvenSense",
+    "short_description": "3D-inspected MPU-6050 6-Axis Gyroscope + Accelerometer (3.3V \u2013 5V, I2C (400 kHz)).",
+    "description": "Genuine MPU-6050 6-Axis Gyroscope + Accelerometer from TDK InvenSense. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 280,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "3.3V \u2013 5V",
+    "current_rating": "3.9 mA",
+    "interface_type": "I2C (400 kHz)",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/mpu_6050_free_download.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
     ],
-    rating_avg: 4.9,
-    review_count: 9,
+    "is_featured": true,
+    "is_bestseller": true,
+    "is_archived": false,
+    "stock_available": 102,
+    "reorder_level": 15,
+    "supplier_name": "TDK InvenSense",
+    "warehouse_bin": "Z-04",
+    "compatibility_tags": [
+      "3.3V",
+      "I2C (400 kHz)"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "3.3V \u2013 5V"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "3.9 mA"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "I2C (400 kHz)"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 23
   },
   {
-    id: 'prod-kit-lab',
-    sku: 'ZE-KIT-BENCH-PRO',
-    name: 'Z-Labs Embedded Telemetry & Bench Calibration Kit',
-    slug: 'z-labs-embedded-telemetry-kit',
-    category_id: 'cat-kit',
-    category_name: 'Electronic Kits',
-    category_slug: 'electronic-kits',
-    manufacturer: 'Z-Electronics Lab',
-    short_description: 'Complete laboratory kit with ESP32-S3, ICM-42688-P IMU, LoRa SX1262, and precision buck rail.',
-    description: 'Curated by Z-Electronics Core Engineers for university labs, robotics teams, and rapid field-telemetry prototyping.',
-    price_inr: 4950,
-    discount_percent: 12,
-    gst_rate: 18,
-    operating_voltage: '5V USB-C / 12V–24V DC',
-    current_rating: '1.5A max',
-    interface_type: 'Wi-Fi, BLE, LoRa 868 MHz, SPI, I2C',
-    package_type: 'ESD Laboratory Pelican Case',
-    datasheet_url: 'https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf',
-    model_3d_type: 'dev_board',
-    image_url: '/images/components/imu.jpg',
-    gallery_urls: ['/images/components/imu.jpg'],
-    is_featured: true,
-    is_bestseller: false,
-    is_archived: false,
-    stock_available: 19,
-    reorder_level: 10,
-    supplier_name: 'Z-Labs Internal Assembly',
-    warehouse_bin: 'K-01-LAB',
-    compatibility_tags: ['3.3V-Logic', 'LoRa', 'Wi-Fi', 'Lab-Kit', 'University'],
-    related_product_ids: ['prod-esp32s3', 'prod-imu6050', 'prod-lora-sx1262'],
-    specifications: [
-      { spec_key: 'Included Boards', spec_value: 'ESP32-S3 + ICM-42688-P + SX1262 + 5V Buck' },
-      { spec_key: 'Documentation', spec_value: '48-page Printed Lab Manual + Schematics' },
+    "id": "prod-mpu5050",
+    "sku": "ZE-SEN-MPU6050B",
+    "name": "GY-521 6-Axis Inertial IMU Breakout",
+    "slug": "mpu5050-ze-sen-mpu6050b",
+    "category_id": "cat-sen",
+    "category_name": "Sensors",
+    "category_slug": "sensors",
+    "manufacturer": "TDK InvenSense",
+    "short_description": "3D-inspected GY-521 6-Axis Inertial IMU Breakout (3.3V \u2013 5V, I2C).",
+    "description": "Genuine GY-521 6-Axis Inertial IMU Breakout from TDK InvenSense. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 295,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "3.3V \u2013 5V",
+    "current_rating": "3.9 mA",
+    "interface_type": "I2C",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/acelerometro_e_giroscopio_mpu5050.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
     ],
-    rating_avg: 5.0,
-    review_count: 16,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 109,
+    "reorder_level": 15,
+    "supplier_name": "TDK InvenSense",
+    "warehouse_bin": "Z-05",
+    "compatibility_tags": [
+      "3.3V",
+      "I2C"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "3.3V \u2013 5V"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "3.9 mA"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "I2C"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 24
   },
   {
-    id: 'prod-custom-carrier',
-    sku: 'ZE-CST-PCBA-4L',
-    name: 'Custom 4-Layer Industrial Sensor Carrier PCBA (Turnkey)',
-    slug: 'custom-4-layer-industrial-sensor-carrier-pcba',
-    category_id: 'cat-cst',
-    category_name: 'Custom Project Products',
-    category_slug: 'custom-project-products',
-    manufacturer: 'Z-Electronics Custom Lab',
-    short_description: 'Bespoke ENIG 4-layer SMT assembly, AOI optical audit, and firmware burn-in by our Core Team.',
-    description: 'Turnkey custom hardware unit fabricated and verified in our Bengaluru facility with full electrical test report.',
-    price_inr: 8500,
-    discount_percent: 0,
-    gst_rate: 18,
-    operating_voltage: 'Custom (3.3V – 48V)',
-    current_rating: 'Per specification',
-    interface_type: 'CAN-FD / RS-485 / Ethernet / RF',
-    package_type: 'Conformal Coated Assembly',
-    datasheet_url: 'https://www.st.com/resource/en/datasheet/stm32h743vi.pdf',
-    model_3d_type: 'dev_board',
-    image_url: '/images/components/stm32.jpg',
-    gallery_urls: ['/images/components/stm32.jpg'],
-    is_featured: false,
-    is_bestseller: false,
-    is_archived: false,
-    stock_available: 12,
-    reorder_level: 5,
-    supplier_name: 'Z-Labs Peenya Fab',
-    warehouse_bin: 'Z-01-CUSTOM',
-    compatibility_tags: ['Industrial', 'Custom-PCBA', 'AOI-Verified'],
-    related_product_ids: ['prod-stm32h7', 'prod-buck5v'],
-    specifications: [
-      { spec_key: 'PCB Finish', spec_value: 'ENIG Gold, 4-Layer FR4 Tg170' },
-      { spec_key: 'Verification', spec_value: 'Automated Optical Inspection + Thermal Burn-in' },
+    "id": "prod-dht22",
+    "sku": "ZE-SEN-DHT22",
+    "name": "DHT22 Digital Temperature & Humidity Sensor",
+    "slug": "dht22-ze-sen-dht22",
+    "category_id": "cat-sen",
+    "category_name": "Sensors",
+    "category_slug": "sensors",
+    "manufacturer": "Aosong Electronics",
+    "short_description": "3D-inspected DHT22 Digital Temperature & Humidity Sensor (3.3V \u2013 5.5V, 1-Wire Digital).",
+    "description": "Genuine DHT22 Digital Temperature & Humidity Sensor from Aosong Electronics. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 320,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "3.3V \u2013 5.5V",
+    "current_rating": "1.5 mA",
+    "interface_type": "1-Wire Digital",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/dht22_temperature_sensor_module.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
     ],
-    rating_avg: 5.0,
-    review_count: 7,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 116,
+    "reorder_level": 15,
+    "supplier_name": "Aosong Electronics",
+    "warehouse_bin": "Z-06",
+    "compatibility_tags": [
+      "3.3V",
+      "1-Wire Digital"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "3.3V \u2013 5.5V"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "1.5 mA"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "1-Wire Digital"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 25
   },
   {
-    id: 'prod-dht22-3d',
-    sku: 'ZE-SEN-DHT22-PRO',
-    name: 'DHT22 / AM2302 Digital Temperature & Humidity Sensor',
-    slug: 'dht22-temperature-humidity-sensor',
-    category_id: 'cat-sen',
-    category_name: 'Sensors',
-    category_slug: 'sensors',
-    manufacturer: 'Aosong Electronics',
-    short_description: 'Calibrated capacitive humidity (±2% RH) and thermistor temperature (±0.5°C) digital sensor.',
-    description: 'Single-wire digital sensor ideal for environmental nodes, cleanroom monitoring, and greenhouse telemetry. Includes interactive 3D model inspection.',
-    price_inr: 320,
-    discount_percent: 0,
-    gst_rate: 18,
-    operating_voltage: '3.3V – 5.5V DC',
-    current_rating: '1.5 mA measuring',
-    interface_type: '1-Wire Digital',
-    package_type: '3-Pin Breakout PCB',
-    datasheet_url: 'https://www.sparkfun.com/datasheets/Sensors/Temperature/DHT22.pdf',
-    model_3d_type: 'sensor',
-    model_3d_url: '/models/dht22_temperature_sensor_module.glb',
-    image_url: '/images/components/imu.jpg',
-    gallery_urls: ['/images/components/imu.jpg'],
-    is_featured: false,
-    is_bestseller: false,
-    is_archived: false,
-    stock_available: 110,
-    reorder_level: 20,
-    supplier_name: 'Aosong Direct',
-    warehouse_bin: 'S-04-DHT',
-    compatibility_tags: ['3.3V-Logic', '5V-Logic', 'Environmental'],
-    related_product_ids: ['prod-esp32s3', 'prod-arduino-giga'],
-    specifications: [
-      { spec_key: 'Humidity Range', spec_value: '0 – 100% RH (±2%)' },
-      { spec_key: 'Temp Range', spec_value: '-40°C to +80°C' },
+    "id": "prod-lm35",
+    "sku": "ZE-SEN-LM35",
+    "name": "LM35 Precision Centigrade Temperature Sensor",
+    "slug": "lm35-ze-sen-lm35",
+    "category_id": "cat-sen",
+    "category_name": "Sensors",
+    "category_slug": "sensors",
+    "manufacturer": "Texas Instruments",
+    "short_description": "3D-inspected LM35 Precision Centigrade Temperature Sensor (4V \u2013 30V, Analog (10 mV/\u00b0C)).",
+    "description": "Genuine LM35 Precision Centigrade Temperature Sensor from Texas Instruments. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 120,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "4V \u2013 30V",
+    "current_rating": "60 \u00b5A",
+    "interface_type": "Analog (10 mV/\u00b0C)",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/sensor_de_temperatura_lm35.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
     ],
-    rating_avg: 4.8,
-    review_count: 18,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 123,
+    "reorder_level": 15,
+    "supplier_name": "Texas Instruments",
+    "warehouse_bin": "Z-07",
+    "compatibility_tags": [
+      "4V",
+      "Analog (10 mV/\u00b0C)"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "4V \u2013 30V"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "60 \u00b5A"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "Analog (10 mV/\u00b0C)"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 26
   },
   {
-    id: 'prod-hcsr04-3d',
-    sku: 'ZE-SEN-HCSR04',
-    name: 'HC-SR04 Precision Ultrasonic Distance Ranging Module',
-    slug: 'hc-sr04-ultrasonic-ranging-module',
-    category_id: 'cat-sen',
-    category_name: 'Sensors',
-    category_slug: 'sensors',
-    manufacturer: 'Z-Labs Sensors',
-    short_description: '2 cm to 400 cm non-contact sonar ranging module with 3 mm resolution.',
-    description: 'Dual 40 kHz ultrasonic transducers with onboard control logic for robotics obstacle avoidance and tank level sensing.',
-    price_inr: 185,
-    discount_percent: 0,
-    gst_rate: 18,
-    operating_voltage: '5V DC',
-    current_rating: '15 mA',
-    interface_type: 'TRIG / ECHO Digital',
-    package_type: '4-Pin PCB Module',
-    datasheet_url: 'https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf',
-    model_3d_type: 'sensor',
-    model_3d_url: '/models/sensor_ultrasonik_3d.glb',
-    image_url: '/images/components/imu.jpg',
-    gallery_urls: ['/images/components/imu.jpg'],
-    is_featured: false,
-    is_bestseller: false,
-    is_archived: false,
-    stock_available: 165,
-    reorder_level: 25,
-    supplier_name: 'Z-Labs Direct',
-    warehouse_bin: 'S-06-SONAR',
-    compatibility_tags: ['5V-Logic', 'Robotics', 'Proximity'],
-    related_product_ids: ['prod-arduino-giga'],
-    specifications: [
-      { spec_key: 'Measuring Angle', spec_value: '15° Effective' },
-      { spec_key: 'Range', spec_value: '2 cm – 400 cm' },
+    "id": "prod-mq135",
+    "sku": "ZE-SEN-MQ135",
+    "name": "MQ-135 Air Quality & Gas Sensor Module",
+    "slug": "mq135-ze-sen-mq135",
+    "category_id": "cat-sen",
+    "category_name": "Sensors",
+    "category_slug": "sensors",
+    "manufacturer": "Winsen Electronics",
+    "short_description": "3D-inspected MQ-135 Air Quality & Gas Sensor Module (5V DC, Analog + Digital Threshold).",
+    "description": "Genuine MQ-135 Air Quality & Gas Sensor Module from Winsen Electronics. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 240,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "5V DC",
+    "current_rating": "150 mA heater",
+    "interface_type": "Analog + Digital Threshold",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/luchtkwaliteit_sensor_mq-135__gas_sensor_mq-135.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
     ],
-    rating_avg: 4.7,
-    review_count: 29,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 130,
+    "reorder_level": 15,
+    "supplier_name": "Winsen Electronics",
+    "warehouse_bin": "Z-08",
+    "compatibility_tags": [
+      "5V",
+      "Analog + Digital Threshold"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "5V DC"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "150 mA heater"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "Analog + Digital Threshold"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 27
   },
   {
-    id: 'prod-oled128-3d',
-    sku: 'ZE-DEV-OLED128X64',
-    name: '0.96" 128×64 I2C OLED Graphic Display (SSD1306)',
-    slug: 'oled-128x64-i2c-display-ssd1306',
-    category_id: 'cat-dev',
-    category_name: 'Development Boards',
-    category_slug: 'development-boards',
-    manufacturer: 'Solomon Systech / Z-Labs',
-    short_description: 'High-contrast self-emissive 128×64 OLED panel over 4-pin I2C.',
-    description: 'Crisp telemetry readout display for bench instruments, battery monitors, and ESP32/STM32 prototypes.',
-    price_inr: 295,
-    discount_percent: 0,
-    gst_rate: 18,
-    operating_voltage: '3.3V – 5V',
-    current_rating: '20 mA typical',
-    interface_type: 'I2C (0x3C / 0x3D)',
-    package_type: '4-Pin Header PCB',
-    datasheet_url: 'https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf',
-    model_3d_type: 'module',
-    model_3d_url: '/models/display_oled_128x64.glb',
-    image_url: '/images/components/esp32.jpg',
-    gallery_urls: ['/images/components/esp32.jpg'],
-    is_featured: false,
-    is_bestseller: false,
-    is_archived: false,
-    stock_available: 94,
-    reorder_level: 20,
-    supplier_name: 'Z-Labs Direct',
-    warehouse_bin: 'D-08-OLED',
-    compatibility_tags: ['3.3V-Logic', '5V-Logic', 'I2C'],
-    related_product_ids: ['prod-esp32s3', 'prod-stm32h7'],
-    specifications: [
-      { spec_key: 'Resolution', spec_value: '128 × 64 pixels' },
-      { spec_key: 'Driver IC', spec_value: 'SSD1306' },
+    "id": "prod-hcsr04",
+    "sku": "ZE-SEN-HCSR04",
+    "name": "HC-SR04 Ultrasonic Distance Sensor",
+    "slug": "hcsr04-ze-sen-hcsr04",
+    "category_id": "cat-sen",
+    "category_name": "Sensors",
+    "category_slug": "sensors",
+    "manufacturer": "Z-Labs Sensors",
+    "short_description": "3D-inspected HC-SR04 Ultrasonic Distance Sensor (5V DC, TRIG / ECHO Digital).",
+    "description": "Genuine HC-SR04 Ultrasonic Distance Sensor from Z-Labs Sensors. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 185,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "5V DC",
+    "current_rating": "15 mA",
+    "interface_type": "TRIG / ECHO Digital",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/sensor_ultrasonik_3d.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
     ],
-    rating_avg: 4.9,
-    review_count: 24,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 137,
+    "reorder_level": 15,
+    "supplier_name": "Z-Labs Sensors",
+    "warehouse_bin": "Z-01",
+    "compatibility_tags": [
+      "5V",
+      "TRIG / ECHO Digital"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "5V DC"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "15 mA"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "TRIG / ECHO Digital"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 28
   },
   {
-    id: 'prod-rfid-rc522',
-    sku: 'ZE-COM-RFID-RC522',
-    name: 'MFRC522 13.56 MHz RFID / NFC Reader-Writer Module',
-    slug: 'mfrc522-rfid-nfc-reader-module',
-    category_id: 'cat-com',
-    category_name: 'Communication Modules',
-    category_slug: 'communication-modules',
-    manufacturer: 'NXP / Z-Labs',
-    short_description: 'ISO/IEC 14443 A/MIFARE contactless 13.56 MHz transceiver with integrated PCB antenna.',
-    description: 'High-integration contactless reader module for access control, lab inventory tagging, and smart locks.',
-    price_inr: 260,
-    discount_percent: 0,
-    gst_rate: 18,
-    operating_voltage: '3.3V DC',
-    current_rating: '13 – 26 mA',
-    interface_type: 'SPI (10 Mbps)',
-    package_type: 'PCB Antenna Module',
-    datasheet_url: 'https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf',
-    model_3d_type: 'module',
-    model_3d_url: '/models/rfid-rc522_arduino_uno_compatible.glb',
-    image_url: '/images/components/esp32.jpg',
-    gallery_urls: ['/images/components/esp32.jpg'],
-    is_featured: false,
-    is_bestseller: false,
-    is_archived: false,
-    stock_available: 72,
-    reorder_level: 15,
-    supplier_name: 'NXP Authorized',
-    warehouse_bin: 'C-05-RFID',
-    compatibility_tags: ['3.3V-Logic', 'SPI', 'NFC'],
-    related_product_ids: ['prod-esp32s3', 'prod-stm32h7'],
-    specifications: [
-      { spec_key: 'Carrier Freq', spec_value: '13.56 MHz' },
-      { spec_key: 'Read Distance', spec_value: 'Up to 50 mm' },
+    "id": "prod-hcsr04-ind",
+    "sku": "ZE-SEN-HCSR04-IND",
+    "name": "HC-SR04 Industrial Ultrasonic Sonar Probe",
+    "slug": "hcsr04-ind-ze-sen-hcsr04-ind",
+    "category_id": "cat-sen",
+    "category_name": "Sensors",
+    "category_slug": "sensors",
+    "manufacturer": "Z-Labs Sensors",
+    "short_description": "3D-inspected HC-SR04 Industrial Ultrasonic Sonar Probe (5V DC, TRIG / ECHO Digital).",
+    "description": "Genuine HC-SR04 Industrial Ultrasonic Sonar Probe from Z-Labs Sensors. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 260,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "5V DC",
+    "current_rating": "15 mA",
+    "interface_type": "TRIG / ECHO Digital",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/3d_pbr_rusty_hc-sr04_ultrasonic_sensor.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
     ],
-    rating_avg: 4.8,
-    review_count: 14,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 144,
+    "reorder_level": 15,
+    "supplier_name": "Z-Labs Sensors",
+    "warehouse_bin": "Z-02",
+    "compatibility_tags": [
+      "5V",
+      "TRIG / ECHO Digital"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "5V DC"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "15 mA"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "TRIG / ECHO Digital"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 29
   },
   {
-    id: 'prod-hc05-bt',
-    sku: 'ZE-COM-HC05-BT',
-    name: 'HC-05 Dual-Mode Bluetooth SPP Serial Transceiver',
-    slug: 'hc-05-bluetooth-serial-transceiver',
-    category_id: 'cat-com',
-    category_name: 'Communication Modules',
-    category_slug: 'communication-modules',
-    manufacturer: 'Z-Labs Wireless',
-    short_description: 'Class 2 Bluetooth 2.0+EDR UART bridge configurable as Master or Slave.',
-    description: 'Plug-and-play wireless UART link for bench telemetry, Arduino debugging, and robotic serial control.',
-    price_inr: 390,
-    discount_percent: 0,
-    gst_rate: 18,
-    operating_voltage: '3.6V – 6V VCC (3.3V UART)',
-    current_rating: '30 mA pairing',
-    interface_type: 'UART (9600–1382400 bps)',
-    package_type: '6-Pin Breakout',
-    datasheet_url: 'https://components101.com/sites/default/files/component_datasheet/HC-05%20Datasheet.pdf',
-    model_3d_type: 'module',
-    model_3d_url: '/models/hc-05_bluetooth_module.glb',
-    image_url: '/images/components/esp32.jpg',
-    gallery_urls: ['/images/components/esp32.jpg'],
-    is_featured: false,
-    is_bestseller: false,
-    is_archived: false,
-    stock_available: 58,
-    reorder_level: 12,
-    supplier_name: 'Z-Labs Wireless',
-    warehouse_bin: 'C-09-BT',
-    compatibility_tags: ['3.3V-Logic', 'UART', 'Bluetooth'],
-    related_product_ids: ['prod-arduino-giga'],
-    specifications: [
-      { spec_key: 'Range', spec_value: '10 m Class 2' },
-      { spec_key: 'Default Baud', spec_value: '9600 bps' },
+    "id": "prod-ir-obs",
+    "sku": "ZE-SEN-IROBS",
+    "name": "IR Obstacle Avoidance Proximity Sensor",
+    "slug": "ir-obs-ze-sen-irobs",
+    "category_id": "cat-sen",
+    "category_name": "Sensors",
+    "category_slug": "sensors",
+    "manufacturer": "Z-Labs Sensors",
+    "short_description": "3D-inspected IR Obstacle Avoidance Proximity Sensor (3.3V \u2013 5V, Digital Comparator OUT).",
+    "description": "Genuine IR Obstacle Avoidance Proximity Sensor from Z-Labs Sensors. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 95,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "3.3V \u2013 5V",
+    "current_rating": "20 mA",
+    "interface_type": "Digital Comparator OUT",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/infrared_sensor_ir_sensor.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
     ],
-    rating_avg: 4.7,
-    review_count: 21,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 31,
+    "reorder_level": 15,
+    "supplier_name": "Z-Labs Sensors",
+    "warehouse_bin": "Z-03",
+    "compatibility_tags": [
+      "3.3V",
+      "Digital Comparator OUT"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "3.3V \u2013 5V"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "20 mA"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "Digital Comparator OUT"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 30
   },
   {
-    id: 'prod-relay-5v10a',
-    sku: 'ZE-PWR-RELAY-5V10A',
-    name: '1-Channel 5V 10A Opto-Isolated Relay Control Module',
-    slug: '1-channel-5v-10a-opto-relay-module',
-    category_id: 'cat-pwr',
-    category_name: 'Power Supplies',
-    category_slug: 'power-supplies',
-    manufacturer: 'Songle / Z-Labs',
-    short_description: 'Optocoupler-isolated 10A / 250V AC switching stage with flyback protection.',
-    description: 'Safe galvanic isolation between 3.3V/5V microcontroller logic and high-voltage AC/DC loads.',
-    price_inr: 145,
-    discount_percent: 0,
-    gst_rate: 18,
-    operating_voltage: '5V DC Coil',
-    current_rating: '10A @ 250V AC / 30V DC',
-    interface_type: 'Active-Low / High Digital IN',
-    package_type: 'Screw Terminal PCB',
-    datasheet_url: 'https://www.circuitbasics.com/wp-content/uploads/2015/11/SRD-05VDC-SL-C-Datasheet.pdf',
-    model_3d_type: 'module',
-    model_3d_url: '/models/relay_1_channel_to_5v_10a_arduino_compatible.glb',
-    image_url: '/images/components/buck-converter.jpg',
-    gallery_urls: ['/images/components/buck-converter.jpg'],
-    is_featured: false,
-    is_bestseller: false,
-    is_archived: false,
-    stock_available: 130,
-    reorder_level: 25,
-    supplier_name: 'Z-Labs Direct',
-    warehouse_bin: 'PW-04-RLY',
-    compatibility_tags: ['5V-Logic', 'Opto-Isolated', 'AC-Switching'],
-    related_product_ids: ['prod-arduino-giga', 'prod-esp32s3'],
-    specifications: [
-      { spec_key: 'Contact Rating', spec_value: '10A 250VAC / 10A 30VDC' },
-      { spec_key: 'Isolation', spec_value: 'Optocoupler PC817' },
+    "id": "prod-ir-tx",
+    "sku": "ZE-DIO-IRTX",
+    "name": "38 kHz Infrared Emitter Module",
+    "slug": "ir-tx-ze-dio-irtx",
+    "category_id": "cat-dio",
+    "category_name": "Diodes",
+    "category_slug": "diodes",
+    "manufacturer": "Vishay / Z-Labs",
+    "short_description": "3D-inspected 38 kHz Infrared Emitter Module (5V DC, Digital PWM).",
+    "description": "Genuine 38 kHz Infrared Emitter Module from Vishay / Z-Labs. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 85,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "5V DC",
+    "current_rating": "20 mA",
+    "interface_type": "Digital PWM",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/arduino_infrared_emitter_module.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
     ],
-    rating_avg: 4.8,
-    review_count: 37,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 38,
+    "reorder_level": 15,
+    "supplier_name": "Vishay / Z-Labs",
+    "warehouse_bin": "Z-04",
+    "compatibility_tags": [
+      "5V",
+      "Digital PWM"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "5V DC"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "20 mA"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "Digital PWM"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 31
   },
   {
-    id: 'prod-esp32-cam',
-    sku: 'ZE-ESP-CAM-OV2640',
-    name: 'ESP32-CAM Wi-Fi + OV2640 Vision Shield',
-    slug: 'esp32-cam-wifi-vision-shield',
-    category_id: 'cat-esp',
-    category_name: 'ESP32 Boards',
-    category_slug: 'esp32-boards',
-    manufacturer: 'Ai-Thinker / Z-Labs',
-    short_description: 'Ultra-compact ESP32 vision node with 2 MP OV2640 camera and microSD slot.',
-    description: 'Ideal for automated optical inspection (AOI), remote lab monitoring, and edge AI image capture.',
-    price_inr: 690,
-    discount_percent: 0,
-    gst_rate: 18,
-    operating_voltage: '5V DC (3.3V I/O)',
-    current_rating: '310 mA peak',
-    interface_type: 'Wi-Fi, BLE, UART, microSD',
-    package_type: 'DIP-16 Camera Module',
-    datasheet_url: 'https://docs.ai-thinker.com/en/esp32-cam',
-    model_3d_type: 'dev_board',
-    model_3d_url: '/models/camera_shield_esp32-cam__wemos_d1_mini.glb',
-    image_url: '/images/components/esp32.jpg',
-    gallery_urls: ['/images/components/esp32.jpg'],
-    is_featured: false,
-    is_bestseller: false,
-    is_archived: false,
-    stock_available: 44,
-    reorder_level: 10,
-    supplier_name: 'Ai-Thinker Direct',
-    warehouse_bin: 'B-09-CAM',
-    compatibility_tags: ['3.3V-Logic', 'Wi-Fi', 'Vision', 'Edge-AI'],
-    related_product_ids: ['prod-esp32s3', 'prod-buck5v'],
-    specifications: [
-      { spec_key: 'Camera', spec_value: 'OV2640 2 MP UXGA' },
-      { spec_key: 'PSRAM', spec_value: '4 MB External' },
+    "id": "prod-soil",
+    "sku": "ZE-SEN-SOIL",
+    "name": "Soil Moisture Hygrometer Sensor Probe",
+    "slug": "soil-ze-sen-soil",
+    "category_id": "cat-sen",
+    "category_name": "Sensors",
+    "category_slug": "sensors",
+    "manufacturer": "Z-Labs Sensors",
+    "short_description": "3D-inspected Soil Moisture Hygrometer Sensor Probe (3.3V \u2013 5V, Analog + Digital).",
+    "description": "Genuine Soil Moisture Hygrometer Sensor Probe from Z-Labs Sensors. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 140,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "3.3V \u2013 5V",
+    "current_rating": "35 mA",
+    "interface_type": "Analog + Digital",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/sensor_de_umidade_do_solo.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
     ],
-    rating_avg: 4.8,
-    review_count: 19,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 45,
+    "reorder_level": 15,
+    "supplier_name": "Z-Labs Sensors",
+    "warehouse_bin": "Z-05",
+    "compatibility_tags": [
+      "3.3V",
+      "Analog + Digital"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "3.3V \u2013 5V"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "35 mA"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "Analog + Digital"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 32
   },
   {
-    id: 'prod-arduino-nano',
-    sku: 'ZE-ARD-NANO-V3',
-    name: 'Arduino Nano V3 Compact Breadboard MCU',
-    slug: 'arduino-nano-v3-compact-mcu',
-    category_id: 'cat-ard',
-    category_name: 'Arduino Boards',
-    category_slug: 'arduino-boards',
-    manufacturer: 'Arduino S.r.l.',
-    short_description: 'Breadboard-friendly ATmega328P controller with 14 digital I/O and 8 analog inputs.',
-    description: 'Compact 45×18 mm prototyping board for wearable, sensor-node, and university lab builds.',
-    price_inr: 540,
-    discount_percent: 0,
-    gst_rate: 18,
-    operating_voltage: '5V logic (7–12V VIN)',
-    current_rating: '40 mA max per pin',
-    interface_type: 'USB, UART, SPI, I2C',
-    package_type: 'DIP-30 Breadboard',
-    datasheet_url: 'https://docs.arduino.cc/resources/datasheets/A000005-datasheet.pdf',
-    model_3d_type: 'dev_board',
-    model_3d_url: '/models/arduino_nano_bella.glb',
-    image_url: '/images/components/arduino-uno.jpg',
-    gallery_urls: ['/images/components/arduino-uno.jpg'],
-    is_featured: false,
-    is_bestseller: false,
-    is_archived: false,
-    stock_available: 88,
-    reorder_level: 20,
-    supplier_name: 'Arduino Official',
-    warehouse_bin: 'A-12-NANO',
-    compatibility_tags: ['5V-Logic', 'Breadboard', 'SPI', 'I2C'],
-    related_product_ids: ['prod-dht22-3d', 'prod-oled128-3d'],
-    specifications: [
-      { spec_key: 'MCU', spec_value: 'ATmega328P @ 16 MHz' },
-      { spec_key: 'Flash / SRAM', spec_value: '32 KB / 2 KB' },
+    "id": "prod-ldr",
+    "sku": "ZE-SEN-LDR",
+    "name": "LDR Photoresistor Ambient Light Module",
+    "slug": "ldr-ze-sen-ldr",
+    "category_id": "cat-sen",
+    "category_name": "Sensors",
+    "category_slug": "sensors",
+    "manufacturer": "Z-Labs Sensors",
+    "short_description": "3D-inspected LDR Photoresistor Ambient Light Module (3.3V \u2013 5V, Analog + Digital).",
+    "description": "Genuine LDR Photoresistor Ambient Light Module from Z-Labs Sensors. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 90,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "3.3V \u2013 5V",
+    "current_rating": "15 mA",
+    "interface_type": "Analog + Digital",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/modulo_ldr.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
     ],
-    rating_avg: 4.9,
-    review_count: 41,
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 52,
+    "reorder_level": 15,
+    "supplier_name": "Z-Labs Sensors",
+    "warehouse_bin": "Z-06",
+    "compatibility_tags": [
+      "3.3V",
+      "Analog + Digital"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "3.3V \u2013 5V"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "15 mA"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "Analog + Digital"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 33
   },
+  {
+    "id": "prod-rfid",
+    "sku": "ZE-COM-RC522",
+    "name": "MFRC522 13.56 MHz RFID / NFC Reader",
+    "slug": "rfid-ze-com-rc522",
+    "category_id": "cat-com",
+    "category_name": "Communication Modules",
+    "category_slug": "communication-modules",
+    "manufacturer": "NXP Semiconductors",
+    "short_description": "3D-inspected MFRC522 13.56 MHz RFID / NFC Reader (3.3V DC, SPI (10 Mbps)).",
+    "description": "Genuine MFRC522 13.56 MHz RFID / NFC Reader from NXP Semiconductors. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 260,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "3.3V DC",
+    "current_rating": "26 mA",
+    "interface_type": "SPI (10 Mbps)",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/rfid-rc522_arduino_uno_compatible.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
+    ],
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 59,
+    "reorder_level": 15,
+    "supplier_name": "NXP Semiconductors",
+    "warehouse_bin": "Z-07",
+    "compatibility_tags": [
+      "3.3V",
+      "SPI (10 Mbps)"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "3.3V DC"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "26 mA"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "SPI (10 Mbps)"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 34
+  },
+  {
+    "id": "prod-hc05",
+    "sku": "ZE-COM-HC05",
+    "name": "HC-05 Bluetooth SPP Serial Transceiver",
+    "slug": "hc05-ze-com-hc05",
+    "category_id": "cat-com",
+    "category_name": "Communication Modules",
+    "category_slug": "communication-modules",
+    "manufacturer": "Z-Labs Wireless",
+    "short_description": "3D-inspected HC-05 Bluetooth SPP Serial Transceiver (3.6V \u2013 6V, UART Serial).",
+    "description": "Genuine HC-05 Bluetooth SPP Serial Transceiver from Z-Labs Wireless. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 390,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "3.6V \u2013 6V",
+    "current_rating": "30 mA",
+    "interface_type": "UART Serial",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/hc-05_bluetooth_module.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
+    ],
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 66,
+    "reorder_level": 15,
+    "supplier_name": "Z-Labs Wireless",
+    "warehouse_bin": "Z-08",
+    "compatibility_tags": [
+      "3.6V",
+      "UART Serial"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "3.6V \u2013 6V"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "30 mA"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "UART Serial"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 35
+  },
+  {
+    "id": "prod-nrf24-pa",
+    "sku": "ZE-COM-NRF24PA",
+    "name": "nRF24L01+ 2.4 GHz Long-Range RF Module",
+    "slug": "nrf24-pa-ze-com-nrf24pa",
+    "category_id": "cat-com",
+    "category_name": "Communication Modules",
+    "category_slug": "communication-modules",
+    "manufacturer": "Nordic Semiconductor",
+    "short_description": "3D-inspected nRF24L01+ 2.4 GHz Long-Range RF Module (3.3V DC, SPI).",
+    "description": "Genuine nRF24L01+ 2.4 GHz Long-Range RF Module from Nordic Semiconductor. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 340,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "3.3V DC",
+    "current_rating": "115 mA TX",
+    "interface_type": "SPI",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/modulo_rf_nrf24l01.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
+    ],
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 73,
+    "reorder_level": 15,
+    "supplier_name": "Nordic Semiconductor",
+    "warehouse_bin": "Z-01",
+    "compatibility_tags": [
+      "3.3V",
+      "SPI"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "3.3V DC"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "115 mA TX"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "SPI"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 36
+  },
+  {
+    "id": "prod-nrf24",
+    "sku": "ZE-COM-NRF24",
+    "name": "nRF24L01 2.4 GHz Wireless Transceiver",
+    "slug": "nrf24-ze-com-nrf24",
+    "category_id": "cat-com",
+    "category_name": "Communication Modules",
+    "category_slug": "communication-modules",
+    "manufacturer": "Nordic Semiconductor",
+    "short_description": "3D-inspected nRF24L01 2.4 GHz Wireless Transceiver (1.9V \u2013 3.6V, SPI).",
+    "description": "Genuine nRF24L01 2.4 GHz Wireless Transceiver from Nordic Semiconductor. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 190,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "1.9V \u2013 3.6V",
+    "current_rating": "13.5 mA",
+    "interface_type": "SPI",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/nrf_24l01_module.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
+    ],
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 80,
+    "reorder_level": 15,
+    "supplier_name": "Nordic Semiconductor",
+    "warehouse_bin": "Z-02",
+    "compatibility_tags": [
+      "1.9V",
+      "SPI"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "1.9V \u2013 3.6V"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "13.5 mA"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "SPI"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 37
+  },
+  {
+    "id": "prod-rf433-tx",
+    "sku": "ZE-COM-433TX",
+    "name": "433 MHz ASK RF Transmitter Module",
+    "slug": "rf433-tx-ze-com-433tx",
+    "category_id": "cat-com",
+    "category_name": "Communication Modules",
+    "category_slug": "communication-modules",
+    "manufacturer": "Z-Labs RF",
+    "short_description": "3D-inspected 433 MHz ASK RF Transmitter Module (3.5V \u2013 12V, DATA Digital).",
+    "description": "Genuine 433 MHz ASK RF Transmitter Module from Z-Labs RF. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 110,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "3.5V \u2013 12V",
+    "current_rating": "25 mA",
+    "interface_type": "DATA Digital",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/transmissor_rf_433mhz.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
+    ],
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 87,
+    "reorder_level": 15,
+    "supplier_name": "Z-Labs RF",
+    "warehouse_bin": "Z-03",
+    "compatibility_tags": [
+      "3.5V",
+      "DATA Digital"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "3.5V \u2013 12V"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "25 mA"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "DATA Digital"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 38
+  },
+  {
+    "id": "prod-rf433-rx",
+    "sku": "ZE-COM-433RX",
+    "name": "433 MHz Superheterodyne RF Receiver",
+    "slug": "rf433-rx-ze-com-433rx",
+    "category_id": "cat-com",
+    "category_name": "Communication Modules",
+    "category_slug": "communication-modules",
+    "manufacturer": "Z-Labs RF",
+    "short_description": "3D-inspected 433 MHz Superheterodyne RF Receiver (5V DC, DATA Digital).",
+    "description": "Genuine 433 MHz Superheterodyne RF Receiver from Z-Labs RF. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 130,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "5V DC",
+    "current_rating": "4 mA",
+    "interface_type": "DATA Digital",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/receptor_rf_433mhz.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
+    ],
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 94,
+    "reorder_level": 15,
+    "supplier_name": "Z-Labs RF",
+    "warehouse_bin": "Z-04",
+    "compatibility_tags": [
+      "5V",
+      "DATA Digital"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "5V DC"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "4 mA"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "DATA Digital"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 39
+  },
+  {
+    "id": "prod-lcd1602",
+    "sku": "ZE-DEV-LCD1602",
+    "name": "16\u00d72 Character Alphanumeric LCD Display",
+    "slug": "lcd1602-ze-dev-lcd1602",
+    "category_id": "cat-dev",
+    "category_name": "Development Boards",
+    "category_slug": "development-boards",
+    "manufacturer": "Hitachi / Z-Labs",
+    "short_description": "3D-inspected 16\u00d72 Character Alphanumeric LCD Display (5V DC, Parallel 4/8-Bit).",
+    "description": "Genuine 16\u00d72 Character Alphanumeric LCD Display from Hitachi / Z-Labs. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 210,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "5V DC",
+    "current_rating": "2 mA (120 mA BL)",
+    "interface_type": "Parallel 4/8-Bit",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/162__lcd_display.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
+    ],
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 101,
+    "reorder_level": 15,
+    "supplier_name": "Hitachi / Z-Labs",
+    "warehouse_bin": "Z-05",
+    "compatibility_tags": [
+      "5V",
+      "Parallel 4/8-Bit"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "5V DC"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "2 mA (120 mA BL)"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "Parallel 4/8-Bit"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 40
+  },
+  {
+    "id": "prod-oled128",
+    "sku": "ZE-DEV-OLED128",
+    "name": "0.96\" 128\u00d764 I2C OLED Display (SSD1306)",
+    "slug": "oled128-ze-dev-oled128",
+    "category_id": "cat-dev",
+    "category_name": "Development Boards",
+    "category_slug": "development-boards",
+    "manufacturer": "Solomon Systech",
+    "short_description": "3D-inspected 0.96\" 128\u00d764 I2C OLED Display (SSD1306) (3.3V \u2013 5V, I2C).",
+    "description": "Genuine 0.96\" 128\u00d764 I2C OLED Display (SSD1306) from Solomon Systech. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 295,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "3.3V \u2013 5V",
+    "current_rating": "20 mA",
+    "interface_type": "I2C",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/display_oled_128x64.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
+    ],
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 108,
+    "reorder_level": 15,
+    "supplier_name": "Solomon Systech",
+    "warehouse_bin": "Z-06",
+    "compatibility_tags": [
+      "3.3V",
+      "I2C"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "3.3V \u2013 5V"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "20 mA"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "I2C"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 41
+  },
+  {
+    "id": "prod-7seg4",
+    "sku": "ZE-DEV-7SEG4",
+    "name": "TM1637 4-Digit 7-Segment LED Display",
+    "slug": "7seg4-ze-dev-7seg4",
+    "category_id": "cat-dev",
+    "category_name": "Development Boards",
+    "category_slug": "development-boards",
+    "manufacturer": "Titan Micro",
+    "short_description": "3D-inspected TM1637 4-Digit 7-Segment LED Display (3.3V \u2013 5V, 2-Wire DIO/CLK).",
+    "description": "Genuine TM1637 4-Digit 7-Segment LED Display from Titan Micro. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 160,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "3.3V \u2013 5V",
+    "current_rating": "80 mA",
+    "interface_type": "2-Wire DIO/CLK",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/modulo_display_7_segmentos_4_digitos.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
+    ],
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 115,
+    "reorder_level": 15,
+    "supplier_name": "Titan Micro",
+    "warehouse_bin": "Z-07",
+    "compatibility_tags": [
+      "3.3V",
+      "2-Wire DIO/CLK"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "3.3V \u2013 5V"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "80 mA"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "2-Wire DIO/CLK"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 42
+  },
+  {
+    "id": "prod-7seg1",
+    "sku": "ZE-DEV-7SEG1",
+    "name": "Single-Digit Common-Anode 7-Segment LED",
+    "slug": "7seg1-ze-dev-7seg1",
+    "category_id": "cat-dio",
+    "category_name": "Diodes",
+    "category_slug": "diodes",
+    "manufacturer": "Kingbright",
+    "short_description": "3D-inspected Single-Digit Common-Anode 7-Segment LED (2.1V Vf, 10-Pin DIP).",
+    "description": "Genuine Single-Digit Common-Anode 7-Segment LED from Kingbright. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 45,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "2.1V Vf",
+    "current_rating": "20 mA / seg",
+    "interface_type": "10-Pin DIP",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/display_7_segmentos_anodo_comum.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
+    ],
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 122,
+    "reorder_level": 15,
+    "supplier_name": "Kingbright",
+    "warehouse_bin": "Z-08",
+    "compatibility_tags": [
+      "2.1V",
+      "10-Pin DIP"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "2.1V Vf"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "20 mA / seg"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "10-Pin DIP"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 43
+  },
+  {
+    "id": "prod-sg90",
+    "sku": "ZE-TRN-SG90",
+    "name": "SG90 9g Micro Servo Actuator (180\u00b0)",
+    "slug": "sg90-ze-trn-sg90",
+    "category_id": "cat-kit",
+    "category_name": "Electronic Kits",
+    "category_slug": "electronic-kits",
+    "manufacturer": "TowerPro",
+    "short_description": "3D-inspected SG90 9g Micro Servo Actuator (180\u00b0) (4.8V \u2013 6V, 50 Hz PWM).",
+    "description": "Genuine SG90 9g Micro Servo Actuator (180\u00b0) from TowerPro. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 175,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "4.8V \u2013 6V",
+    "current_rating": "250 mA stall",
+    "interface_type": "50 Hz PWM",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/servomotor_sg90.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
+    ],
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 129,
+    "reorder_level": 15,
+    "supplier_name": "TowerPro",
+    "warehouse_bin": "Z-01",
+    "compatibility_tags": [
+      "4.8V",
+      "50 Hz PWM"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "4.8V \u2013 6V"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "250 mA stall"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "50 Hz PWM"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 44
+  },
+  {
+    "id": "prod-relay5v",
+    "sku": "ZE-PWR-RLY5V10A",
+    "name": "1-Channel 5V 10A Opto-Isolated Relay",
+    "slug": "relay5v-ze-pwr-rly5v10a",
+    "category_id": "cat-pwr",
+    "category_name": "Power Supplies",
+    "category_slug": "power-supplies",
+    "manufacturer": "Songle / Z-Labs",
+    "short_description": "3D-inspected 1-Channel 5V 10A Opto-Isolated Relay (5V DC, Digital IN + Screw Term).",
+    "description": "Genuine 1-Channel 5V 10A Opto-Isolated Relay from Songle / Z-Labs. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 145,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "5V DC",
+    "current_rating": "70 mA coil",
+    "interface_type": "Digital IN + Screw Term",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/relay_1_channel_to_5v_10a_arduino_compatible.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
+    ],
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 136,
+    "reorder_level": 15,
+    "supplier_name": "Songle / Z-Labs",
+    "warehouse_bin": "Z-02",
+    "compatibility_tags": [
+      "5V",
+      "Digital IN + Screw Term"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "5V DC"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "70 mA coil"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "Digital IN + Screw Term"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 45
+  },
+  {
+    "id": "prod-buzzer",
+    "sku": "ZE-CAP-BUZ5V",
+    "name": "5V Passive Piezo Acoustic Buzzer",
+    "slug": "buzzer-ze-cap-buz5v",
+    "category_id": "cat-cap",
+    "category_name": "Capacitors",
+    "category_slug": "capacitors",
+    "manufacturer": "Z-Labs Acoustic",
+    "short_description": "3D-inspected 5V Passive Piezo Acoustic Buzzer (3V \u2013 5V, PWM Audio).",
+    "description": "Genuine 5V Passive Piezo Acoustic Buzzer from Z-Labs Acoustic. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 55,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "3V \u2013 5V",
+    "current_rating": "30 mA",
+    "interface_type": "PWM Audio",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/buzzer_passivo.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
+    ],
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 143,
+    "reorder_level": 15,
+    "supplier_name": "Z-Labs Acoustic",
+    "warehouse_bin": "Z-03",
+    "compatibility_tags": [
+      "3V",
+      "PWM Audio"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "3V \u2013 5V"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "30 mA"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "PWM Audio"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 46
+  },
+  {
+    "id": "prod-pot10k",
+    "sku": "ZE-RES-POT10K",
+    "name": "10 k\u03a9 Linear Rotary Potentiometer",
+    "slug": "pot10k-ze-res-pot10k",
+    "category_id": "cat-res",
+    "category_name": "Resistors",
+    "category_slug": "resistors",
+    "manufacturer": "Bourns / Z-Labs",
+    "short_description": "3D-inspected 10 k\u03a9 Linear Rotary Potentiometer (50V max, 3-Pin Analog Divider).",
+    "description": "Genuine 10 k\u03a9 Linear Rotary Potentiometer from Bourns / Z-Labs. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 65,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "50V max",
+    "current_rating": "0.25W",
+    "interface_type": "3-Pin Analog Divider",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/potenciometro_linear_10k.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
+    ],
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 30,
+    "reorder_level": 15,
+    "supplier_name": "Bourns / Z-Labs",
+    "warehouse_bin": "Z-04",
+    "compatibility_tags": [
+      "50V",
+      "3-Pin Analog Divider"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "50V max"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "0.25W"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "3-Pin Analog Divider"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 47
+  },
+  {
+    "id": "prod-res680",
+    "sku": "ZE-RES-680R",
+    "name": "680 \u03a9 Precision Carbon/Metal Film Resistor",
+    "slug": "res680-ze-res-680r",
+    "category_id": "cat-res",
+    "category_name": "Resistors",
+    "category_slug": "resistors",
+    "manufacturer": "Vishay",
+    "short_description": "3D-inspected 680 \u03a9 Precision Carbon/Metal Film Resistor (250V max, Axial Through-Hole).",
+    "description": "Genuine 680 \u03a9 Precision Carbon/Metal Film Resistor from Vishay. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 25,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "250V max",
+    "current_rating": "0.25W",
+    "interface_type": "Axial Through-Hole",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/resistor_680ohms.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
+    ],
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 37,
+    "reorder_level": 15,
+    "supplier_name": "Vishay",
+    "warehouse_bin": "Z-05",
+    "compatibility_tags": [
+      "250V",
+      "Axial Through-Hole"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "250V max"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "0.25W"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "Axial Through-Hole"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 48
+  },
+  {
+    "id": "prod-button",
+    "sku": "ZE-TRN-TACT2P",
+    "name": "2-Pin Tactile Momentary Push Switch",
+    "slug": "button-ze-trn-tact2p",
+    "category_id": "cat-trn",
+    "category_name": "Transistors",
+    "category_slug": "transistors",
+    "manufacturer": "Omron",
+    "short_description": "3D-inspected 2-Pin Tactile Momentary Push Switch (12V DC, SPST Momentary).",
+    "description": "Genuine 2-Pin Tactile Momentary Push Switch from Omron. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 30,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "12V DC",
+    "current_rating": "50 mA",
+    "interface_type": "SPST Momentary",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/two-pin_tactile_push_button.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
+    ],
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 44,
+    "reorder_level": 15,
+    "supplier_name": "Omron",
+    "warehouse_bin": "Z-06",
+    "compatibility_tags": [
+      "12V",
+      "SPST Momentary"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "12V DC"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "50 mA"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "SPST Momentary"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 49
+  },
+  {
+    "id": "prod-18650",
+    "sku": "ZE-PWR-18650",
+    "name": "18650 3.7V 2600mAh Li-Ion Power Cell",
+    "slug": "18650-ze-pwr-18650",
+    "category_id": "cat-pwr",
+    "category_name": "Power Supplies",
+    "category_slug": "power-supplies",
+    "manufacturer": "Samsung SDI",
+    "short_description": "3D-inspected 18650 3.7V 2600mAh Li-Ion Power Cell (3.7V Nominal (4.2V Max), Cylindrical Cell).",
+    "description": "Genuine 18650 3.7V 2600mAh Li-Ion Power Cell from Samsung SDI. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 420,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "3.7V Nominal (4.2V Max)",
+    "current_rating": "5.2A Continuous",
+    "interface_type": "Cylindrical Cell",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/li-ion_18650_midpoly.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
+    ],
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 51,
+    "reorder_level": 15,
+    "supplier_name": "Samsung SDI",
+    "warehouse_bin": "Z-07",
+    "compatibility_tags": [
+      "3.7V",
+      "Cylindrical Cell"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "3.7V Nominal (4.2V Max)"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "5.2A Continuous"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "Cylindrical Cell"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 50
+  },
+  {
+    "id": "prod-chassis2wd",
+    "sku": "ZE-CST-2WDKIT",
+    "name": "2WD Robotic Chassis & Motor Assembly Kit",
+    "slug": "chassis2wd-ze-cst-2wdkit",
+    "category_id": "cat-cst",
+    "category_name": "Custom Project Products",
+    "category_slug": "custom-project-products",
+    "manufacturer": "Z-Labs Robotics",
+    "short_description": "3D-inspected 2WD Robotic Chassis & Motor Assembly Kit (6V \u2013 12V DC, Dual DC Geared Motors).",
+    "description": "Genuine 2WD Robotic Chassis & Motor Assembly Kit from Z-Labs Robotics. Includes full interactive 3D model inspection, verified electrical ratings, and GST tax invoice.",
+    "price_inr": 890,
+    "discount_percent": 0,
+    "gst_rate": 18,
+    "operating_voltage": "6V \u2013 12V DC",
+    "current_rating": "1.2A",
+    "interface_type": "Dual DC Geared Motors",
+    "package_type": "3D Verified Hardware",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+    "model_3d_type": "dev_board",
+    "model_3d_url": "/models/kit_chassi_2wd.glb",
+    "image_url": "/images/components/esp32.jpg",
+    "gallery_urls": [
+      "/images/components/esp32.jpg"
+    ],
+    "is_featured": false,
+    "is_bestseller": false,
+    "is_archived": false,
+    "stock_available": 58,
+    "reorder_level": 15,
+    "supplier_name": "Z-Labs Robotics",
+    "warehouse_bin": "Z-08",
+    "compatibility_tags": [
+      "6V",
+      "Dual DC Geared Motors"
+    ],
+    "related_product_ids": [],
+    "specifications": [
+      {
+        "spec_key": "Operating Voltage",
+        "spec_value": "6V \u2013 12V DC"
+      },
+      {
+        "spec_key": "Current Rating",
+        "spec_value": "1.2A"
+      },
+      {
+        "spec_key": "Interface",
+        "spec_value": "Dual DC Geared Motors"
+      }
+    ],
+    "rating_avg": 4.9,
+    "review_count": 51
+  }
 ];
 
 export const SEED_PROJECTS: EngineeringProject[] = [
@@ -904,7 +2205,7 @@ export const SEED_PROJECTS: EngineeringProject[] = [
     difficulty: 'Intermediate',
     estimated_cost_inr: 6400,
     image_url: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80',
-    bom_product_ids: ['prod-esp32s3', 'prod-lora-sx1262', 'prod-buck5v'],
+    bom_product_ids: ['prod-esp32', 'prod-nrf24', 'prod-relay5v'],
     is_featured: true,
   },
   {
@@ -917,7 +2218,7 @@ export const SEED_PROJECTS: EngineeringProject[] = [
     difficulty: 'Laboratory',
     estimated_cost_inr: 9200,
     image_url: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80',
-    bom_product_ids: ['prod-stm32h7', 'prod-mosfet-irfb', 'prod-imu6050'],
+    bom_product_ids: ['prod-uno', 'prod-sg90', 'prod-mpu6050'],
     is_featured: true,
   },
   {
@@ -930,7 +2231,7 @@ export const SEED_PROJECTS: EngineeringProject[] = [
     difficulty: 'Industrial',
     estimated_cost_inr: 11800,
     image_url: 'https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=1000&q=80',
-    bom_product_ids: ['prod-rpi-nvme', 'prod-buck5v'],
+    bom_product_ids: ['prod-rpi3', 'prod-relay5v'],
     is_featured: true,
   },
 ];
@@ -1134,8 +2435,8 @@ export const SEED_ORDERS: Order[] = [
     items: [
       {
         id: 'oi-1',
-        product_id: 'prod-stm32h7',
-        sku: 'ZE-MCU-STM32H743',
+        product_id: 'prod-uno',
+        sku: 'ZE-ARD-UNO',
         product_name: 'STM32H743VIT6 High-Performance Cortex-M7 Carrier',
         quantity: 4,
         unit_price_inr: 2254,
@@ -1144,8 +2445,8 @@ export const SEED_ORDERS: Order[] = [
       },
       {
         id: 'oi-2',
-        product_id: 'prod-imu6050',
-        sku: 'ZE-SEN-ICM42688P',
+        product_id: 'prod-mpu6050',
+        sku: 'ZE-SEN-MPU6050',
         product_name: 'ICM-42688-P Ultra-Low-Noise 6-Axis Precision IMU',
         quantity: 2,
         unit_price_inr: 890,
@@ -1183,8 +2484,8 @@ export const SEED_ORDERS: Order[] = [
     items: [
       {
         id: 'oi-3',
-        product_id: 'prod-lora-sx1262',
-        sku: 'ZE-COM-SX1262-868',
+        product_id: 'prod-nrf24',
+        sku: 'ZE-COM-NRF24',
         product_name: 'SX1262 Sub-GHz LoRa Long-Range Transceiver (865–868 MHz)',
         quantity: 4,
         unit_price_inr: 1215,
@@ -1193,8 +2494,8 @@ export const SEED_ORDERS: Order[] = [
       },
       {
         id: 'oi-4',
-        product_id: 'prod-esp32s3',
-        sku: 'ZE-ESP-S3WROOM1',
+        product_id: 'prod-esp32',
+        sku: 'ZE-ESP-WROOM32',
         product_name: 'ESP32-S3-DevKit Lab Edition (16MB Flash / 8MB PSRAM)',
         quantity: 1,
         unit_price_inr: 1121,
@@ -1370,12 +2671,12 @@ export const SEED_AI_RECOMMENDATIONS: AIRecommendation[] = [
   {
     id: 'ai-rec-2',
     recommendation_type: 'inventory_reorder',
-    target_entity_id: 'prod-buck5v',
+    target_entity_id: 'prod-relay5v',
     summary: 'Low stock alert: Isolated 24V-to-5V 5A Buck (8 units left, reorder level 18). Recommend +50 units.',
     confidence_score: 0.92,
     payload: {
-      product_id: 'prod-buck5v',
-      sku: 'ZE-PWR-TPS54302-5V',
+      product_id: 'prod-relay5v',
+      sku: 'ZE-PWR-RLY5V10A',
       current_stock: 8,
       reorder_level: 18,
       suggested_reorder_qty: 50,
@@ -1388,8 +2689,8 @@ export const SEED_AI_RECOMMENDATIONS: AIRecommendation[] = [
 export const SEED_STOCK_MOVEMENTS: StockMovement[] = [
   {
     id: 'sm-1',
-    product_id: 'prod-stm32h7',
-    sku: 'ZE-MCU-STM32H743',
+    product_id: 'prod-uno',
+    sku: 'ZE-ARD-UNO',
     product_name: 'STM32H743VIT6 High-Performance Cortex-M7 Carrier',
     movement_type: 'order_deduction',
     quantity_delta: -4,
@@ -1401,8 +2702,8 @@ export const SEED_STOCK_MOVEMENTS: StockMovement[] = [
   },
   {
     id: 'sm-2',
-    product_id: 'prod-imu6050',
-    sku: 'ZE-SEN-ICM42688P',
+    product_id: 'prod-mpu6050',
+    sku: 'ZE-SEN-MPU6050',
     product_name: 'ICM-42688-P Ultra-Low-Noise 6-Axis Precision IMU',
     movement_type: 'order_deduction',
     quantity_delta: -2,
