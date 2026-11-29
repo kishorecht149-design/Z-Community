@@ -31,16 +31,9 @@ export function ProductDetailClient({
   return (
     <div className="space-y-16">
       <div className="grid lg:grid-cols-12 gap-10 items-start">
-        {/* Left: Visual & Interactive 3D Hardware Inspector */}
-        <div className="lg:col-span-6 space-y-4">
-          <div className="aspect-[4/3] rounded-[12px] overflow-hidden border border-[#F3EDE0]/15 bg-[#192A3D]">
-            <img
-              src={product.image_url}
-              alt={product.name}
-              className="w-full h-full object-cover"
-            />
-          </div>
-          <div className="h-[340px] rounded-[12px] overflow-hidden border border-[#A86C3B]/40 bg-[#0b1520]">
+        {/* Left: 3D Component Showcase Only (no 2D photos) */}
+        <div className="lg:col-span-6">
+          <div className="h-[460px] md:h-[540px] rounded-[12px] overflow-hidden border border-[#A86C3B]/45 bg-[#0b1520] shadow-2xl">
             {product.model_3d_url ? (
               <GlbModelViewer url={product.model_3d_url} title={product.sku} />
             ) : (

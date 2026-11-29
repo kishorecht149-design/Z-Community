@@ -43,11 +43,9 @@ export default function CartPage() {
                     className="rounded-[10px] bg-[#192A3D] border border-[#F3EDE0]/15 p-5 flex flex-wrap items-center justify-between gap-4"
                   >
                     <div className="flex items-center gap-4">
-                      <img
-                        src={product.image_url}
-                        alt={product.name}
-                        className="w-20 h-16 object-cover rounded-[6px]"
-                      />
+                      <div className="w-16 h-14 rounded-[6px] bg-[#0b1520] border border-[#00A6C7]/40 flex items-center justify-center text-[11px] font-semibold uppercase tracking-[0.12em] text-[#00A6C7]">
+                        3D
+                      </div>
                       <div>
                         <p className="text-[11px] uppercase tracking-[0.1em] text-[#00A6C7]">
                           {product.sku}
