@@ -64,7 +64,49 @@ export const KINETIC_HOME_HTML = `<svg class="sprite" aria-hidden="true" focusab
 <section id="opening" data-8b-section="opening" aria-labelledby="opening-title">
   <div class="op__dusk" aria-hidden="true"></div>
   <div class="opening__stage">
-    <div id="hero-3d-root"></div>
+    <div class="opening__space" aria-hidden="true">
+      <div class="opening__field">
+<span class="opening__star" style="--x:160px;--y:0px;--w:138px;--h:56px;--delay:-0.0s;--phase:0.0"><span class="m-tile" style="transform:rotate(-25deg)"><img class="m-tile__img" src="/images/components-svg/resistor.svg" alt="" width="138" height="56" decoding="async"></span></span>
+<span class="opening__star" style="--x:-156px;--y:97px;--w:86px;--h:118px;--delay:-0.42s;--phase:0.026"><span class="m-tile" style="transform:rotate(12deg)"><img class="m-tile__img" src="/images/components-svg/capacitor.svg" alt="" width="86" height="118" decoding="async"></span></span>
+<span class="opening__star" style="--x:23px;--y:-179px;--w:118px;--h:118px;--delay:-0.85s;--phase:0.053"><span class="m-tile" style="transform:rotate(-1deg)"><img class="m-tile__img" src="/images/components-svg/stm32-ic.svg" alt="" width="118" height="118" decoding="async"></span></span>
+<span class="opening__star" style="--x:192px;--y:171px;--w:88px;--h:120px;--delay:-1.26s;--phase:0.079"><span class="m-tile" style="transform:rotate(-14deg)"><img class="m-tile__img" src="/images/components-svg/mosfet.svg" alt="" width="88" height="120" decoding="async"></span></span>
+<span class="opening__star" style="--x:-362px;--y:-44px;--w:128px;--h:50px;--delay:-1.68s;--phase:0.105"><span class="m-tile" style="transform:rotate(23deg)"><img class="m-tile__img" src="/images/components-svg/diode.svg" alt="" width="128" height="50" decoding="async"></span></span>
+<span class="opening__star" style="--x:135px;--y:-58px;--w:98px;--h:120px;--delay:-2.11s;--phase:0.132"><span class="m-tile" style="transform:rotate(10deg)"><img class="m-tile__img" src="/images/components-svg/esp32-module.svg" alt="" width="98" height="120" decoding="async"></span></span>
+<span class="opening__star" style="--x:-55px;--y:139px;--w:108px;--h:102px;--delay:-2.53s;--phase:0.158"><span class="m-tile" style="transform:rotate(-3deg)"><img class="m-tile__img" src="/images/components-svg/imu-sensor.svg" alt="" width="108" height="102" decoding="async"></span></span>
+<span class="opening__star" style="--x:-122px;--y:-159px;--w:142px;--h:98px;--delay:-2.94s;--phase:0.184"><span class="m-tile" style="transform:rotate(-16deg)"><img class="m-tile__img" src="/images/components-svg/arduino-board.svg" alt="" width="142" height="98" decoding="async"></span></span>
+<span class="opening__star" style="--x:297px;--y:74px;--w:126px;--h:86px;--delay:-3.38s;--phase:0.211"><span class="m-tile" style="transform:rotate(21deg)"><img class="m-tile__img" src="/images/components-svg/buck-module.svg" alt="" width="126" height="86" decoding="async"></span></span>
+<span class="opening__star" style="--x:-340px;--y:95px;--w:72px;--h:118px;--delay:-3.79s;--phase:0.237"><span class="m-tile" style="transform:rotate(8deg)"><img class="m-tile__img" src="/images/components-svg/led-crystal.svg" alt="" width="72" height="118" decoding="async"></span></span>
+<span class="opening__star" style="--x:68px;--y:-99px;--w:138px;--h:56px;--delay:-4.21s;--phase:0.263"><span class="m-tile" style="transform:rotate(-5deg)"><img class="m-tile__img" src="/images/components-svg/resistor.svg" alt="" width="138" height="56" decoding="async"></span></span>
+<span class="opening__star" style="--x:63px;--y:138px;--w:86px;--h:118px;--delay:-4.62s;--phase:0.289"><span class="m-tile" style="transform:rotate(-18deg)"><img class="m-tile__img" src="/images/components-svg/capacitor.svg" alt="" width="86" height="118" decoding="async"></span></span>
+<span class="opening__star" style="--x:-228px;--y:-90px;--w:118px;--h:118px;--delay:-5.06s;--phase:0.316"><span class="m-tile" style="transform:rotate(19deg)"><img class="m-tile__img" src="/images/components-svg/stm32-ic.svg" alt="" width="118" height="118" decoding="async"></span></span>
+<span class="opening__star" style="--x:309px;--y:-46px;--w:88px;--h:120px;--delay:-5.47s;--phase:0.342"><span class="m-tile" style="transform:rotate(6deg)"><img class="m-tile__img" src="/images/components-svg/mosfet.svg" alt="" width="88" height="120" decoding="async"></span></span>
+<span class="opening__star" style="--x:-212px;--y:205px;--w:128px;--h:50px;--delay:-5.89s;--phase:0.368"><span class="m-tile" style="transform:rotate(-7deg)"><img class="m-tile__img" src="/images/components-svg/diode.svg" alt="" width="128" height="50" decoding="async"></span></span>
+<span class="opening__star" style="--x:-21px;--y:-108px;--w:98px;--h:120px;--delay:-6.32s;--phase:0.395"><span class="m-tile" style="transform:rotate(-20deg)"><img class="m-tile__img" src="/images/components-svg/esp32-module.svg" alt="" width="98" height="120" decoding="async"></span></span>
+<span class="opening__star" style="--x:162px;--y:93px;--w:108px;--h:102px;--delay:-6.74s;--phase:0.421"><span class="m-tile" style="transform:rotate(17deg)"><img class="m-tile__img" src="/images/components-svg/imu-sensor.svg" alt="" width="108" height="102" decoding="async"></span></span>
+<span class="opening__star" style="--x:-264px;--y:7px;--w:142px;--h:98px;--delay:-7.15s;--phase:0.447"><span class="m-tile" style="transform:rotate(4deg)"><img class="m-tile__img" src="/images/components-svg/arduino-board.svg" alt="" width="142" height="98" decoding="async"></span></span>
+<span class="opening__star" style="--x:224px;--y:-152px;--w:126px;--h:86px;--delay:-7.58s;--phase:0.474"><span class="m-tile" style="transform:rotate(-9deg)"><img class="m-tile__img" src="/images/components-svg/buck-module.svg" alt="" width="126" height="86" decoding="async"></span></span>
+<span class="opening__star" style="--x:-17px;--y:250px;--w:72px;--h:118px;--delay:-8.0s;--phase:0.5"><span class="m-tile" style="transform:rotate(-22deg)"><img class="m-tile__img" src="/images/components-svg/led-crystal.svg" alt="" width="72" height="118" decoding="async"></span></span>
+<span class="opening__star" style="--x:-103px;--y:-84px;--w:138px;--h:56px;--delay:-8.42s;--phase:0.526"><span class="m-tile" style="transform:rotate(15deg)"><img class="m-tile__img" src="/images/components-svg/resistor.svg" alt="" width="138" height="56" decoding="async"></span></span>
+<span class="opening__star" style="--x:210px;--y:19px;--w:86px;--h:118px;--delay:-8.85s;--phase:0.553"><span class="m-tile" style="transform:rotate(2deg)"><img class="m-tile__img" src="/images/components-svg/capacitor.svg" alt="" width="86" height="118" decoding="async"></span></span>
+<span class="opening__star" style="--x:-217px;--y:103px;--w:118px;--h:118px;--delay:-9.26s;--phase:0.579"><span class="m-tile" style="transform:rotate(-11deg)"><img class="m-tile__img" src="/images/components-svg/stm32-ic.svg" alt="" width="118" height="118" decoding="async"></span></span>
+<span class="opening__star" style="--x:69px;--y:-210px;--w:88px;--h:120px;--delay:-9.68s;--phase:0.605"><span class="m-tile" style="transform:rotate(-24deg)"><img class="m-tile__img" src="/images/components-svg/mosfet.svg" alt="" width="88" height="120" decoding="async"></span></span>
+<span class="opening__star" style="--x:183px;--y:217px;--w:128px;--h:50px;--delay:-10.11s;--phase:0.632"><span class="m-tile" style="transform:rotate(13deg)"><img class="m-tile__img" src="/images/components-svg/diode.svg" alt="" width="128" height="50" decoding="async"></span></span>
+<span class="opening__star" style="--x:-152px;--y:-33px;--w:98px;--h:120px;--delay:-10.53s;--phase:0.658"><span class="m-tile" style="transform:rotate(0deg)"><img class="m-tile__img" src="/images/components-svg/esp32-module.svg" alt="" width="98" height="120" decoding="async"></span></span>
+<span class="opening__star" style="--x:192px;--y:-60px;--w:108px;--h:102px;--delay:-10.94s;--phase:0.684"><span class="m-tile" style="transform:rotate(-13deg)"><img class="m-tile__img" src="/images/components-svg/imu-sensor.svg" alt="" width="108" height="102" decoding="async"></span></span>
+<span class="opening__star" style="--x:-102px;--y:166px;--w:142px;--h:98px;--delay:-11.38s;--phase:0.711"><span class="m-tile" style="transform:rotate(24deg)"><img class="m-tile__img" src="/images/components-svg/arduino-board.svg" alt="" width="142" height="98" decoding="async"></span></span>
+<span class="opening__star" style="--x:-107px;--y:-202px;--w:126px;--h:86px;--delay:-11.79s;--phase:0.737"><span class="m-tile" style="transform:rotate(11deg)"><img class="m-tile__img" src="/images/components-svg/buck-module.svg" alt="" width="126" height="86" decoding="async"></span></span>
+<span class="opening__star" style="--x:326px;--y:116px;--w:72px;--h:118px;--delay:-12.21s;--phase:0.763"><span class="m-tile" style="transform:rotate(-2deg)"><img class="m-tile__img" src="/images/components-svg/led-crystal.svg" alt="" width="72" height="118" decoding="async"></span></span>
+<span class="opening__star" style="--x:-155px;--y:28px;--w:138px;--h:56px;--delay:-12.62s;--phase:0.789"><span class="m-tile" style="transform:rotate(-15deg)"><img class="m-tile__img" src="/images/components-svg/resistor.svg" alt="" width="138" height="56" decoding="async"></span></span>
+<span class="opening__star" style="--x:115px;--y:-121px;--w:86px;--h:118px;--delay:-13.06s;--phase:0.816"><span class="m-tile" style="transform:rotate(22deg)"><img class="m-tile__img" src="/images/components-svg/capacitor.svg" alt="" width="86" height="118" decoding="async"></span></span>
+<span class="opening__star" style="--x:45px;--y:177px;--w:118px;--h:118px;--delay:-13.47s;--phase:0.842"><span class="m-tile" style="transform:rotate(9deg)"><img class="m-tile__img" src="/images/components-svg/stm32-ic.svg" alt="" width="118" height="118" decoding="async"></span></span>
+<span class="opening__star" style="--x:-250px;--y:-132px;--w:88px;--h:120px;--delay:-13.89s;--phase:0.868"><span class="m-tile" style="transform:rotate(-4deg)"><img class="m-tile__img" src="/images/components-svg/mosfet.svg" alt="" width="88" height="120" decoding="async"></span></span>
+<span class="opening__star" style="--x:367px;--y:-21px;--w:128px;--h:50px;--delay:-14.32s;--phase:0.895"><span class="m-tile" style="transform:rotate(-17deg)"><img class="m-tile__img" src="/images/components-svg/diode.svg" alt="" width="128" height="50" decoding="async"></span></span>
+<span class="opening__star" style="--x:-109px;--y:80px;--w:98px;--h:120px;--delay:-14.74s;--phase:0.921"><span class="m-tile" style="transform:rotate(20deg)"><img class="m-tile__img" src="/images/components-svg/esp32-module.svg" alt="" width="98" height="120" decoding="async"></span></span>
+<span class="opening__star" style="--x:1px;--y:-144px;--w:108px;--h:102px;--delay:-15.15s;--phase:0.947"><span class="m-tile" style="transform:rotate(7deg)"><img class="m-tile__img" src="/images/components-svg/imu-sensor.svg" alt="" width="108" height="102" decoding="async"></span></span>
+<span class="opening__star" style="--x:177px;--y:133px;--w:142px;--h:98px;--delay:-15.58s;--phase:0.974"><span class="m-tile" style="transform:rotate(-6deg)"><img class="m-tile__img" src="/images/components-svg/arduino-board.svg" alt="" width="142" height="98" decoding="async"></span></span>
+      </div>
+      <div class="opening__fog"></div>
+    </div>
     <div class="opening__copy">
       <div class="opening__title-in"><h1 class="m-text-2 opening__title" id="opening-title" style="font-size:clamp(44px,6.8vw,108px);line-height:0.94">Engineering begins with possibility.</h1></div>
       <div class="opening__actions">
@@ -87,11 +129,11 @@ export const KINETIC_HOME_HTML = `<svg class="sprite" aria-hidden="true" focusab
         </ul>
       </div>
       <figure class="op__snap op__snap--a">
-        <div class="m-photo"><div class="z-3d-slot" data-glb="/models/arduino_breadboard_-_low_poly.glb" data-title="MB-102 Breadboard"></div></div>
+        <div class="m-photo"><img src="/images/components/imu.jpg" alt="A woman in a red leotard, purple leggings and yellow leg warmers crouching" width="3493" height="4657" loading="lazy"></div>
         <figcaption class="m-text-3">STM32H743 Silicon</figcaption>
       </figure>
       <figure class="op__snap op__snap--b">
-        <div class="m-photo"><div class="z-3d-slot" data-glb="/models/modulo_display_7_segmentos_4_digitos.glb" data-title="4-Digit 7-Segment"></div></div>
+        <div class="m-photo"><img src="/images/components/esp32.jpg" alt="Legs in white roller skates with pink wheels and laces kicked up against a lilac wall" width="3840" height="5760" loading="lazy"></div>
         <figcaption class="m-text-3">ESP32-S3 DevKit</figcaption>
       </figure>
     </div>
@@ -109,37 +151,37 @@ export const KINETIC_HOME_HTML = `<svg class="sprite" aria-hidden="true" focusab
     <li class="cl__row">
       <div class="cl__meta"><p class="m-text-3">STM32H743 · ₹2,450</p><p class="m-text">480 MHz ARM Cortex-M7 with 2 MB Flash, 1 MB SRAM, and dual-bank 16-bit ADC.</p></div>
       <h3 class="cl__name m-text-2"><span class="cl__band" aria-hidden="true"></span><span class="cl__label">Microcontrollers</span></h3>
-      <div class="cl__pic m-photo"><div class="z-3d-slot" data-glb="/models/mpu_6050_free_download.glb" data-title="MPU-6050 IMU"></div></div>
+      <div class="cl__pic m-photo"><img src="/images/components/stm32.jpg" alt="A group of women stepping forward together across a sunlit wooden studio floor" width="3089" height="2048" loading="lazy"></div>
     </li>
     <li class="cl__row">
       <div class="cl__meta"><p class="m-text-3">ESP32-S3 · ₹1,180</p><p class="m-text">Dual-core LX7 MCU with vector AI acceleration, Wi-Fi, BLE 5.0 Mesh, and 8 MB PSRAM.</p></div>
       <h3 class="cl__name m-text-2"><span class="cl__band" aria-hidden="true"></span><span class="cl__label">ESP32 &amp; Wi-Fi</span></h3>
-      <div class="cl__pic m-photo"><div class="z-3d-slot" data-glb="/models/esp32.glb" data-title="ESP32 Wi-Fi + BLE"></div></div>
+      <div class="cl__pic m-photo"><img src="/images/components/esp32.jpg" alt="A class holding a balance pose in front of a wall painted with orange and teal triangles" width="3840" height="2160" loading="lazy"></div>
     </li>
     <li class="cl__row">
       <div class="cl__meta"><p class="m-text-3">ICM-42688-P · ₹890</p><p class="m-text">Ultra-low-noise 6-axis IMU gyro + accelerometer with 20-bit FIFO over 24 MHz SPI.</p></div>
       <h3 class="cl__name m-text-2"><span class="cl__band" aria-hidden="true"></span><span class="cl__label">MEMS Sensors</span></h3>
-      <div class="cl__pic m-photo"><div class="z-3d-slot" data-glb="/models/arduino_uno_r3_elegoo.glb" data-title="Arduino UNO R3"></div></div>
+      <div class="cl__pic m-photo"><img src="/images/components/imu.jpg" alt="Two women working on boxing pads, one in blue gloves laughing" width="3000" height="2000" loading="lazy"></div>
     </li>
     <li class="cl__row">
       <div class="cl__meta"><p class="m-text-3">IRLB3034 · ₹620</p><p class="m-text">1.4 mΩ logic-level N-channel TO-220 MOSFET rated 195A / 40V for BLDC &amp; relays.</p></div>
       <h3 class="cl__name m-text-2"><span class="cl__band" aria-hidden="true"></span><span class="cl__label">Power MOSFETs</span></h3>
-      <div class="cl__pic m-photo"><div class="z-3d-slot" data-glb="/models/esp8266.glb" data-title="ESP8266 NodeMCU"></div></div>
+      <div class="cl__pic m-photo"><img src="/images/components/mosfet.jpg" alt="A quad roller skate seen from below against a wall of bright stripes" width="2316" height="3088" loading="lazy"></div>
     </li>
     <li class="cl__row">
       <div class="cl__meta"><p class="m-text-3">ESP32-S3 · ₹1,180</p><p class="m-text">Isolated 24V-to-5V 5A synchronous step-down buck stage with &lt;12 mVpp ripple.</p></div>
       <h3 class="cl__name m-text-2"><span class="cl__band" aria-hidden="true"></span><span class="cl__label">DC-DC Power</span></h3>
-      <div class="cl__pic m-photo"><div class="z-3d-slot" data-glb="/models/sensor_ultrasonik_3d.glb" data-title="HC-SR04 Ultrasonic"></div></div>
+      <div class="cl__pic m-photo"><img src="/images/components/buck-converter.jpg" alt="A woman in blue leggings pressing two pink dumbbells forward by a big window" width="5760" height="3840" loading="lazy"></div>
     </li>
     <li class="cl__row">
       <div class="cl__meta"><p class="m-text-3">NVMe HAT+ · ₹1,890</p><p class="m-text">PCIe Gen3 x1 M.2 2280 NVMe carrier board with integrated 5V 5A rail.</p></div>
       <h3 class="cl__name m-text-2"><span class="cl__band" aria-hidden="true"></span><span class="cl__label">Raspberry Pi 5</span></h3>
-      <div class="cl__pic m-photo"><div class="z-3d-slot" data-glb="/models/servomotor_sg90.glb" data-title="SG90 Micro Servo"></div></div>
+      <div class="cl__pic m-photo"><img src="/images/components/rpi5.jpg" alt="A woman skipping with a rope in front of a blue gym wall" width="4000" height="6000" loading="lazy"></div>
     </li>
     <li class="cl__row">
       <div class="cl__meta"><p class="m-text-3">0603 Lab Book · ₹1,650</p><p class="m-text">8,500-piece 0.1% thin-film resistor binder + Murata X7R/C0G MLCC assortments.</p></div>
       <h3 class="cl__name m-text-2"><span class="cl__band" aria-hidden="true"></span><span class="cl__label">0.1% Passives</span></h3>
-      <div class="cl__pic m-photo"><div class="z-3d-slot" data-glb="/models/relay_1_channel_to_5v_10a_arduino_compatible.glb" data-title="5V 10A Relay"></div></div>
+      <div class="cl__pic m-photo"><img src="/images/components/resistors.jpg" alt="Three women in a triangle pose on pink mats in a bright wooden studio" width="5616" height="3744" loading="lazy"></div>
     </li>
   </ol>
 </section>
@@ -183,11 +225,11 @@ export const KINETIC_HOME_HTML = `<svg class="sprite" aria-hidden="true" focusab
       </dl>
     </div>
     <div class="rm__pile">
-      <div class="rm__shot rm__shot--1 m-photo"><div class="z-3d-slot" data-glb="/models/raspberry_pi_3.glb" data-title="Raspberry Pi 3B+"></div></div>
-      <div class="rm__shot rm__shot--2 m-photo"><div class="z-3d-slot" data-glb="/models/resistor_680ohms.glb" data-title="680Ω Resistor"></div></div>
-      <div class="rm__shot rm__shot--3 m-photo"><div class="z-3d-slot" data-glb="/models/arduino_uno_board.glb" data-title="Arduino Carrier"></div></div>
-      <div class="rm__shot rm__shot--4 m-photo"><div class="z-3d-slot" data-glb="/models/display_oled_128x64.glb" data-title="OLED 128x64"></div></div>
-      <div class="rm__shot rm__shot--5 m-photo"><div class="z-3d-slot" data-glb="/models/162__lcd_display.glb" data-title="16x2 LCD Display"></div></div>
+      <div class="rm__shot rm__shot--1 m-photo"><img src="/images/components/arduino-uno.jpg" alt="A dance class moving across the studio in front of the triangle-painted wall" width="3840" height="2160" loading="lazy"></div>
+      <div class="rm__shot rm__shot--2 m-photo"><img src="/images/components/capacitors.jpg" alt="A dancer in black holding a low lunge on the wooden floor" width="3840" height="2160" loading="lazy"></div>
+      <div class="rm__shot rm__shot--3 m-photo"><img src="/images/components/diodes.jpg" alt="A class reaching both arms up on mats under tall windows" width="3840" height="2160" loading="lazy"></div>
+      <div class="rm__shot rm__shot--4 m-photo"><img src="/images/components/mosfet.jpg" alt="Students holding a warrior pose with their arms stretched wide" width="3840" height="2160" loading="lazy"></div>
+      <div class="rm__shot rm__shot--5 m-photo"><img src="/images/components/rpi5.jpg" alt="Feet in silver trainers mid-step on the maple floor" width="3840" height="2160" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -201,25 +243,25 @@ export const KINETIC_HOME_HTML = `<svg class="sprite" aria-hidden="true" focusab
         <p class="m-text-5">Six Core Team engineers verifying components, auditing custom builds, and maintaining 94%+ quality scores.</p>
       </div>
       <article class="co__card">
-        <div class="co__visual"><span class="co__sun" aria-hidden="true"></span><div class="co__photo m-photo"><div class="z-3d-slot" data-glb="/models/hc-05_bluetooth_module.glb" data-title="HC-05 Bluetooth"></div></div></div>
+        <div class="co__visual"><span class="co__sun" aria-hidden="true"></span><div class="co__photo m-photo"><img src="https://images.unsplash.com/photo-1683848644078-f339179c4ff6?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8Z3ltJTIwcG9ydHJhaXQlMjB3b21hbnxlbnwxfDF8fHwxNzkxMzY1NTQ4fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=330&q=60" alt="Dani, arms crossed in a training top against a blue backdrop" width="2624" height="3936" loading="lazy"></div></div>
         <h3 class="m-text-2">Arjun Menon</h3>
         <p class="m-text-3">MEMS Sensors · Jump</p>
         <p class="m-text">STM32H7, ARM Cortex-M7, CAN-FD &amp; 6-layer mixed-signal PCB design.</p>
       </article>
       <article class="co__card">
-        <div class="co__visual"><span class="co__sun" aria-hidden="true"></span><div class="co__photo m-photo"><div class="z-3d-slot" data-glb="/models/kit_chassi_2wd.glb" data-title="2WD Robot Chassis"></div></div></div>
+        <div class="co__visual"><span class="co__sun" aria-hidden="true"></span><div class="co__photo m-photo"><img src="https://images.unsplash.com/photo-1609858922226-d8e75c4502e4?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTF8fGZpdG5lc3MlMjBjb2FjaCUyMHNtaWxpbmd8ZW58MXwxfHx8MTc5MTM2NTY0Nnww&ixlib=rb-4.1.0&auto=format&fit=crop&w=360&q=60" alt="Marco grinning and holding a weight plate out in front of him" width="4000" height="6000" loading="lazy"></div></div>
         <h3 class="m-text-2">Kavya Nair</h3>
         <p class="m-text-3">Pump · Microcontrollers</p>
         <p class="m-text">Assigns strength one rep at a time and picks every song himself.</p>
       </article>
       <article class="co__card">
-        <div class="co__visual"><span class="co__sun" aria-hidden="true"></span><div class="co__photo m-photo"><div class="z-3d-slot" data-glb="/models/arduino_nano_bella.glb" data-title="Arduino Nano V3"></div></div></div>
+        <div class="co__visual"><span class="co__sun" aria-hidden="true"></span><div class="co__photo m-photo"><img src="https://images.unsplash.com/photo-1755549477030-5642e66b6847?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTR8fGZpdG5lc3MlMjBjb2FjaCUyMHNtaWxpbmd8ZW58MXwxfHx8MTc5MTM2NTY0Nnww&ixlib=rb-4.1.0&auto=format&fit=crop&w=360&q=60" alt="Bev in glasses and a coral T-shirt, laughing" width="4000" height="6000" loading="lazy"></div></div>
         <h3 class="m-text-2">Rohan Deshmukh</h3>
         <p class="m-text-3">0.1% Passives · Microcontrollers</p>
         <p class="m-text">Isolated DC-DC buck stages, MOSFET thermal validation &amp; BMS.</p>
       </article>
       <article class="co__card">
-        <div class="co__visual"><span class="co__sun" aria-hidden="true"></span><div class="co__photo m-photo"><div class="z-3d-slot" data-glb="/models/camera_shield_esp32-cam__wemos_d1_mini.glb" data-title="ESP32-CAM Shield"></div></div></div>
+        <div class="co__visual"><span class="co__sun" aria-hidden="true"></span><div class="co__photo m-photo"><img src="https://images.unsplash.com/photo-1619361814016-4acc36025fa9?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8cGVyc29uYWwlMjB0cmFpbmVyJTIwcG9ydHJhaXR8ZW58MXwxfHx8MTc5MTM2NTU0OHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=360&q=60" alt="Theo standing outdoors in a red and black training T-shirt" width="4000" height="5000" loading="lazy"></div></div>
         <h3 class="m-text-2">Ananya Rao</h3>
         <p class="m-text-3">Power MOSFETs · ESP32 &amp; Wi-Fi</p>
         <p class="m-text">IPC-A-610 inspection, AOI verification &amp; ESD kitting.</p>
@@ -283,8 +325,8 @@ export const KINETIC_HOME_HTML = `<svg class="sprite" aria-hidden="true" focusab
   <h2 class="m-text-4" id="rewind-title"><span class="rw__word" style="--len:6">Z-Labs</span><span class="rw__sub">Open Bench</span></h2>
   <div class="rw__body">
     <div class="rw__pics">
-      <div class="rw__pic rw__pic--1"><div class="m-photo"><div class="z-3d-slot" data-glb="/models/luchtkwaliteit_sensor_mq-135__gas_sensor_mq-135.glb" data-title="MQ-135 Gas Sensor"></div></div></div>
-      <div class="rw__pic rw__pic--2"><div class="m-photo"><div class="z-3d-slot" data-glb="/models/li-ion_18650_midpoly.glb" data-title="18650 Li-Ion Cell"></div></div></div>
+      <div class="rw__pic rw__pic--1"><div class="m-photo"><img src="/images/components/esp32.jpg" alt="A skater lacing up roller skates beside the rink under blue disco lights" width="2832" height="4240" loading="lazy"></div></div>
+      <div class="rw__pic rw__pic--2"><div class="m-photo"><img src="/images/components/stm32.jpg" alt="A mirror ball throwing pink and violet light across a dark room" width="5901" height="3934" loading="lazy"></div></div>
     </div>
     <div class="rw__text">
       <p class="m-text-5">On the last Friday of every month the mats go to the wall, the mirror ball comes out and the studio turns into a roller rink, with an aerobics break every half hour.</p>

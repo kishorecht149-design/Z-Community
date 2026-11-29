@@ -1,11 +1,8 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import React, { useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { KINETIC_HOME_HTML } from './kineticHomeHtml';
-import { Hero3DCanvas } from './Hero3DCanvas';
-import { GlbModelViewer } from '@/components/three/GlbModelViewer';
 
 interface MotionKit {
   live: boolean;
@@ -32,54 +29,15 @@ declare global {
   }
 }
 
-interface SlotEntry {
-  el: HTMLElement;
-  glb: string;
-  title: string;
-  visible: boolean;
-}
-
 export function KineticHomepage() {
   const rootRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
-  const [heroMount, setHeroMount] = useState<HTMLElement | null>(null);
-  const [slots, setSlots] = useState<SlotEntry[]>([]);
 
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
 
     const cleanups: Array<() => void> = [];
-
-    // Mount Hero 3D Canvas portal
-    const heroEl = root.querySelector('#hero-3d-root') as HTMLElement | null;
-    setHeroMount(heroEl);
-
-    // Observe all .z-3d-slot elements for viewport-managed 3D rendering
-    const slotEls = [...root.querySelectorAll('.z-3d-slot')] as HTMLElement[];
-    const initialSlots: SlotEntry[] = slotEls.map((el) => ({
-      el,
-      glb: el.getAttribute('data-glb') || '',
-      title: el.getAttribute('data-title') || '3D Component',
-      visible: false,
-    }));
-    setSlots(initialSlots);
-
-    if (slotEls.length > 0) {
-      const slotObs = new IntersectionObserver(
-        (entries) => {
-          setSlots((prev) =>
-            prev.map((s) => {
-              const hit = entries.find((e) => e.target === s.el);
-              return hit ? { ...s, visible: hit.isIntersecting } : s;
-            })
-          );
-        },
-        { rootMargin: '120px 0px' }
-      );
-      slotEls.forEach((el) => slotObs.observe(el));
-      cleanups.push(() => slotObs.disconnect());
-    }
 
     // Delegated Next.js client-side navigation for internal routes
     const handleRouteClick = (e: MouseEvent) => {
@@ -636,29 +594,11 @@ export function KineticHomepage() {
   }, [router]);
 
   return (
-    <>
-      <div
-        ref={rootRef}
-        className="kinetic-root"
-        suppressHydrationWarning
-        dangerouslySetInnerHTML={{ __html: KINETIC_HOME_HTML }}
-      />
-      {heroMount && createPortal(<Hero3DCanvas />, heroMount)}
-      {slots.map(
-        (slot, idx) =>
-          slot.visible &&
-          slot.glb &&
-          createPortal(
-            <GlbModelViewer
-              key={`${slot.glb}-${idx}`}
-              url={slot.glb}
-              title={slot.title}
-              compact
-              className="!min-h-full"
-            />,
-            slot.el
-          )
-      )}
-    </>
+    <div
+      ref={rootRef}
+      className="kinetic-root"
+      suppressHydrationWarning
+      dangerouslySetInnerHTML={{ __html: KINETIC_HOME_HTML }}
+    />
   );
 }
