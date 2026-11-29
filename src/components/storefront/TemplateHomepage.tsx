@@ -156,20 +156,20 @@ export function TemplateHomepage({
             <div className="op-card op-card--l">
               <div className="op-card__float">
                 <img
-                  src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=420&q=70"
+                  src="/images/components/stm32.jpg"
                   width="1600"
                   height="2005"
-                  alt="High-density surface-mount PCB traces in low laboratory light"
+                  alt="STM32 LQFP silicon microcontroller close-up"
                 />
               </div>
             </div>
             <div className="op-card op-card--r">
               <div className="op-card__float">
                 <img
-                  src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=420&q=70"
+                  src="/images/components/esp32.jpg"
                   width="1600"
                   height="1067"
-                  alt="Microcontroller silicon and copper pins on a test bench"
+                  alt="ESP32 dual-core wireless development board"
                 />
               </div>
             </div>
@@ -335,15 +335,15 @@ export function TemplateHomepage({
                   <Link href="/components?category=resistors" className="or-fig">
                     <div className="or-photo">
                       <img
-                        src="https://images.unsplash.com/photo-1553406830-ef2513450d76?auto=format&fit=crop&w=460&q=70"
+                        src="/images/components/resistors.jpg"
                         width="1600"
                         height="901"
-                        alt="Precision thin-film resistors and SMD reels"
+                        alt="Precision metal-film and SMD resistors"
                         loading="lazy"
                       />
                     </div>
                     <figcaption className="or-meta">
-                      <span className="or-name m-text-6">Passives & 0.1%</span>
+                      <span className="or-name m-text-6">Passives &amp; 0.1%</span>
                       <span className="or-place m-text-4">Resistors · Capacitors</span>
                     </figcaption>
                   </Link>
@@ -352,10 +352,10 @@ export function TemplateHomepage({
                   <Link href="/components?category=sensors" className="or-fig">
                     <div className="or-photo">
                       <img
-                        src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=460&q=70"
+                        src="/images/components/imu.jpg"
                         width="1600"
                         height="1067"
-                        alt="MEMS inertial and environmental sensors"
+                        alt="MEMS 6-axis inertial IMU sensor breakout"
                         loading="lazy"
                       />
                     </div>
@@ -369,15 +369,15 @@ export function TemplateHomepage({
                   <Link href="/components?category=microcontrollers" className="or-fig">
                     <div className="or-photo">
                       <img
-                        src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=75"
+                        src="/images/components/stm32.jpg"
                         width="1600"
                         height="1067"
-                        alt="STM32H7 and ARM Cortex-M7 microcontroller architecture"
+                        alt="STM32 ARM Cortex-M microcontroller silicon"
                         loading="lazy"
                       />
                     </div>
                     <figcaption className="or-meta">
-                      <span className="or-name m-text-6">Microcontrollers & FPGA Silicon</span>
+                      <span className="or-name m-text-6">Microcontrollers &amp; FPGA Silicon</span>
                       <span className="or-place m-text-4">STM32H7 · iCE40 · RISC-V</span>
                     </figcaption>
                   </Link>
@@ -386,7 +386,7 @@ export function TemplateHomepage({
                   <Link href="/components?category=esp32-boards" className="or-fig">
                     <div className="or-photo">
                       <img
-                        src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=420&q=70"
+                        src="/images/components/esp32.jpg"
                         width="1600"
                         height="1067"
                         alt="ESP32-S3 and Arduino prototyping boards"
@@ -394,25 +394,25 @@ export function TemplateHomepage({
                       />
                     </div>
                     <figcaption className="or-meta">
-                      <span className="or-name m-text-6">ESP32 & Arduino</span>
+                      <span className="or-name m-text-6">ESP32 &amp; Arduino</span>
                       <span className="or-place m-text-4">Wi-Fi · BLE 5</span>
                     </figcaption>
                   </Link>
                 </li>
                 <li className="or-tile or-tile--e">
-                  <Link href="/components?category=communication-modules" className="or-fig">
+                  <Link href="/components?category=transistors" className="or-fig">
                     <div className="or-photo">
                       <img
-                        src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=460&q=70"
+                        src="/images/components/mosfet.jpg"
                         width="1600"
                         height="1200"
-                        alt="LoRa 868 MHz RF telemetry modules"
+                        alt="TO-220 power MOSFET transistors"
                         loading="lazy"
                       />
                     </div>
                     <figcaption className="or-meta">
-                      <span className="or-name m-text-6">RF & LoRa Mesh</span>
-                      <span className="or-place m-text-4">SX1262 · CAN-FD</span>
+                      <span className="or-name m-text-6">MOSFETs &amp; Diodes</span>
+                      <span className="or-place m-text-4">Power · Schottky</span>
                     </figcaption>
                   </Link>
                 </li>
@@ -420,15 +420,15 @@ export function TemplateHomepage({
                   <Link href="/components?category=power-supplies" className="or-fig">
                     <div className="or-photo">
                       <img
-                        src="https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=420&q=70"
+                        src="/images/components/buck-converter.jpg"
                         width="1600"
                         height="1200"
-                        alt="Low-ripple power supply stages and MOSFETs"
+                        alt="DC-DC buck converter power supply modules"
                         loading="lazy"
                       />
                     </div>
                     <figcaption className="or-meta">
-                      <span className="or-name m-text-6">Power & Pi HAT+</span>
+                      <span className="or-name m-text-6">Power &amp; Pi HAT+</span>
                       <span className="or-place m-text-4">Buck · NVMe · GaN</span>
                     </figcaption>
                   </Link>
@@ -481,10 +481,10 @@ export function TemplateHomepage({
           </div>
           <figure className="sh-photo">
             <img
-              src="https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=750&q=75"
+              src="/images/components/rpi5.jpg"
               width="1600"
               height="1066"
-              alt="Hardware test bench and precision instrumentation"
+              alt="Raspberry Pi 5 single-board computer hardware"
               loading="lazy"
             />
             <figcaption className="m-text-4">Peenya Verification Bench</figcaption>
@@ -822,7 +822,7 @@ export function TemplateHomepage({
           <div className="bs-visual">
             <div className="bs-photo">
               <img
-                src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=950&q=75"
+                src="/images/components/arduino-uno.jpg"
                 width="1600"
                 height="1200"
                 alt="Z-Labs Embedded Telemetry Kit hardware modules"
