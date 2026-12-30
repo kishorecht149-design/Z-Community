@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
@@ -13,88 +13,287 @@ import {
   Bot,
   ScrollText,
   LogOut,
-  Store,
+  Menu,
+  RefreshCw,
+  ExternalLink,
 } from 'lucide-react';
-import { ZLogo } from '@/components/brand/ZLogo';
+import '@/app/admin/admin-ym.css';
+
+interface SidebarCounts {
+  pendingOrders: number;
+  totalProducts: number;
+  lowStock: number;
+  teamCount: number;
+  pendingAudits: number;
+}
+
+const ROUTE_TITLES: Record<string, string> = {
+  '/admin': 'Overview',
+  '/admin/orders': 'Revenue & Orders',
+  '/admin/products': 'Products & 3D Catalogue',
+  '/admin/inventory': 'Inventory & CSV',
+  '/admin/team': 'Board of Engineers',
+  '/admin/audits': 'Audit Approvals',
+  '/admin/intelligence': 'Z-Intelligence & Health',
+  '/admin/logs': 'Immutable Logs',
+};
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [apiOk, setApiOk] = useState<boolean | null>(null);
+  const [counts, setCounts] = useState<SidebarCounts>({
+    pendingOrders: 0,
+    totalProducts: 0,
+    lowStock: 0,
+    teamCount: 0,
+    pendingAudits: 0,
+  });
+
+  const loadMeta = async () => {
+    try {
+      const [hRes, oRes, pRes, tRes, aRes] = await Promise.all([
+        fetch('/api/health').catch(() => null),
+        fetch('/api/orders').catch(() => null),
+        fetch('/api/products').catch(() => null),
+        fetch('/api/team').catch(() => null),
+        fetch('/api/audits').catch(() => null),
+      ]);
+      setApiOk(Boolean(hRes && hRes.ok));
+
+      const orders = oRes && oRes.ok ? await oRes.json() : [];
+      const products = pRes && pRes.ok ? await pRes.json() : [];
+      const team = tRes && tRes.ok ? await tRes.json() : [];
+      const audits = aRes && aRes.ok ? await aRes.json() : [];
+
+      const oList = Array.isArray(orders) ? orders : orders.orders || [];
+      const pList = Array.isArray(products) ? products : products.products || [];
+      const tList = Array.isArray(team) ? team : team.members || [];
+      const aList = Array.isArray(audits) ? audits : audits.audits || [];
+
+      setCounts({
+        pendingOrders: oList.filter(
+          (o: { status?: string }) =>
+            !['delivered', 'cancelled', 'refunded'].includes(o.status || '')
+        ).length,
+        totalProducts: pList.filter(
+          (p: { is_archived?: boolean }) => !p.is_archived
+        ).length,
+        lowStock: pList.filter(
+          (p: {
+            is_archived?: boolean;
+            stock_available?: number;
+            reorder_level?: number;
+          }) =>
+            !p.is_archived &&
+            (p.stock_available ?? 0) <= (p.reorder_level ?? 0)
+        ).length,
+        teamCount: tList.length,
+        pendingAudits: aList.filter(
+          (a: { status?: string }) => a.status === 'pending_review'
+        ).length,
+      });
+    } catch {
+      setApiOk(false);
+    }
+  };
+
+  useEffect(() => {
+    loadMeta();
+  }, [pathname]);
 
   const handleLogout = async () => {
     await fetch('/api/auth/logout', { method: 'POST' });
     router.push('/admin/login');
   };
 
-  const navItems = [
-    { href: '/admin', label: 'Command Overview', icon: LayoutDashboard },
-    { href: '/admin/orders', label: 'Orders & AI Assign', icon: ShoppingCart },
-    { href: '/admin/products', label: 'Products & Pricing', icon: Package },
-    { href: '/admin/inventory', label: 'Inventory & CSV', icon: Boxes },
-    { href: '/admin/team', label: 'Core Team & Scores', icon: Users },
-    { href: '/admin/audits', label: 'Audit Approvals', icon: CheckSquare },
-    { href: '/admin/intelligence', label: 'Z-Intelligence & Health', icon: Bot },
-    { href: '/admin/logs', label: 'Immutable Logs', icon: ScrollText },
+  const generalNav = [
+    {
+      href: '/admin',
+      label: 'Overview',
+      icon: LayoutDashboard,
+      count: undefined,
+      alert: false,
+    },
+    {
+      href: '/admin/orders',
+      label: 'Revenue & Orders',
+      icon: ShoppingCart,
+      count: counts.pendingOrders,
+      alert: counts.pendingOrders > 0,
+    },
+    {
+      href: '/admin/products',
+      label: 'Products & 3D',
+      icon: Package,
+      count: counts.totalProducts,
+      alert: false,
+    },
+    {
+      href: '/admin/inventory',
+      label: 'Inventory & CSV',
+      icon: Boxes,
+      count: counts.lowStock,
+      alert: counts.lowStock > 0,
+    },
   ];
 
+  const opsNav = [
+    {
+      href: '/admin/team',
+      label: 'Core Team',
+      icon: Users,
+      count: counts.teamCount,
+      alert: false,
+    },
+    {
+      href: '/admin/audits',
+      label: 'Audit Approvals',
+      icon: CheckSquare,
+      count: counts.pendingAudits,
+      alert: counts.pendingAudits > 0,
+    },
+    {
+      href: '/admin/intelligence',
+      label: 'Z-Intelligence',
+      icon: Bot,
+      count: undefined,
+      alert: false,
+    },
+    {
+      href: '/admin/logs',
+      label: 'Immutable Logs',
+      icon: ScrollText,
+      count: undefined,
+      alert: false,
+    },
+  ];
+
+  const pageTitle = ROUTE_TITLES[pathname] || 'Admin Command';
+
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-[#101D2B] text-[#F3EDE0]">
-      <aside className="lg:w-72 shrink-0 bg-[#0b1520] border-b lg:border-b-0 lg:border-r border-[#F3EDE0]/10 p-6 flex flex-col justify-between">
-        <div>
-          <Link href="/" className="block mb-8">
-            <ZLogo variant="light" size="sm" />
-          </Link>
+    <div className="ym-admin">
+      <div
+        className={`ym-sb-overlay ${sidebarOpen ? 'open' : ''}`}
+        onClick={() => setSidebarOpen(false)}
+      />
 
-          <div className="mb-6 rounded-[8px] bg-[#192A3D] p-3.5 border border-[#A86C3B]/45">
-            <p className="text-[10px] uppercase tracking-[0.14em] text-[#A86C3B]">
-              Super Admin Command
-            </p>
-            <p className="font-semibold text-sm mt-0.5">Sujith</p>
-            <p className="text-xs text-[#9FB0C2]">Full Ecosystem Control</p>
+      <aside className={`ym-sidebar ${sidebarOpen ? 'open' : ''}`}>
+        <div className="ym-sb-header">
+          <div className="ym-sb-dot">Z</div>
+          <div>
+            <div className="ym-sb-brand">Z-Electronics</div>
+            <div className="ym-sb-tag">Admin Panel</div>
           </div>
-
-          <nav className="space-y-1">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const active = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-[6px] text-sm transition-colors ${
-                    active
-                      ? 'bg-[#A86C3B] text-[#FFFFFF] font-semibold'
-                      : 'text-[#9FB0C2] hover:bg-[#192A3D] hover:text-[#F3EDE0]'
-                  }`}
-                >
-                  <Icon className="w-4 h-4" />
-                  <span>{item.label}</span>
-                </Link>
-              );
-            })}
-          </nav>
         </div>
 
-        <div className="pt-6 border-t border-[#F3EDE0]/10 space-y-2 mt-8">
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-xs text-[#9FB0C2] hover:text-[#F3EDE0] px-2 py-1.5"
-          >
-            <Store className="w-3.5 h-3.5" />
-            <span>Customer Storefront</span>
-          </Link>
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="w-full flex items-center gap-2 text-xs text-[#00A6C7] hover:text-[#F3EDE0] px-2 py-1.5 cursor-pointer"
-          >
+        <nav className="ym-sb-nav" aria-label="Admin Navigation">
+          <div className="ym-sb-sec">General</div>
+          {generalNav.map((item) => {
+            const Icon = item.icon;
+            const active = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setSidebarOpen(false)}
+                className={`ym-sb-item ${active ? 'active' : ''}`}
+              >
+                <span className="ym-sb-il">
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                  <span className="ym-sb-label">{item.label}</span>
+                </span>
+                {item.count !== undefined && (
+                  <span className={`ym-sb-count ${item.alert ? 'alert' : ''}`}>
+                    {item.count}
+                  </span>
+                )}
+              </Link>
+            );
+          })}
+
+          <div className="ym-sb-sec">Operations</div>
+          {opsNav.map((item) => {
+            const Icon = item.icon;
+            const active = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setSidebarOpen(false)}
+                className={`ym-sb-item ${active ? 'active' : ''}`}
+              >
+                <span className="ym-sb-il">
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                  <span className="ym-sb-label">{item.label}</span>
+                </span>
+                {item.count !== undefined && (
+                  <span className={`ym-sb-count ${item.alert ? 'alert' : ''}`}>
+                    {item.count}
+                  </span>
+                )}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="ym-sb-footer">
+          <button type="button" onClick={handleLogout} className="ym-sb-out">
             <LogOut className="w-3.5 h-3.5" />
-            <span>Sign Out</span>
+            <span>Sign out</span>
           </button>
         </div>
       </aside>
 
-      <main className="flex-1 p-6 md:p-10 overflow-y-auto">{children}</main>
+      <div className="ym-main">
+        <header className="ym-topbar">
+          <div className="ym-tb-left">
+            <button
+              type="button"
+              className="ym-tb-ham"
+              aria-label="Toggle sidebar"
+              onClick={() => setSidebarOpen((v) => !v)}
+            >
+              <Menu className="w-4 h-4" />
+            </button>
+            <div className="ym-tb-title">{pageTitle}</div>
+          </div>
+
+          <div className="ym-tb-r">
+            <span
+              className={`ym-api-dot ${apiOk ? 'ok' : ''}`}
+              title={apiOk ? 'API Healthy' : 'Checking API'}
+            />
+            <Link href="/" className="ym-tb-btn hide-sm">
+              <span>Public Website</span>
+              <ExternalLink className="w-3 h-3" />
+            </Link>
+            <Link href="/components" className="ym-tb-btn hide-sm">
+              <span>3D Store</span>
+            </Link>
+            <Link href="/team" className="ym-tb-btn hide-sm">
+              <span>Team Portal</span>
+            </Link>
+            <div className="ym-tb-user">
+              <span>Sujith</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                loadMeta();
+                router.refresh();
+              }}
+              className="ym-tb-btn"
+            >
+              <RefreshCw className="w-3 h-3" />
+              <span>Refresh</span>
+            </button>
+          </div>
+        </header>
+
+        <main className="ym-content">{children}</main>
+      </div>
     </div>
   );
 }

@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { ZLogo } from '@/components/brand/ZLogo';
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -34,66 +33,77 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#101D2B] text-[#F3EDE0] flex flex-col items-center justify-center p-6">
-      <div className="w-full max-w-md rounded-[14px] bg-[#192A3D] border border-[#A86C3B]/50 p-8 space-y-6">
-        <div className="flex items-center justify-between">
-          <ZLogo variant="light" size="sm" />
-          <span className="z-badge bg-[#101D2B] text-[#A86C3B] border border-[#A86C3B]/50">
-            Super Admin
+    <div className="min-h-screen bg-[#080909] text-[#f0f0f0] flex items-center justify-center p-6">
+      <div className="w-full max-w-[380px] space-y-6">
+        <div className="flex items-center gap-2.5 mb-8">
+          <div className="w-7 h-7 rounded-[7px] bg-[#e8c547] text-black font-black text-xs grid place-items-center">
+            Z
+          </div>
+          <span className="font-extrabold text-base tracking-tight">
+            Z-Electronics
+          </span>
+          <span className="text-[10px] font-semibold uppercase tracking-widest text-[#888] bg-[#1a1b1d] border border-white/10 px-2.5 py-0.5 rounded-full">
+            Admin Panel
           </span>
         </div>
 
         <div>
-          <h1 className="font-[family-name:var(--font-kalnia)] text-3xl font-light">
-            Admin Command Centre
+          <h1 className="text-[26px] font-extrabold tracking-tight leading-tight">
+            Sign in to Admin
           </h1>
-          <p className="text-xs text-[#9FB0C2] mt-1">
-            Authorized access for Sujith & delegated operations administrators.
+          <p className="text-[13px] text-[#888] mt-1">
+            Authorized access for Sujith &amp; delegated operations admins.
           </p>
         </div>
 
         {error && (
-          <div className="rounded bg-red-950/50 border border-red-500/40 p-3 text-xs text-red-200">
+          <div className="rounded-[8px] bg-[#f87171]/10 border border-[#f87171]/30 p-3 text-xs text-[#f87171]">
             {error}
           </div>
         )}
 
-        <form onSubmit={handleLogin} className="space-y-4">
+        <form onSubmit={handleLogin} className="space-y-3.5">
           <div>
-            <label className="block text-xs text-[#9FB0C2] mb-1">Admin Email</label>
+            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#888] mb-1.5">
+              Admin Email
+            </label>
             <input
-              required
               type="email"
+              required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-[#101D2B] border border-[#F3EDE0]/15 rounded px-3.5 py-2.5 text-sm"
+              className="w-full bg-[#141516] border border-white/10 rounded-[8px] text-[#f0f0f0] text-sm px-3.5 py-2.5 outline-none focus:border-white/25"
             />
           </div>
+
           <div>
-            <label className="block text-xs text-[#9FB0C2] mb-1">Password</label>
+            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#888] mb-1.5">
+              Password
+            </label>
             <input
-              required
               type="password"
+              required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-[#101D2B] border border-[#F3EDE0]/15 rounded px-3.5 py-2.5 text-sm"
+              className="w-full bg-[#141516] border border-white/10 rounded-[8px] text-[#f0f0f0] text-sm px-3.5 py-2.5 outline-none focus:border-white/25"
             />
           </div>
-          <button type="submit" disabled={loading} className="w-full z-btn-primary">
-            <span>{loading ? 'Authenticating…' : 'Open Command Centre'}</span>
-            <span className="z-btn-dot" />
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full bg-[#f0f0f0] text-black font-bold text-sm py-3 rounded-[8px] hover:opacity-90 disabled:opacity-50 transition-opacity cursor-pointer mt-2"
+          >
+            {loading ? 'Signing in…' : 'Sign in'}
           </button>
         </form>
 
-        <div className="rounded bg-[#101D2B]/70 p-3 text-[11px] text-[#9FB0C2] space-y-1">
-          <p className="font-semibold text-[#F3EDE0]">Super Admin Credentials:</p>
-          <p>Email: <code>sujith@z-electronics.in</code></p>
-          <p>Password: <code>Sujith@ZE2026</code></p>
-        </div>
-
-        <div className="text-center">
-          <Link href="/" className="text-xs text-[#00A6C7] hover:underline">
-            ← Return to Storefront
+        <div className="flex items-center justify-between text-xs text-[#6c6f75] pt-2">
+          <Link href="/" className="hover:text-[#f0f0f0]">
+            ← Back to Storefront
+          </Link>
+          <Link href="/team/login" className="hover:text-[#e8c547]">
+            Core Team Login →
           </Link>
         </div>
       </div>
