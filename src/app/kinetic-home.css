@@ -342,19 +342,18 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* Native React Background Video Hero */
 #opening .opening__stage { position: relative; z-index: 3; height: 100svh; min-height: 620px; overflow: clip; display: grid; place-items: center; background: var(--color-1); }
 #opening .opening__video-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: var(--color-1); }
-#opening .opening__video { width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 1; animation: k-video-fade-in 0.9s cubic-bezier(.22, 1, .36, 1) both; }
+#opening .opening__video { width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 1; transform: translateX(5.5%) scale(1.12); transform-origin: center center; animation: k-video-fade-in 0.9s cubic-bezier(.22, 1, .36, 1) both; }
 #opening .opening__video-scrim { position: absolute; inset: 0; background: rgba(243, 243, 242, 0.08); }
 #opening .opening__copy { position: relative; z-index: 1; display: grid; justify-items: center; gap: 34px; padding: 0 var(--space-1); text-align: center; }
 #opening .opening__title { max-width: 11.5em; text-shadow: 0 2px 28px rgba(243, 243, 242, 0.85), 0 0 12px rgba(243, 243, 242, 0.65); }
 #opening .opening__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-#opening .opening__play-fallback { position: absolute; bottom: 24px; right: 24px; z-index: 4; padding: 8px 16px; border: 2px solid var(--color-2); border-radius: 999px; background: var(--color-6); color: var(--color-2); font-family: var(--font-3); font-size: 12px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; box-shadow: var(--shadow-2); cursor: pointer; }
-@keyframes k-video-fade-in { from { opacity: 0.05; transform: scale(1.025); } to { opacity: 1; transform: scale(1); } }
+@keyframes k-video-fade-in { from { opacity: 0.05; transform: translateX(5.5%) scale(1.15); } to { opacity: 1; transform: translateX(5.5%) scale(1.12); } }
 @media (prefers-reduced-motion: no-preference) {
   #opening .opening__title-in { animation: opening-title-in 1s cubic-bezier(.2, .7, .1, 1) backwards; }
   #opening .opening__actions { animation: opening-actions-in .8s cubic-bezier(.2, .7, .1, 1) .25s backwards; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #opening .opening__video { opacity: 1; transform: none; animation: none; }
+  #opening .opening__video { opacity: 1; transform: translateX(5.5%) scale(1.12); animation: none; }
 }
 @keyframes opening-title-in { from { transform: translateY(34px); clip-path: inset(0 0 42% 0); } to { transform: none; clip-path: inset(0 0 -20% 0); } }
 @keyframes opening-actions-in { from { transform: translateY(18px); opacity: 0; } }

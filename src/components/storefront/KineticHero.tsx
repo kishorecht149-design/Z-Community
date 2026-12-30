@@ -1,11 +1,10 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 
 export function KineticHero() {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [needsTap, setNeedsTap] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -13,49 +12,48 @@ export function KineticHero() {
 
     video.muted = true;
     video.defaultMuted = true;
+    video.volume = 0;
     video.playsInline = true;
     video.loop = true;
 
     const tryPlay = () => {
       video.muted = true;
-      const p = video.play();
-      if (p && typeof p.then === 'function') {
-        p.then(() => {
-          setNeedsTap(false);
-        }).catch(() => {
-          setNeedsTap(true);
-        });
+      video.volume = 0;
+      if (video.paused) {
+        video.play().catch(() => {});
       }
     };
 
     tryPlay();
 
-    const onCanPlay = () => {
-      if (video.paused) tryPlay();
+    const events = ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough'];
+    events.forEach((ev) => video.addEventListener(ev, tryPlay));
+
+    const onVis = () => {
+      if (!document.hidden) tryPlay();
     };
-    const onPlay = () => setNeedsTap(false);
+    document.addEventListener('visibilitychange', onVis);
 
-    video.addEventListener('canplay', onCanPlay);
-    video.addEventListener('loadeddata', onCanPlay);
-    video.addEventListener('play', onPlay);
-
-    const checkTimer = window.setTimeout(() => {
-      if (video.paused) tryPlay();
-    }, 600);
+    const retry1 = window.setTimeout(tryPlay, 250);
+    const retry2 = window.setTimeout(tryPlay, 900);
 
     const unlock = () => {
-      if (video.paused) tryPlay();
+      tryPlay();
     };
-    window.addEventListener('pointerdown', unlock, { once: true });
-    window.addEventListener('touchstart', unlock, { once: true });
+    window.addEventListener('pointerdown', unlock, { passive: true });
+    window.addEventListener('touchstart', unlock, { passive: true });
+    window.addEventListener('scroll', unlock, { passive: true });
+    window.addEventListener('mousemove', unlock, { once: true, passive: true });
 
     return () => {
-      video.removeEventListener('canplay', onCanPlay);
-      video.removeEventListener('loadeddata', onCanPlay);
-      video.removeEventListener('play', onPlay);
-      window.clearTimeout(checkTimer);
+      events.forEach((ev) => video.removeEventListener(ev, tryPlay));
+      document.removeEventListener('visibilitychange', onVis);
+      window.clearTimeout(retry1);
+      window.clearTimeout(retry2);
       window.removeEventListener('pointerdown', unlock);
       window.removeEventListener('touchstart', unlock);
+      window.removeEventListener('scroll', unlock);
+      window.removeEventListener('mousemove', unlock);
     };
   }, []);
 
@@ -100,22 +98,6 @@ export function KineticHero() {
           </Link>
         </div>
       </div>
-
-      {needsTap && (
-        <button
-          type="button"
-          className="opening__play-fallback"
-          onClick={() => {
-            const v = videoRef.current;
-            if (v) {
-              v.muted = true;
-              v.play().then(() => setNeedsTap(false)).catch(() => {});
-            }
-          }}
-        >
-          ▶ Play Hero Video
-        </button>
-      )}
     </>
   );
 }
