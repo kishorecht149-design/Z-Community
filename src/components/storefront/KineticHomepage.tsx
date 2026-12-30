@@ -1,9 +1,12 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import React, { useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-import { KINETIC_HOME_HTML } from './kineticHomeHtml';
+import {
+  KINETIC_TOP_HTML,
+  KINETIC_OP_S2_HTML,
+  KINETIC_REST_HTML,
+} from './kineticHomeHtml';
 import { KineticHero } from './KineticHero';
 
 interface MotionKit {
@@ -34,14 +37,12 @@ declare global {
 export function KineticHomepage() {
   const rootRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
-  const [heroStageMount, setHeroStageMount] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
 
     const cleanups: Array<() => void> = [];
-    setHeroStageMount(root.querySelector('#hero-stage-mount') as HTMLElement | null);
 
     // Delegated Next.js client-side navigation for internal routes
     const handleRouteClick = (e: MouseEvent) => {
@@ -598,14 +599,33 @@ export function KineticHomepage() {
   }, [router]);
 
   return (
-    <>
+    <div ref={rootRef} className="kinetic-root">
       <div
-        ref={rootRef}
-        className="kinetic-root"
         suppressHydrationWarning
-        dangerouslySetInnerHTML={{ __html: KINETIC_HOME_HTML }}
+        dangerouslySetInnerHTML={{ __html: KINETIC_TOP_HTML }}
       />
-      {heroStageMount && createPortal(<KineticHero />, heroStageMount)}
-    </>
+      <main id="main">
+        <section
+          id="opening"
+          data-8b-section="opening"
+          aria-labelledby="opening-title"
+        >
+          <div className="op__dusk" aria-hidden="true" />
+          <div className="opening__stage">
+            <KineticHero />
+          </div>
+          <div
+            style={{ display: 'contents' }}
+            suppressHydrationWarning
+            dangerouslySetInnerHTML={{ __html: KINETIC_OP_S2_HTML }}
+          />
+        </section>
+        <div
+          style={{ display: 'contents' }}
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: KINETIC_REST_HTML }}
+        />
+      </main>
+    </div>
   );
 }

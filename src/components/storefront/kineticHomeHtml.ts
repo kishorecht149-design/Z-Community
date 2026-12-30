@@ -1,4 +1,4 @@
-export const KINETIC_HOME_HTML = `<svg class="sprite" aria-hidden="true" focusable="false">
+export const KINETIC_TOP_HTML = `<svg class="sprite" aria-hidden="true" focusable="false">
   <defs>
     <pattern id="confetti" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(12)">
       <path d="M3 4l6 3M15 2l2 7M21 14l4-4M4 15l1 7M12 15l6 4M19 22l-5 3" style="fill:none;stroke:var(--color-2);stroke-width:1.7;stroke-linecap:round"/>
@@ -59,12 +59,8 @@ export const KINETIC_HOME_HTML = `<svg class="sprite" aria-hidden="true" focusab
   </div>
 </header>
 
-<main id="main">
-<!-- opening: two screens: a jumping photo between the halves of the h1 "Sweat like it's 1986" with stickers, then a sunset floor with a three-line promise and two snapshots (animation: scene:opening) -->
-<section id="opening" data-8b-section="opening" aria-labelledby="opening-title">
-  <div class="op__dusk" aria-hidden="true"></div>
-  <div class="opening__stage" id="hero-stage-mount"></div>
-  <div class="op__s2">
+`;
+export const KINETIC_OP_S2_HTML = `<div class="op__s2">
     <div class="op__sky" aria-hidden="true"><div class="op__sun"></div></div>
     <div class="op__floor">
       <div class="op__gaps" aria-hidden="true"><span class="op__gap"></span><span class="op__gap"></span><span class="op__gap"></span><span class="op__gap"></span><span class="op__gap"></span><span class="op__gap"></span></div>
@@ -87,8 +83,8 @@ export const KINETIC_HOME_HTML = `<svg class="sprite" aria-hidden="true" focusab
       </figure>
     </div>
   </div>
-</section>
-<!-- classes: seven classes as a list of big names where the row in the middle of the screen is lit with a lime band, a photo and details (animation: scene:classes) -->
+`;
+export const KINETIC_REST_HTML = `<!-- classes: seven classes as a list of big names where the row in the middle of the screen is lit with a lime band, a photo and details (animation: scene:classes) -->
 <section id="classes" data-8b-section="classes" aria-labelledby="classes-title">
   <span class="cl__st cl__st--1" data-8b-motion="spin" data-turn="200" aria-hidden="true" style="--spin-rotate-from: -100deg; --spin-rotate-to: 100deg"><svg class="m-sticker-4" aria-hidden="true" focusable="false"><use href="#st-arc"/></svg></span>
   <span class="cl__st cl__st--2" data-8b-motion="spin" data-turn="-160" aria-hidden="true" style="--spin-rotate-from: 80deg; --spin-rotate-to: -80deg"><svg class="m-sticker-3" aria-hidden="true" focusable="false"><use href="#st-bolt"/></svg></span>
@@ -387,6 +383,4 @@ export const KINETIC_HOME_HTML = `<svg class="sprite" aria-hidden="true" focusab
     </div>
   </div>
   <div class="ft__base m-text-3"><p>© 2026 Z-Electronics Lab Ltd · Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a></p><p>Made loud in Leeds</p></div>
-</footer>
-
-`;
+</footer>`;
