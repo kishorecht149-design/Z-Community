@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import React, { useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { KINETIC_HOME_HTML } from './kineticHomeHtml';
 
@@ -33,14 +32,32 @@ declare global {
 export function KineticHomepage() {
   const rootRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
-  const [videoSlot, setVideoSlot] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
 
     const cleanups: Array<() => void> = [];
-    setVideoSlot(root.querySelector('#hero-video-slot') as HTMLElement | null);
+
+    // Smooth hero background video autoplay guarantee (must set muted DOM props before play)
+    const heroVideo = root.querySelector('.opening__video') as HTMLVideoElement | null;
+    if (heroVideo) {
+      heroVideo.muted = true;
+      heroVideo.defaultMuted = true;
+      heroVideo.playsInline = true;
+      heroVideo.loop = true;
+      const tryPlay = () => {
+        heroVideo.muted = true;
+        heroVideo.play().catch(() => {});
+      };
+      if (heroVideo.readyState >= 2) {
+        tryPlay();
+      } else {
+        heroVideo.addEventListener('canplay', tryPlay, { once: true });
+        cleanups.push(() => heroVideo.removeEventListener('canplay', tryPlay));
+        tryPlay();
+      }
+    }
 
     // Delegated Next.js client-side navigation for internal routes
     const handleRouteClick = (e: MouseEvent) => {
@@ -597,43 +614,11 @@ export function KineticHomepage() {
   }, [router]);
 
   return (
-    <>
-      <div
-        ref={rootRef}
-        className="kinetic-root"
-        suppressHydrationWarning
-        dangerouslySetInnerHTML={{ __html: KINETIC_HOME_HTML }}
-      />
-      {videoSlot &&
-        createPortal(
-          <video
-            className="opening__video"
-            src="/videos/hero-bg.mp4"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            ref={(el) => {
-              if (!el) return;
-              el.muted = true;
-              el.defaultMuted = true;
-              el.playsInline = true;
-              el.loop = true;
-              el.play().catch(() => {
-                const unlock = () => {
-                  el.muted = true;
-                  el.play().catch(() => {});
-                  window.removeEventListener('pointerdown', unlock);
-                  window.removeEventListener('touchstart', unlock);
-                };
-                window.addEventListener('pointerdown', unlock, { once: true });
-                window.addEventListener('touchstart', unlock, { once: true });
-              });
-            }}
-          />,
-          videoSlot
-        )}
-    </>
+    <div
+      ref={rootRef}
+      className="kinetic-root"
+      suppressHydrationWarning
+      dangerouslySetInnerHTML={{ __html: KINETIC_HOME_HTML }}
+    />
   );
 }

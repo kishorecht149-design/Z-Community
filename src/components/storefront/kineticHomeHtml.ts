@@ -65,14 +65,14 @@ export const KINETIC_HOME_HTML = `<svg class="sprite" aria-hidden="true" focusab
   <div class="op__dusk" aria-hidden="true"></div>
   <div class="opening__stage">
     <div class="opening__video-wrap" aria-hidden="true">
-      <div id="hero-video-slot" style="position:absolute;inset:0;"></div>
+      <video class="opening__video" src="/videos/hero-bg.mp4" autoplay muted loop playsinline preload="auto"></video>
       <div class="opening__video-scrim"></div>
     </div>
     <div class="opening__copy">
       <div class="opening__title-in"><h1 class="m-text-2 opening__title" id="opening-title" style="font-size:clamp(44px,6.8vw,108px);line-height:0.94">Engineering begins with possibility.</h1></div>
       <div class="opening__actions">
         <a class="m-btn-2" href="/components"><span class="m-btn__dot" aria-hidden="true"></span><span class="m-btn__label">Explore Components</span></a>
-        <a class="m-btn" href="/projects"><span>Explore Projects</span></a>
+        <a class="m-btn-3" href="/projects"><span class="m-btn-3__label">Explore Projects</span></a>
       </div>
     </div>
   </div>
