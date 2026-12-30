@@ -614,22 +614,35 @@ export function KineticHomepage() {
             loop
             playsInline
             preload="auto"
+            onCanPlay={(e) => {
+              const v = e.currentTarget;
+              v.muted = true;
+              if (v.paused) v.play().catch(() => {});
+            }}
             ref={(el) => {
               if (!el) return;
               el.muted = true;
               el.defaultMuted = true;
               el.playsInline = true;
               el.loop = true;
-              el.play().catch(() => {
-                const unlock = () => {
-                  el.muted = true;
-                  el.play().catch(() => {});
-                  window.removeEventListener('pointerdown', unlock);
-                  window.removeEventListener('touchstart', unlock);
-                };
-                window.addEventListener('pointerdown', unlock, { once: true });
-                window.addEventListener('touchstart', unlock, { once: true });
-              });
+              el.autoplay = true;
+              const attempt = () => {
+                el.muted = true;
+                el.play().catch(() => {
+                  const unlock = () => {
+                    el.muted = true;
+                    el.play().catch(() => {});
+                    window.removeEventListener('pointerdown', unlock);
+                    window.removeEventListener('touchstart', unlock);
+                  };
+                  window.addEventListener('pointerdown', unlock, { once: true });
+                  window.addEventListener('touchstart', unlock, { once: true });
+                });
+              };
+              attempt();
+              window.setTimeout(() => {
+                if (el.paused) attempt();
+              }, 400);
             }}
           />,
           videoSlot
