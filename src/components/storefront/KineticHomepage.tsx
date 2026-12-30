@@ -39,24 +39,23 @@ export function KineticHomepage() {
 
     const cleanups: Array<() => void> = [];
 
-    // Smooth hero background video autoplay guarantee (must set muted DOM props before play)
+    // Smooth hero background video fade-in & autoplay guarantee
     const heroVideo = root.querySelector('.opening__video') as HTMLVideoElement | null;
     if (heroVideo) {
-      heroVideo.muted = true;
-      heroVideo.defaultMuted = true;
-      heroVideo.playsInline = true;
-      heroVideo.loop = true;
-      const tryPlay = () => {
-        heroVideo.muted = true;
-        heroVideo.play().catch(() => {});
-      };
+      const markReady = () => heroVideo.classList.add('is-ready');
       if (heroVideo.readyState >= 2) {
-        tryPlay();
+        markReady();
       } else {
-        heroVideo.addEventListener('canplay', tryPlay, { once: true });
-        cleanups.push(() => heroVideo.removeEventListener('canplay', tryPlay));
-        tryPlay();
+        heroVideo.addEventListener('canplay', markReady, { once: true });
+        heroVideo.addEventListener('loadeddata', markReady, { once: true });
+        const fallbackTimer = window.setTimeout(markReady, 800);
+        cleanups.push(() => {
+          heroVideo.removeEventListener('canplay', markReady);
+          heroVideo.removeEventListener('loadeddata', markReady);
+          window.clearTimeout(fallbackTimer);
+        });
       }
+      heroVideo.play().catch(() => {});
     }
 
     // Delegated Next.js client-side navigation for internal routes
