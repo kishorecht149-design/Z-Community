@@ -39,6 +39,25 @@ export function KineticHomepage() {
 
     const cleanups: Array<() => void> = [];
 
+    // Smooth hero background video fade-in & autoplay guarantee
+    const heroVideo = root.querySelector('.opening__video') as HTMLVideoElement | null;
+    if (heroVideo) {
+      const markReady = () => heroVideo.classList.add('is-ready');
+      if (heroVideo.readyState >= 2) {
+        markReady();
+      } else {
+        heroVideo.addEventListener('canplay', markReady, { once: true });
+        heroVideo.addEventListener('loadeddata', markReady, { once: true });
+        const fallbackTimer = window.setTimeout(markReady, 800);
+        cleanups.push(() => {
+          heroVideo.removeEventListener('canplay', markReady);
+          heroVideo.removeEventListener('loadeddata', markReady);
+          window.clearTimeout(fallbackTimer);
+        });
+      }
+      heroVideo.play().catch(() => {});
+    }
+
     // Delegated Next.js client-side navigation for internal routes
     const handleRouteClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
