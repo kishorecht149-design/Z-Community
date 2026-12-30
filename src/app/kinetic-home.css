@@ -343,7 +343,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 #opening .opening__stage { position: relative; z-index: 3; height: 100svh; min-height: 620px; overflow: clip; display: grid; place-items: center; background: var(--color-1); }
 #opening .opening__video-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: var(--color-1); }
 #opening .opening__video { width: 100%; height: 100%; object-fit: cover; opacity: 1; animation: k-video-fade-in 1s cubic-bezier(.22, 1, .36, 1) both; }
-#opening .opening__video-scrim { position: absolute; inset: 0; background: rgba(243, 243, 242, 0.08); }
+#opening .opening__video-scrim { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(243, 243, 242, 0.36) 0%, rgba(243, 243, 242, 0.14) 55%, rgba(243, 243, 242, 0.32) 100%); }
 #opening .opening__copy { position: relative; z-index: 1; display: grid; justify-items: center; gap: 34px; padding: 0 var(--space-1); text-align: center; }
 #opening .opening__title { max-width: 11.5em; text-shadow: 0 2px 28px rgba(243, 243, 242, 0.85), 0 0 12px rgba(243, 243, 242, 0.65); }
 #opening .opening__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
