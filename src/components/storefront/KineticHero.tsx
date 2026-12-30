@@ -1,75 +1,18 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import Link from 'next/link';
 
 export function KineticHero() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    video.muted = true;
-    video.defaultMuted = true;
-    video.volume = 0;
-    video.playsInline = true;
-    video.loop = true;
-
-    const tryPlay = () => {
-      video.muted = true;
-      video.volume = 0;
-      if (video.paused) {
-        video.play().catch(() => {});
-      }
-    };
-
-    tryPlay();
-
-    const events = ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough'];
-    events.forEach((ev) => video.addEventListener(ev, tryPlay));
-
-    const onVis = () => {
-      if (!document.hidden) tryPlay();
-    };
-    document.addEventListener('visibilitychange', onVis);
-
-    const retry1 = window.setTimeout(tryPlay, 250);
-    const retry2 = window.setTimeout(tryPlay, 900);
-
-    const unlock = () => {
-      tryPlay();
-    };
-    window.addEventListener('pointerdown', unlock, { passive: true });
-    window.addEventListener('touchstart', unlock, { passive: true });
-    window.addEventListener('scroll', unlock, { passive: true });
-    window.addEventListener('mousemove', unlock, { once: true, passive: true });
-
-    return () => {
-      events.forEach((ev) => video.removeEventListener(ev, tryPlay));
-      document.removeEventListener('visibilitychange', onVis);
-      window.clearTimeout(retry1);
-      window.clearTimeout(retry2);
-      window.removeEventListener('pointerdown', unlock);
-      window.removeEventListener('touchstart', unlock);
-      window.removeEventListener('scroll', unlock);
-      window.removeEventListener('mousemove', unlock);
-    };
-  }, []);
-
   return (
     <>
       <div className="opening__video-wrap" aria-hidden="true">
-        <video
-          ref={videoRef}
+        <img
           className="opening__video"
-          src="/videos/hero-bg.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          disablePictureInPicture
+          src="/videos/hero-bg.webp"
+          alt=""
+          decoding="async"
+          fetchPriority="high"
         />
         <div className="opening__video-scrim" />
       </div>
