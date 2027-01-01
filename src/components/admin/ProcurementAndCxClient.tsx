@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import type {
+  NotificationLog,
   Product,
   Promotion,
   PurchaseOrder,
@@ -24,6 +25,7 @@ export function ProcurementAndCxClient({
   initialTickets,
   initialPromotions,
   initialNotifications,
+  initialNotificationLogs = [],
   products,
 }: {
   mode: ProcCxMode;
@@ -32,6 +34,7 @@ export function ProcurementAndCxClient({
   initialTickets: SupportTicket[];
   initialPromotions: Promotion[];
   initialNotifications: EcosystemNotification[];
+  initialNotificationLogs?: NotificationLog[];
   products: Product[];
 }) {
   const [suppliers, setSuppliers] = useState(initialSuppliers);
@@ -362,6 +365,35 @@ export function ProcurementAndCxClient({
                 <div className="ym-ov-row-sub">{n.body}</div>
               </div>
               <span className="ym-badge new">{n.category}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="ym-ov-card">
+        <div className="ym-ov-card-header">
+          <span className="ym-ov-card-title">Automation Delivery Logs (Email / WhatsApp / In-App)</span>
+          <span className="text-[11px] text-[var(--muted3)]">{initialNotificationLogs.length} events logged</span>
+        </div>
+        <div className="ym-tbl-wrap">
+          <div className="ym-tbl-head" style={{ gridTemplateColumns: '140px 90px 1.2fr 1.4fr 110px' }}>
+            <div className="ym-th">Event</div>
+            <div className="ym-th">Channel</div>
+            <div className="ym-th">Recipient</div>
+            <div className="ym-th">Subject</div>
+            <div className="ym-th">Status</div>
+          </div>
+          {initialNotificationLogs.slice(0, 20).map((log) => (
+            <div key={log.id} className="ym-trow" style={{ gridTemplateColumns: '140px 90px 1.2fr 1.4fr 110px' }}>
+              <div className="ym-td mono text-[11px]">{log.event_type}</div>
+              <div className="ym-td uppercase text-[11px]">{log.channel}</div>
+              <div className="ym-td muted">{log.recipient}</div>
+              <div className="ym-td">{log.subject}</div>
+              <div>
+                <span className={`ym-badge ${log.status === 'sent' ? 'accepted' : log.status === 'failed' ? 'rejected' : 'inprogress'}`}>
+                  {log.status}
+                </span>
+              </div>
             </div>
           ))}
         </div>

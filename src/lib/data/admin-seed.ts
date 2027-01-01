@@ -391,3 +391,51 @@ export const SEED_ADMIN_ROLES: AdminRoleDef[] = [
     permissions: ['payments', 'quotations', 'reports', 'purchase_orders'],
   },
 ];
+
+export const SEED_ENGINEER_APPLICATIONS: import('@/types/ecosystem').EngineerApplication[] = [
+  {
+    id: 'app-1',
+    full_name: 'Siddharth Rao',
+    email: 'siddharth.rao@embeddedcraft.in',
+    phone: '+91 98450 22110',
+    education_or_background: 'B.E. Electronics & Communication, RVCE Bengaluru',
+    specialisation: 'ESP32 & LoRaWAN Firmware',
+    skills: ['ESP32', 'Embedded C', 'FreeRTOS', 'MQTT', 'KiCad'],
+    experience_years: 3,
+    portfolio_url: 'https://embeddedcraft.in',
+    github_url: 'https://github.com/siddharth-embedded',
+    linkedin_url: 'https://linkedin.com/in/siddharth-rao-ee',
+    availability: 'part_time',
+    areas_of_interest: 'IoT Projects, Smart Agriculture, Low-Power Firmware',
+    status: 'pending',
+    created_at: '2026-11-28T11:20:00Z',
+  },
+];
+
+export const SEED_NOTIFICATION_LOGS: import('@/types/ecosystem').NotificationLog[] = [
+  {
+    id: 'nlog-1',
+    event_type: 'PROJECT_REQUEST_SUBMITTED',
+    channel: 'in_app',
+    recipient: 'sujith',
+    subject: 'New Custom Project Request: PRJ-REQ-401',
+    body: 'Smart Agriculture LoRaWAN Soil & Climate Node submitted by AgroStack Telemetry.',
+    status: 'sent',
+    created_at: '2026-11-28T11:22:00Z',
+  },
+];
+
+export const SEED_ENGINEER_PAYOUTS: import('@/types/ecosystem').EngineerPayout[] = [
+  {
+    id: 'pay-1',
+    payout_code: 'PAY-ZE-2026-004',
+    project_id: 'engp-1',
+    project_code: 'ZEP-2026-011',
+    member_id: 'tm-1',
+    member_name: 'Arjun Menon',
+    milestone_title: 'Component Selection & Power Budget + Prototype v1.2',
+    amount_inr: 12000,
+    status: 'approved',
+    created_at: '2026-11-26T16:00:00Z',
+  },
+];

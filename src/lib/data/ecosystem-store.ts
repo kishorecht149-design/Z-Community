@@ -12,8 +12,11 @@ import type {
   Category,
   ComponentAllocation,
   CoreTeamMember,
+  EngineerApplication,
   EngineeringProject,
   EngineeringQuotation,
+  EngineerPayout,
+  NotificationLog,
   Order,
   Product,
   ProjectRequest,
@@ -34,6 +37,9 @@ import {
   SEED_ALLOCATIONS,
   SEED_BRANDS,
   SEED_DELIVERABLES,
+  SEED_ENGINEER_APPLICATIONS,
+  SEED_ENGINEER_PAYOUTS,
+  SEED_NOTIFICATION_LOGS,
   SEED_PROJECT_TASKS,
   SEED_PROMOTIONS,
   SEED_PURCHASE_ORDERS,
@@ -111,6 +117,9 @@ export interface EcosystemDatabase {
   workspace_deliverables: WorkspaceDeliverable[];
   site_settings: SiteSettings;
   admin_roles: AdminRoleDef[];
+  engineer_applications: EngineerApplication[];
+  notification_logs: NotificationLog[];
+  engineer_payouts: EngineerPayout[];
 }
 
 const STORE_FILE = path.join('/tmp', 'z-electronics-ecosystem-db.json');
@@ -166,6 +175,9 @@ function createInitialDb(): EcosystemDatabase {
     workspace_deliverables: structuredClone(SEED_DELIVERABLES),
     site_settings: structuredClone(SEED_SITE_SETTINGS),
     admin_roles: structuredClone(SEED_ADMIN_ROLES),
+    engineer_applications: structuredClone(SEED_ENGINEER_APPLICATIONS),
+    notification_logs: structuredClone(SEED_NOTIFICATION_LOGS),
+    engineer_payouts: structuredClone(SEED_ENGINEER_PAYOUTS),
   };
 }
 
@@ -182,6 +194,9 @@ function ensureAdminCollections(db: EcosystemDatabase): EcosystemDatabase {
   if (!db.workspace_deliverables) db.workspace_deliverables = structuredClone(SEED_DELIVERABLES);
   if (!db.site_settings) db.site_settings = structuredClone(SEED_SITE_SETTINGS);
   if (!db.admin_roles) db.admin_roles = structuredClone(SEED_ADMIN_ROLES);
+  if (!db.engineer_applications) db.engineer_applications = structuredClone(SEED_ENGINEER_APPLICATIONS);
+  if (!db.notification_logs) db.notification_logs = structuredClone(SEED_NOTIFICATION_LOGS);
+  if (!db.engineer_payouts) db.engineer_payouts = structuredClone(SEED_ENGINEER_PAYOUTS);
   return db;
 }
 

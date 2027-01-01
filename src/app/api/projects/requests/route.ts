@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { readDb, writeDb } from '@/lib/data/ecosystem-store';
 import { getServerSession, isAdminRole } from '@/lib/auth/session';
+import { dispatchAutomationEvent } from '@/lib/automations/engine';
 
 export async function GET() {
   const db = readDb();
@@ -53,15 +54,13 @@ export async function POST(req: Request) {
   };
 
   db.project_requests.unshift(prjReq);
-  db.notifications.unshift({
-    id: `notif-${crypto.randomUUID().slice(0, 8)}`,
-    recipient_id: 'sujith',
-    title: `New Custom Project Request: ${requestCode}`,
-    body: `${prjReq.title} (Budget ₹${prjReq.budget_inr.toLocaleString('en-IN')})`,
-    category: 'project_request',
-    link_url: '/admin',
-    is_read: false,
-    created_at: new Date().toISOString(),
+  await dispatchAutomationEvent(db, {
+    eventType: 'PROJECT_REQUEST_SUBMITTED',
+    inAppRecipientId: 'sujith',
+    emailTo: prjReq.contact_email,
+    subject: `Project Request Received: ${requestCode}`,
+    body: `Thank you ${prjReq.contact_name}. We received "${prjReq.title}" (Budget ₹${prjReq.budget_inr.toLocaleString('en-IN')}). Our engineering team will review it shortly.`,
+    linkUrl: '/admin/project-requests',
   });
   writeDb(db);
 

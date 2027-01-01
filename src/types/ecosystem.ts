@@ -464,3 +464,49 @@ export interface AdminRoleDef {
   description: string;
   permissions: string[];
 }
+
+export interface EngineerApplication {
+  id: string;
+  full_name: string;
+  email: string;
+  phone: string;
+  education_or_background: string;
+  specialisation: string;
+  skills: string[];
+  experience_years: number;
+  portfolio_url?: string;
+  github_url?: string;
+  linkedin_url?: string;
+  availability: 'full_time' | 'part_time' | 'weekends';
+  areas_of_interest: string;
+  status: 'pending' | 'approved' | 'rejected';
+  reviewed_by?: string;
+  review_notes?: string;
+  created_at: string;
+}
+
+export interface NotificationLog {
+  id: string;
+  event_type: string;
+  channel: 'in_app' | 'email' | 'whatsapp';
+  recipient: string;
+  subject: string;
+  body: string;
+  status: 'sent' | 'failed' | 'unconfigured';
+  provider_message_id?: string;
+  error?: string;
+  created_at: string;
+}
+
+export interface EngineerPayout {
+  id: string;
+  payout_code: string;
+  project_id: string;
+  project_code: string;
+  member_id: string;
+  member_name: string;
+  milestone_title: string;
+  amount_inr: number;
+  status: 'pending' | 'approved' | 'paid';
+  created_at: string;
+}

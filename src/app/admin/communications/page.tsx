@@ -20,6 +20,7 @@ export default async function Page() {
         initialTickets={db.support_tickets}
         initialPromotions={db.promotions}
         initialNotifications={db.notifications}
+        initialNotificationLogs={db.notification_logs}
         products={db.products}
       />
     </AdminShell>

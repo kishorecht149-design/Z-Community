@@ -7,6 +7,7 @@ import {
   appendActivityLog,
   adjustStockTransactional,
 } from '@/lib/data/ecosystem-store';
+import { dispatchAutomationEvent } from '@/lib/automations/engine';
 
 export async function GET() {
   const session = await getServerSession();
@@ -91,7 +92,7 @@ export async function POST(req: NextRequest) {
         const productId = String(payload.product_id || '');
         const delta = Number(payload.delta || 0);
         const reason = String(payload.reason || 'Admin stock adjustment');
-        adjustStockTransactional(
+        const resStock = adjustStockTransactional(
           db,
           productId,
           delta,
@@ -99,6 +100,16 @@ export async function POST(req: NextRequest) {
           reason,
           actor
         );
+        const prod = db.products.find((p) => p.id === productId);
+        if (prod && resStock.next <= prod.reorder_level) {
+          await dispatchAutomationEvent(db, {
+            eventType: 'LOW_STOCK_ALERT',
+            inAppRecipientId: 'sujith',
+            subject: `Low Stock Alert: ${prod.sku} (${resStock.next} left)`,
+            body: `${prod.name} reached reorder threshold (${prod.reorder_level}). Please issue a Purchase Order.`,
+            linkUrl: '/admin/purchase-orders',
+          });
+        }
         appendActivityLog(db, {
           actor_name: actor,
           action: 'adjusted_stock',
@@ -304,6 +315,14 @@ export async function POST(req: NextRequest) {
         if (proj.status === 'approved' || proj.status === 'team_assignment') {
           proj.status = 'assigned';
         }
+        await dispatchAutomationEvent(db, {
+          eventType: 'ENGINEER_ASSIGNED',
+          inAppRecipientId: member.id,
+          emailTo: member.email,
+          subject: `Project Assigned: ${proj.project_code} — ${proj.title}`,
+          body: `You have been assigned as ${role} on ${proj.title}. Target completion: ${proj.expected_completion}.`,
+          linkUrl: '/team',
+        });
         break;
       }
 
@@ -313,20 +332,121 @@ export async function POST(req: NextRequest) {
         const member = db.team_members.find(
           (m) => m.id === payload.assigned_engineer_id
         );
+        const title = String(payload.title || 'New Engineering Task');
+        const dueDate = String(payload.due_date || '2027-01-15');
         db.project_tasks.unshift({
           id: `tsk-${crypto.randomUUID().slice(0, 6)}`,
           project_id: proj.id,
           project_code: proj.project_code,
-          title: String(payload.title || 'New Engineering Task'),
+          title,
           description: String(payload.description || ''),
           assigned_engineer_id: member?.id,
           assigned_engineer_name: member?.full_name,
           priority: (payload.priority as 'low' | 'medium' | 'high') || 'medium',
           status: 'todo',
           progress_percent: 0,
-          due_date: String(payload.due_date || '2027-01-15'),
+          due_date: dueDate,
           milestone_order: db.project_tasks.length + 1,
         });
+        if (member) {
+          await dispatchAutomationEvent(db, {
+            eventType: 'TASK_ASSIGNED',
+            inAppRecipientId: member.id,
+            emailTo: member.email,
+            subject: `New Task (${proj.project_code}): ${title}`,
+            body: `Task "${title}" assigned on ${proj.title}. Due: ${dueDate}.`,
+            linkUrl: '/team',
+          });
+        }
+        break;
+      }
+
+      case 'review_application': {
+        const app = db.engineer_applications.find((a) => a.id === payload.id);
+        if (!app) throw new Error('Application not found');
+        const decision = payload.decision === 'approved' ? 'approved' : 'rejected';
+        app.status = decision;
+        app.reviewed_by = actor;
+        app.review_notes = String(payload.review_notes || '');
+
+        if (decision === 'approved') {
+          const exists = db.team_members.some(
+            (m) => m.email.toLowerCase() === app.email.toLowerCase()
+          );
+          if (!exists) {
+            const code = `ZC-0${db.team_members.length + 1}`;
+            db.team_members.push({
+              id: `tm-${crypto.randomUUID().slice(0, 6)}`,
+              member_code: code,
+              full_name: app.full_name,
+              email: app.email,
+              role_title: app.specialisation,
+              skills: app.skills,
+              expertise_summary: app.education_or_background || app.specialisation,
+              avatar_url: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80',
+              join_date: new Date().toISOString().slice(0, 10),
+              availability_status: 'available',
+              max_concurrent_assignments: 3,
+              assigned_orders_count: 0,
+              completed_orders_count: 0,
+              pending_assignments_count: 0,
+              audits_completed_count: 0,
+              achievements: ['Community Approved Engineer'],
+              performance: {
+                quality_score: 90,
+                timeliness_score: 90,
+                audit_score: 90,
+                admin_review_score: 90,
+                weighted_total: 90,
+              },
+              admin_feedback: [],
+              is_active: true,
+            });
+          }
+          await dispatchAutomationEvent(db, {
+            eventType: 'APPLICATION_APPROVED',
+            inAppRecipientId: 'sujith',
+            emailTo: app.email,
+            whatsappTo: app.phone,
+            whatsappOptIn: true,
+            subject: 'Welcome to Z-Electronics Engineering Community!',
+            body: `Hi ${app.full_name}, your application (${app.specialisation}) has been approved. Sign in at /team/login to access your engineering workspace.`,
+            linkUrl: '/team/login',
+          });
+        } else {
+          await dispatchAutomationEvent(db, {
+            eventType: 'APPLICATION_REJECTED',
+            inAppRecipientId: 'sujith',
+            emailTo: app.email,
+            subject: 'Z-Electronics Engineering Community Application Update',
+            body: `Hi ${app.full_name}, thank you for applying. ${app.review_notes || 'We will keep your profile on file for future openings.'}`,
+          });
+        }
+        break;
+      }
+
+      case 'create_payout': {
+        const proj = db.active_projects.find((p) => p.id === payload.project_id);
+        const member = db.team_members.find((m) => m.id === payload.member_id);
+        if (!proj || !member) throw new Error('Project or engineer not found');
+        db.engineer_payouts.unshift({
+          id: `pay-${crypto.randomUUID().slice(0, 6)}`,
+          payout_code: `PAY-ZE-2026-${String(db.engineer_payouts.length + 5).padStart(3, '0')}`,
+          project_id: proj.id,
+          project_code: proj.project_code,
+          member_id: member.id,
+          member_name: member.full_name,
+          milestone_title: String(payload.milestone_title || 'Milestone Delivery'),
+          amount_inr: Math.max(500, Number(payload.amount_inr || 5000)),
+          status: 'pending',
+          created_at: new Date().toISOString(),
+        });
+        break;
+      }
+
+      case 'approve_payout': {
+        const pay = db.engineer_payouts.find((p) => p.id === payload.id);
+        if (pay) pay.status = pay.status === 'pending' ? 'approved' : 'paid';
         break;
       }
 

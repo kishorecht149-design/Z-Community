@@ -11,6 +11,7 @@ interface SidebarCounts {
   lowStock: number;
   projectRequests: number;
   activeProjects: number;
+  pendingApps: number;
   allocationsPending: number;
   openTickets: number;
   pendingPOs: number;
@@ -28,6 +29,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/admin/payments': 'Payments & Revenue',
   '/admin/project-requests': 'Project Requests',
   '/admin/projects': 'Projects',
+  '/admin/applications': 'Engineer Applications',
   '/admin/team': 'Engineering Community',
   '/admin/assignments': 'Project Assignment',
   '/admin/tasks': 'Tasks & Milestones',
@@ -72,6 +74,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     lowStock: 0,
     projectRequests: 0,
     activeProjects: 0,
+    pendingApps: 0,
     allocationsPending: 0,
     openTickets: 0,
     pendingPOs: 0,
@@ -143,6 +146,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           activeProjects: projs.filter(
             (p: { status?: string }) =>
               !['completed', 'cancelled'].includes(p.status || '')
+          ).length,
+          pendingApps: (db.engineer_applications || []).filter(
+            (a: { status?: string }) => a.status === 'pending'
           ).length,
           allocationsPending: allocs.filter(
             (a: { status?: string }) => a.status === 'requested'
@@ -271,6 +277,13 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           label: 'Engineering Community',
           icon: '👥',
           count: counts.teamCount,
+        },
+        {
+          href: '/admin/applications',
+          label: 'Engineer Applications',
+          icon: '📝',
+          count: counts.pendingApps,
+          alert: counts.pendingApps > 0,
         },
         { href: '/admin/assignments', label: 'Project Assignment', icon: '📌' },
         { href: '/admin/tasks', label: 'Tasks & Milestones', icon: '✓' },
