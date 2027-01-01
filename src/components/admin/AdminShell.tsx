@@ -9,16 +9,39 @@ interface SidebarCounts {
   pendingOrders: number;
   totalProducts: number;
   lowStock: number;
+  projectRequests: number;
+  activeProjects: number;
+  allocationsPending: number;
+  openTickets: number;
+  pendingPOs: number;
   teamCount: number;
-  pendingAudits: number;
 }
 
 const ROUTE_TITLES: Record<string, string> = {
   '/admin': 'Overview',
-  '/admin/orders': 'Revenue & Orders',
-  '/admin/products': 'Products & 3D',
-  '/admin/inventory': 'Inventory & CSV',
-  '/admin/team': 'Board of Engineers',
+  '/admin/reports': 'Reports & Analytics',
+  '/admin/products': 'Products',
+  '/admin/categories': 'Categories & Brands',
+  '/admin/inventory': 'Inventory Management',
+  '/admin/orders': 'Orders',
+  '/admin/customers': 'Customers',
+  '/admin/payments': 'Payments & Revenue',
+  '/admin/project-requests': 'Project Requests',
+  '/admin/projects': 'Projects',
+  '/admin/team': 'Engineering Community',
+  '/admin/assignments': 'Project Assignment',
+  '/admin/tasks': 'Tasks & Milestones',
+  '/admin/workspace': 'Engineering Workspace',
+  '/admin/quotations': 'Quotations & Billing',
+  '/admin/allocations': 'Component Allocation',
+  '/admin/suppliers': 'Suppliers',
+  '/admin/purchase-orders': 'Purchase Orders',
+  '/admin/support': 'Support & Enquiries',
+  '/admin/promotions': 'Promotions',
+  '/admin/communications': 'Communications',
+  '/admin/permissions': 'Team & Permissions',
+  '/admin/website': 'Website Management',
+  '/admin/settings': 'Settings',
   '/admin/audits': 'Audit Approvals',
   '/admin/intelligence': 'Z-Intelligence',
   '/admin/logs': 'Immutable Logs',
@@ -27,6 +50,7 @@ const ROUTE_TITLES: Record<string, string> = {
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [apiOk, setApiOk] = useState<boolean | null>(null);
   const [lastSync, setLastSync] = useState<string>('');
@@ -38,7 +62,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   >([
     {
       role: 'assistant',
-      text: 'Z-Intelligence Admin ready. Ask about pending orders, low-stock SKUs, or Core Team workload.',
+      text: 'Z-Intelligence Admin ready. Ask about E-Commerce orders, low-stock SKUs, Engineering project requests, or component allocations.',
     },
   ]);
 
@@ -46,56 +70,93 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     pendingOrders: 0,
     totalProducts: 0,
     lowStock: 0,
+    projectRequests: 0,
+    activeProjects: 0,
+    allocationsPending: 0,
+    openTickets: 0,
+    pendingPOs: 0,
     teamCount: 0,
-    pendingAudits: 0,
   });
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('ze-admin-theme');
+      if (saved === 'light' || saved === 'dark') setTheme(saved);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    try {
+      localStorage.setItem('ze-admin-theme', next);
+    } catch {
+      // ignore
+    }
+  };
 
   const loadMeta = async () => {
     try {
-      const [hRes, oRes, pRes, tRes, aRes] = await Promise.all([
+      const [hRes, opRes] = await Promise.all([
         fetch('/api/health').catch(() => null),
-        fetch('/api/orders').catch(() => null),
-        fetch('/api/products').catch(() => null),
-        fetch('/api/team').catch(() => null),
-        fetch('/api/audits').catch(() => null),
+        fetch('/api/admin/operations').catch(() => null),
       ]);
       setApiOk(Boolean(hRes && hRes.ok));
       setLastSync(
         new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       );
 
-      const orders = oRes && oRes.ok ? await oRes.json() : [];
-      const products = pRes && pRes.ok ? await pRes.json() : [];
-      const team = tRes && tRes.ok ? await tRes.json() : [];
-      const audits = aRes && aRes.ok ? await aRes.json() : [];
+      if (opRes && opRes.ok) {
+        const db = await opRes.json();
+        const products = db.products || [];
+        const orders = db.orders || [];
+        const reqs = db.project_requests || [];
+        const projs = db.active_projects || [];
+        const allocs = db.component_allocations || [];
+        const tickets = db.support_tickets || [];
+        const pos = db.purchase_orders || [];
+        const team = db.team_members || [];
 
-      const oList = Array.isArray(orders) ? orders : orders.orders || [];
-      const pList = Array.isArray(products) ? products : products.products || [];
-      const tList = Array.isArray(team) ? team : team.members || [];
-      const aList = Array.isArray(audits) ? audits : audits.audits || [];
-
-      setCounts({
-        pendingOrders: oList.filter(
-          (o: { status?: string }) =>
-            !['delivered', 'cancelled', 'refunded'].includes(o.status || '')
-        ).length,
-        totalProducts: pList.filter(
-          (p: { is_archived?: boolean }) => !p.is_archived
-        ).length,
-        lowStock: pList.filter(
-          (p: {
-            is_archived?: boolean;
-            stock_available?: number;
-            reorder_level?: number;
-          }) =>
-            !p.is_archived &&
-            (p.stock_available ?? 0) <= (p.reorder_level ?? 0)
-        ).length,
-        teamCount: tList.length,
-        pendingAudits: aList.filter(
-          (a: { status?: string }) => a.status === 'pending_review'
-        ).length,
-      });
+        setCounts({
+          pendingOrders: orders.filter(
+            (o: { status?: string }) =>
+              !['delivered', 'cancelled', 'refunded'].includes(o.status || '')
+          ).length,
+          totalProducts: products.filter(
+            (p: { is_archived?: boolean }) => !p.is_archived
+          ).length,
+          lowStock: products.filter(
+            (p: {
+              is_archived?: boolean;
+              stock_available?: number;
+              reorder_level?: number;
+            }) =>
+              !p.is_archived &&
+              (p.stock_available ?? 0) <= (p.reorder_level ?? 0)
+          ).length,
+          projectRequests: reqs.filter(
+            (r: { status?: string }) =>
+              ['submitted', 'under_review'].includes(r.status || '')
+          ).length,
+          activeProjects: projs.filter(
+            (p: { status?: string }) =>
+              !['completed', 'cancelled'].includes(p.status || '')
+          ).length,
+          allocationsPending: allocs.filter(
+            (a: { status?: string }) => a.status === 'requested'
+          ).length,
+          openTickets: tickets.filter(
+            (t: { status?: string }) =>
+              ['open', 'in_progress'].includes(t.status || '')
+          ).length,
+          pendingPOs: pos.filter(
+            (p: { status?: string }) => p.status !== 'received' && p.status !== 'cancelled'
+          ).length,
+          teamCount: team.length,
+        });
+      }
     } catch {
       setApiOk(false);
     }
@@ -144,54 +205,127 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const generalNav = [
-    { href: '/admin', label: 'Overview', icon: '⬛' },
+  const sections: Array<{
+    title: string;
+    items: Array<{
+      href: string;
+      label: string;
+      icon: string;
+      count?: number;
+      alert?: boolean;
+    }>;
+  }> = [
     {
-      href: '/admin/orders',
-      label: 'Revenue & Orders',
-      icon: '₹',
-      count: counts.pendingOrders,
-      alert: counts.pendingOrders > 0,
+      title: 'GENERAL',
+      items: [
+        { href: '/admin', label: 'Overview', icon: '⬛' },
+        { href: '/admin/reports', label: 'Reports & Analytics', icon: '◔' },
+      ],
     },
     {
-      href: '/admin/products',
-      label: 'Products & 3D',
-      icon: '◫',
-      count: counts.totalProducts,
-      alert: false,
+      title: 'E-COMMERCE',
+      items: [
+        {
+          href: '/admin/products',
+          label: 'Products',
+          icon: '◫',
+          count: counts.totalProducts,
+        },
+        { href: '/admin/categories', label: 'Categories & Brands', icon: '◌' },
+        {
+          href: '/admin/inventory',
+          label: 'Inventory',
+          icon: '▣',
+          count: counts.lowStock,
+          alert: counts.lowStock > 0,
+        },
+        {
+          href: '/admin/orders',
+          label: 'Orders',
+          icon: '⚡',
+          count: counts.pendingOrders,
+          alert: counts.pendingOrders > 0,
+        },
+        { href: '/admin/customers', label: 'Customers', icon: '👤' },
+        { href: '/admin/payments', label: 'Payments & Revenue', icon: '₹' },
+      ],
     },
     {
-      href: '/admin/inventory',
-      label: 'Inventory & CSV',
-      icon: '◌',
-      count: counts.lowStock,
-      alert: counts.lowStock > 0,
+      title: 'ENGINEERING & PROJECTS',
+      items: [
+        {
+          href: '/admin/project-requests',
+          label: 'Project Requests',
+          icon: '📨',
+          count: counts.projectRequests,
+          alert: counts.projectRequests > 0,
+        },
+        {
+          href: '/admin/projects',
+          label: 'Projects',
+          icon: '◉',
+          count: counts.activeProjects,
+        },
+        {
+          href: '/admin/team',
+          label: 'Engineering Community',
+          icon: '👥',
+          count: counts.teamCount,
+        },
+        { href: '/admin/assignments', label: 'Project Assignment', icon: '📌' },
+        { href: '/admin/tasks', label: 'Tasks & Milestones', icon: '✓' },
+        { href: '/admin/workspace', label: 'Engineering Workspace', icon: '⌘' },
+        { href: '/admin/quotations', label: 'Quotations & Billing', icon: '◭' },
+        {
+          href: '/admin/allocations',
+          label: 'Component Allocation',
+          icon: '⛁',
+          count: counts.allocationsPending,
+          alert: counts.allocationsPending > 0,
+        },
+      ],
     },
-  ];
-
-  const opsNav = [
     {
-      href: '/admin/team',
-      label: 'Board of Engineers',
-      icon: '👥',
-      count: counts.teamCount,
-      alert: false,
+      title: 'PROCUREMENT',
+      items: [
+        { href: '/admin/suppliers', label: 'Suppliers', icon: '🏭' },
+        {
+          href: '/admin/purchase-orders',
+          label: 'Purchase Orders',
+          icon: '📦',
+          count: counts.pendingPOs,
+          alert: counts.pendingPOs > 0,
+        },
+      ],
     },
     {
-      href: '/admin/audits',
-      label: 'Audit Approvals',
-      icon: '✓',
-      count: counts.pendingAudits,
-      alert: counts.pendingAudits > 0,
+      title: 'CUSTOMER EXPERIENCE',
+      items: [
+        {
+          href: '/admin/support',
+          label: 'Support & Enquiries',
+          icon: '💬',
+          count: counts.openTickets,
+          alert: counts.openTickets > 0,
+        },
+        { href: '/admin/promotions', label: 'Promotions', icon: '★' },
+        { href: '/admin/communications', label: 'Communications', icon: '📣' },
+      ],
     },
-    { href: '/admin/intelligence', label: 'Z-Intelligence', icon: '⚡' },
-    { href: '/admin/logs', label: 'Immutable Logs', icon: '▣' },
+    {
+      title: 'ADMINISTRATION',
+      items: [
+        { href: '/admin/permissions', label: 'Team & Permissions', icon: '🛡' },
+        { href: '/admin/website', label: 'Website Management', icon: '🌐' },
+        { href: '/admin/settings', label: 'Settings', icon: '⚙' },
+      ],
+    },
   ];
 
   const pageTitle = ROUTE_TITLES[pathname] || 'Overview';
 
   return (
-    <div className="ym-admin">
+    <div className="ym-admin" data-ym-theme={theme}>
       <div
         className={`ym-sb-overlay ${sidebarOpen ? 'open' : ''}`}
         onClick={() => setSidebarOpen(false)}
@@ -207,51 +341,34 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         </div>
 
         <nav className="ym-sb-nav" aria-label="Admin Navigation">
-          <div className="ym-sb-sec">General</div>
-          {generalNav.map((item) => {
-            const active = pathname === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setSidebarOpen(false)}
-                className={`ym-sb-item ${active ? 'active' : ''}`}
-              >
-                <div className="ym-sb-il">
-                  <span className="ym-sb-icon">{item.icon}</span>
-                  <span className="ym-sb-label">{item.label}</span>
-                </div>
-                {item.count !== undefined && (
-                  <span className={`ym-sb-count ${item.alert ? 'alert' : ''}`}>
-                    {item.count}
-                  </span>
-                )}
-              </Link>
-            );
-          })}
-
-          <div className="ym-sb-sec">Operations</div>
-          {opsNav.map((item) => {
-            const active = pathname === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setSidebarOpen(false)}
-                className={`ym-sb-item ${active ? 'active' : ''}`}
-              >
-                <div className="ym-sb-il">
-                  <span className="ym-sb-icon">{item.icon}</span>
-                  <span className="ym-sb-label">{item.label}</span>
-                </div>
-                {item.count !== undefined && (
-                  <span className={`ym-sb-count ${item.alert ? 'alert' : ''}`}>
-                    {item.count}
-                  </span>
-                )}
-              </Link>
-            );
-          })}
+          {sections.map((sec) => (
+            <div key={sec.title}>
+              <div className="ym-sb-sec">{sec.title}</div>
+              {sec.items.map((item) => {
+                const active = pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setSidebarOpen(false)}
+                    className={`ym-sb-item ${active ? 'active' : ''}`}
+                  >
+                    <div className="ym-sb-il">
+                      <span className="ym-sb-icon">{item.icon}</span>
+                      <span className="ym-sb-label">{item.label}</span>
+                    </div>
+                    {item.count !== undefined && (
+                      <span
+                        className={`ym-sb-count ${item.alert ? 'alert' : ''}`}
+                      >
+                        {item.count}
+                      </span>
+                    )}
+                  </Link>
+                );
+              })}
+            </div>
+          ))}
         </nav>
 
         <div className="ym-sb-footer">
@@ -288,9 +405,17 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               3D Store
             </Link>
             <Link href="/team" className="ym-tb-btn hide-sm">
-              Team Portal
+              Engineering Portal
             </Link>
             <div className="ym-tb-user">👤 Sujith</div>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="ym-tb-btn"
+              title="Toggle Light / Dark Theme"
+            >
+              {theme === 'dark' ? '☀ Light' : '☾ Dark'}
+            </button>
             <button
               type="button"
               onClick={() => {
@@ -307,7 +432,6 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         <main className="ym-content">{children}</main>
       </div>
 
-      {/* YoungMinds Gold AI Assistant FAB */}
       <button
         type="button"
         className="ym-ai-fab"
@@ -322,7 +446,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <span className="text-xs font-bold">Z-Intelligence Admin</span>
             <button
               type="button"
-              className="text-sm text-[#888] hover:text-white cursor-pointer"
+              className="text-sm text-[#888] hover:text-current cursor-pointer"
               onClick={() => setAiOpen(false)}
             >
               ✕
@@ -343,13 +467,13 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               type="text"
               value={aiPrompt}
               onChange={(e) => setAiPrompt(e.target.value)}
-              placeholder="Ask about orders, stock, team..."
-              className="flex-1 bg-[#141516] border border-white/10 rounded-[6px] px-2.5 py-1.5 text-xs text-[#f0f0f0] outline-none"
+              placeholder="Ask about orders, stock, projects..."
+              className="flex-1 bg-[var(--bg3)] border border-[var(--border2)] rounded-[6px] px-2.5 py-1.5 text-xs text-[var(--text)] outline-none"
             />
             <button
               type="submit"
               disabled={aiBusy}
-              className="bg-[#e8c547] text-black text-xs font-bold px-3 py-1.5 rounded-[6px] cursor-pointer disabled:opacity-50"
+              className="bg-[var(--accent)] text-black text-xs font-bold px-3 py-1.5 rounded-[6px] cursor-pointer disabled:opacity-50"
             >
               {aiBusy ? '...' : 'Ask'}
             </button>

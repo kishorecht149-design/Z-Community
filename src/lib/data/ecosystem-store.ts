@@ -2,20 +2,46 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import type {
+  ActiveEngineeringProject,
   ActivityLog,
+  AdminRoleDef,
   AIRecommendation,
   Assignment,
   AuditRecord,
+  Brand,
   Category,
+  ComponentAllocation,
   CoreTeamMember,
   EngineeringProject,
+  EngineeringQuotation,
   Order,
   Product,
   ProjectRequest,
+  ProjectTask,
+  Promotion,
+  PurchaseOrder,
+  SiteSettings,
   StockMovement,
+  Supplier,
+  SupportTicket,
   TeamConversation,
   TeamMessage,
+  WorkspaceDeliverable,
 } from '@/types/ecosystem';
+import {
+  SEED_ACTIVE_PROJECTS,
+  SEED_ADMIN_ROLES,
+  SEED_ALLOCATIONS,
+  SEED_BRANDS,
+  SEED_DELIVERABLES,
+  SEED_PROJECT_TASKS,
+  SEED_PROMOTIONS,
+  SEED_PURCHASE_ORDERS,
+  SEED_QUOTATIONS,
+  SEED_SITE_SETTINGS,
+  SEED_SUPPLIERS,
+  SEED_SUPPORT_TICKETS,
+} from './admin-seed';
 import {
   SEED_ACTIVITY_LOGS,
   SEED_AI_RECOMMENDATIONS,
@@ -73,6 +99,18 @@ export interface EcosystemDatabase {
   ai_recommendations: AIRecommendation[];
   stock_movements: StockMovement[];
   processed_webhook_events: string[];
+  brands: Brand[];
+  suppliers: Supplier[];
+  purchase_orders: PurchaseOrder[];
+  promotions: Promotion[];
+  support_tickets: SupportTicket[];
+  active_projects: ActiveEngineeringProject[];
+  project_tasks: ProjectTask[];
+  quotations: EngineeringQuotation[];
+  component_allocations: ComponentAllocation[];
+  workspace_deliverables: WorkspaceDeliverable[];
+  site_settings: SiteSettings;
+  admin_roles: AdminRoleDef[];
 }
 
 const STORE_FILE = path.join('/tmp', 'z-electronics-ecosystem-db.json');
@@ -116,17 +154,45 @@ function createInitialDb(): EcosystemDatabase {
     ai_recommendations: structuredClone(SEED_AI_RECOMMENDATIONS),
     stock_movements: structuredClone(SEED_STOCK_MOVEMENTS),
     processed_webhook_events: [],
+    brands: structuredClone(SEED_BRANDS),
+    suppliers: structuredClone(SEED_SUPPLIERS),
+    purchase_orders: structuredClone(SEED_PURCHASE_ORDERS),
+    promotions: structuredClone(SEED_PROMOTIONS),
+    support_tickets: structuredClone(SEED_SUPPORT_TICKETS),
+    active_projects: structuredClone(SEED_ACTIVE_PROJECTS),
+    project_tasks: structuredClone(SEED_PROJECT_TASKS),
+    quotations: structuredClone(SEED_QUOTATIONS),
+    component_allocations: structuredClone(SEED_ALLOCATIONS),
+    workspace_deliverables: structuredClone(SEED_DELIVERABLES),
+    site_settings: structuredClone(SEED_SITE_SETTINGS),
+    admin_roles: structuredClone(SEED_ADMIN_ROLES),
   };
+}
+
+function ensureAdminCollections(db: EcosystemDatabase): EcosystemDatabase {
+  if (!db.brands) db.brands = structuredClone(SEED_BRANDS);
+  if (!db.suppliers) db.suppliers = structuredClone(SEED_SUPPLIERS);
+  if (!db.purchase_orders) db.purchase_orders = structuredClone(SEED_PURCHASE_ORDERS);
+  if (!db.promotions) db.promotions = structuredClone(SEED_PROMOTIONS);
+  if (!db.support_tickets) db.support_tickets = structuredClone(SEED_SUPPORT_TICKETS);
+  if (!db.active_projects) db.active_projects = structuredClone(SEED_ACTIVE_PROJECTS);
+  if (!db.project_tasks) db.project_tasks = structuredClone(SEED_PROJECT_TASKS);
+  if (!db.quotations) db.quotations = structuredClone(SEED_QUOTATIONS);
+  if (!db.component_allocations) db.component_allocations = structuredClone(SEED_ALLOCATIONS);
+  if (!db.workspace_deliverables) db.workspace_deliverables = structuredClone(SEED_DELIVERABLES);
+  if (!db.site_settings) db.site_settings = structuredClone(SEED_SITE_SETTINGS);
+  if (!db.admin_roles) db.admin_roles = structuredClone(SEED_ADMIN_ROLES);
+  return db;
 }
 
 let memoryDb: EcosystemDatabase | null = null;
 
 export function readDb(): EcosystemDatabase {
-  if (memoryDb) return memoryDb;
+  if (memoryDb) return ensureAdminCollections(memoryDb);
   try {
     if (fs.existsSync(STORE_FILE)) {
       const raw = fs.readFileSync(STORE_FILE, 'utf-8');
-      memoryDb = JSON.parse(raw) as EcosystemDatabase;
+      memoryDb = ensureAdminCollections(JSON.parse(raw) as EcosystemDatabase);
       return memoryDb;
     }
   } catch {

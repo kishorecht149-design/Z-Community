@@ -14,27 +14,18 @@ export default async function AdminOverviewPage() {
   }
 
   const db = readDb();
-  const totalRevenue = db.orders
-    .filter((o) => o.payment_status === 'captured')
-    .reduce((sum, o) => sum + o.total_inr, 0);
-  const pendingOrders = db.orders.filter(
-    (o) => !['delivered', 'cancelled', 'refunded'].includes(o.status)
-  ).length;
-  const completedOrders = db.orders.filter((o) =>
-    ['approved', 'shipped', 'delivered'].includes(o.status)
-  ).length;
 
   return (
     <AdminShell>
       <AdminOverviewClient
-        totalRevenue={totalRevenue}
-        totalOrders={db.orders.length}
-        pendingOrders={pendingOrders}
-        completedOrders={completedOrders}
         products={db.products}
         orders={db.orders}
         teamMembers={db.team_members}
         audits={db.audits}
+        projectRequests={db.project_requests}
+        activeProjects={db.active_projects}
+        quotations={db.quotations}
+        allocations={db.component_allocations}
       />
     </AdminShell>
   );

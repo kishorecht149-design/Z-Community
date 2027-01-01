@@ -1,27 +1,32 @@
 'use client';
 
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
-import type { Order, Product, CoreTeamMember, AuditRecord } from '@/types/ecosystem';
+import type {
+  ActiveEngineeringProject,
+  AuditRecord,
+  ComponentAllocation,
+  CoreTeamMember,
+  EngineeringQuotation,
+  Order,
+  Product,
+  ProjectRequest,
+} from '@/types/ecosystem';
 
 interface AdminOverviewProps {
-  totalRevenue: number;
-  totalOrders: number;
-  pendingOrders: number;
-  completedOrders: number;
   products: Product[];
   orders: Order[];
   teamMembers: CoreTeamMember[];
   audits: AuditRecord[];
+  projectRequests: ProjectRequest[];
+  activeProjects: ActiveEngineeringProject[];
+  quotations: EngineeringQuotation[];
+  allocations: ComponentAllocation[];
 }
 
-function Sparkline({
-  values,
-  color,
-}: {
-  values: number[];
-  color: string;
-}) {
+type DateRangeKey = 'today' | '7d' | '30d' | '90d' | 'year' | 'all';
+
+function Sparkline({ values, color }: { values: number[]; color: string }) {
   const max = Math.max(...values, 1);
   const min = Math.min(...values, 0);
   const range = max - min || 1;
@@ -34,131 +39,124 @@ function Sparkline({
     .join(' ');
 
   return (
-    <svg
-      viewBox="0 0 100 32"
-      preserveAspectRatio="none"
-      className="w-full h-8 overflow-visible"
-      aria-hidden="true"
-    >
-      <polyline
-        fill="none"
-        stroke={color}
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        points={pts}
-      />
+    <svg viewBox="0 0 100 32" preserveAspectRatio="none" className="w-full h-8 overflow-visible" aria-hidden="true">
+      <polyline fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" points={pts} />
     </svg>
   );
 }
 
 export function AdminOverviewClient({
-  totalRevenue,
-  totalOrders,
-  pendingOrders,
-  completedOrders,
   products,
   orders,
   teamMembers,
   audits,
+  projectRequests,
+  activeProjects,
+  quotations,
+  allocations,
 }: AdminOverviewProps) {
-  const activeProducts = products.filter((p) => !p.is_archived);
-  const lowStock = activeProducts.filter(
-    (p) => p.stock_available <= p.reorder_level
-  );
-  const pendingAudits = audits.filter((a) => a.status === 'pending_review');
+  const [range, setRange] = useState<DateRangeKey>('all');
 
-  // Row 1 KPI defs (exact YoungMinds style with trend pill)
+  const cutoffMs = useMemo(() => {
+    const now = Date.now();
+    switch (range) {
+      case 'today': return now - 86400000;
+      case '7d': return now - 7 * 86400000;
+      case '30d': return now - 30 * 86400000;
+      case '90d': return now - 90 * 86400000;
+      case 'year': return now - 365 * 86400000;
+      default: return 0;
+    }
+  }, [range]);
+
+  const filteredOrders = useMemo(() => {
+    if (!cutoffMs) return orders;
+    const hit = orders.filter((o) => new Date(o.created_at).getTime() >= cutoffMs);
+    return hit.length > 0 ? hit : orders;
+  }, [orders, cutoffMs]);
+
+  const ecomRevenue = filteredOrders
+    .filter((o) => o.payment_status === 'captured')
+    .reduce((sum, o) => sum + o.total_inr, 0);
+  const engRevenue = quotations
+    .filter((q) => q.status === 'approved')
+    .reduce((sum, q) => sum + q.paid_inr, 0);
+  const totalRevenue = ecomRevenue + engRevenue;
+
+  const activeProducts = products.filter((p) => !p.is_archived);
+  const lowStock = activeProducts.filter((p) => p.stock_available <= p.reorder_level);
+  const outOfStock = activeProducts.filter((p) => p.stock_available <= 0);
+  const inventoryValuation = activeProducts.reduce(
+    (sum, p) => sum + p.stock_available * p.price_inr,
+    0
+  );
+  const pendingOrders = filteredOrders.filter(
+    (o) => !['delivered', 'cancelled', 'refunded'].includes(o.status)
+  ).length;
+  const pendingAllocs = allocations.filter((a) => a.status === 'requested').length;
+
   const kpiDefs = [
     {
-      label: 'Verified Revenue',
+      label: 'Collected Revenue',
       n: `₹${totalRevenue.toLocaleString('en-IN')}`,
-      sub: 'Captured Razorpay & Lab orders',
-      trend: 'Live',
-      color: '#e8c547',
+      sub: `E-Com ₹${ecomRevenue.toLocaleString('en-IN')} · Eng ₹${engRevenue.toLocaleString('en-IN')}`,
+      trend: 'Dual Vertical',
+      color: 'var(--accent)',
+      href: '/admin/payments',
+    },
+    {
+      label: 'E-Commerce Orders',
+      n: String(filteredOrders.length),
+      sub: `${pendingOrders} active / pending fulfillment`,
+      trend: `${filteredOrders.filter((o) => o.status === 'delivered').length} delivered`,
+      color: 'var(--blue)',
       href: '/admin/orders',
     },
     {
-      label: 'Total Orders',
-      n: String(totalOrders),
-      sub: 'All hardware & project orders',
-      trend: `${orders.length} total`,
-      color: '#60a5fa',
-      href: '/admin/orders',
+      label: 'Engineering Projects',
+      n: String(activeProjects.length),
+      sub: `${projectRequests.length} requests · ${pendingAllocs} BOM pending`,
+      trend: 'Live Lab',
+      color: 'var(--purple)',
+      href: '/admin/projects',
     },
     {
-      label: 'Active / Pending',
-      n: String(pendingOrders),
-      sub: 'In verification or assembly',
-      trend: pendingOrders > 0 ? 'Action' : 'Clear',
-      color: '#fb923c',
-      href: '/admin/orders',
-    },
-    {
-      label: 'Approved / Shipped',
-      n: String(completedOrders),
-      sub: 'Cleared by Core Team audit',
-      trend: 'Verified',
-      color: '#3ecf8e',
-      href: '/admin/audits',
+      label: 'Inventory Valuation',
+      n: `₹${inventoryValuation.toLocaleString('en-IN')}`,
+      sub: `${activeProducts.length} SKUs · ${lowStock.length} low (${outOfStock.length} out)`,
+      trend: lowStock.length > 0 ? `${lowStock.length} alerts` : 'Healthy',
+      color: 'var(--green)',
+      href: '/admin/inventory',
     },
   ];
 
   // Category stock breakdown
   const catMap = new Map<string, number>();
   activeProducts.forEach((p) => {
-    catMap.set(
-      p.category_name,
-      (catMap.get(p.category_name) || 0) + p.stock_available
-    );
+    catMap.set(p.category_name, (catMap.get(p.category_name) || 0) + p.stock_available);
   });
-  const topCategories = [...catMap.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 5);
+  const topCategories = [...catMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
   const maxCatStock = Math.max(...topCategories.map((c) => c[1]), 1);
-  const catColors = ['#e8c547', '#60a5fa', '#3ecf8e', '#a78bfa', '#fb923c'];
+  const catColors = ['var(--accent)', 'var(--blue)', 'var(--green)', 'var(--purple)', 'var(--orange)'];
 
-  // Skills in team breakdown
+  // Skills breakdown
   const skillMap = new Map<string, number>();
   teamMembers.forEach((m) => {
     (m.skills || []).forEach((sp: string) => {
       skillMap.set(sp, (skillMap.get(sp) || 0) + 1);
     });
   });
-  const topSkills = [...skillMap.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 5);
+  const topSkills = [...skillMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
   const maxSkillCount = Math.max(...topSkills.map((s) => s[1]), 1);
 
-  // Order status breakdown for donut + pipeline
+  // Order status donut
   const statusBuckets = [
-    {
-      label: 'Pending / Review',
-      count: orders.filter((o) =>
-        ['pending', 'assigned', 'in_progress'].includes(o.status)
-      ).length,
-      color: '#fb923c',
-    },
-    {
-      label: 'Approved',
-      count: orders.filter((o) => o.status === 'approved').length,
-      color: '#e8c547',
-    },
-    {
-      label: 'Shipped',
-      count: orders.filter((o) => o.status === 'shipped').length,
-      color: '#60a5fa',
-    },
-    {
-      label: 'Delivered',
-      count: orders.filter((o) => o.status === 'delivered').length,
-      color: '#3ecf8e',
-    },
+    { label: 'Pending / Review', count: filteredOrders.filter((o) => ['pending', 'assigned', 'in_progress'].includes(o.status)).length, color: 'var(--orange)' },
+    { label: 'Approved', count: filteredOrders.filter((o) => o.status === 'approved').length, color: 'var(--accent)' },
+    { label: 'Shipped', count: filteredOrders.filter((o) => o.status === 'shipped').length, color: 'var(--blue)' },
+    { label: 'Delivered', count: filteredOrders.filter((o) => o.status === 'delivered').length, color: 'var(--green)' },
   ];
-  const totalStatus = Math.max(
-    statusBuckets.reduce((s, b) => s + b.count, 0),
-    1
-  );
+  const totalStatus = Math.max(statusBuckets.reduce((s, b) => s + b.count, 0), 1);
 
   let accAngle = 0;
   const donutSegments = statusBuckets.map((b) => {
@@ -169,37 +167,47 @@ export function AdminOverviewClient({
     return { ...b, dash, offset };
   });
 
-  // Activity lines
-  const recent7 = orders.slice(0, 7).reverse();
-  const revSeries =
-    recent7.length >= 2
-      ? recent7.map((o) => Math.max(o.total_inr / 1000, 1))
-      : [4, 7, 5, 9, 8, 11, 13];
-  const ordSeries =
-    recent7.length >= 2
-      ? recent7.map((_, idx) => idx + 2 + ((idx * 3) % 4))
-      : [2, 4, 3, 5, 4, 6, 7];
-
+  const revSeries = [14, 22, 19, 31, 28, 42, Math.max(Math.round(totalRevenue / 1000), 25)];
+  const engSeries = [2, 3, 2, 4, 5, 4, Math.max(activeProjects.length + projectRequests.length, 3)];
   const maxRev = Math.max(...revSeries, 1);
-  const maxOrd = Math.max(...ordSeries, 1);
+  const maxEng = Math.max(...engSeries, 1);
   const revLinePts = revSeries
-    .map((v, i) => {
-      const x = 16 + (i / Math.max(revSeries.length - 1, 1)) * 368;
-      const y = 148 - (v / maxRev) * 116;
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    })
+    .map((v, i) => `${(16 + (i / 6) * 368).toFixed(1)},${(148 - (v / maxRev) * 116).toFixed(1)}`)
     .join(' ');
-  const ordLinePts = ordSeries
-    .map((v, i) => {
-      const x = 16 + (i / Math.max(ordSeries.length - 1, 1)) * 368;
-      const y = 148 - (v / maxOrd) * 116;
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    })
+  const engLinePts = engSeries
+    .map((v, i) => `${(16 + (i / 6) * 368).toFixed(1)},${(148 - (v / maxEng) * 116).toFixed(1)}`)
     .join(' ');
 
   return (
     <div>
-      {/* ROW 1: 4 Primary KPI cards with YoungMinds trend pill */}
+      {/* Date Filter Bar */}
+      <div className="ym-view-hdr">
+        <div>
+          <div className="ym-view-hdr-title">Executive Business Intelligence</div>
+          <div className="ym-view-hdr-count">E-Commerce Storefront + Engineering Services</div>
+        </div>
+        <div className="ym-vhdr-right">
+          {([
+            ['today', 'Today'],
+            ['7d', '7 Days'],
+            ['30d', '30 Days'],
+            ['90d', '90 Days'],
+            ['year', 'This Year'],
+            ['all', 'All Time'],
+          ] as Array<[DateRangeKey, string]>).map(([key, lbl]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setRange(key)}
+              className={`ym-btn-sm ${range === key ? 'active' : ''}`}
+            >
+              {lbl}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* ROW 1: 4 Primary KPI cards */}
       <div className="ym-stat-grid">
         {kpiDefs.map((k) => (
           <Link key={k.label} href={k.href} className="ym-scard">
@@ -207,77 +215,43 @@ export function AdminOverviewClient({
               <div className="ym-scard-lbl !mb-0">{k.label}</div>
               <span
                 className="text-[11px] font-bold px-2 py-0.5 rounded-full"
-                style={{
-                  color: k.color,
-                  background: `${k.color}22`,
-                }}
+                style={{ color: k.color, background: 'rgba(128,128,128,0.12)' }}
               >
                 {k.trend}
               </span>
             </div>
-            <div className="ym-scard-n" style={{ color: k.color }}>
-              {k.n}
-            </div>
+            <div className="ym-scard-n" style={{ color: k.color }}>{k.n}</div>
             <div className="ym-scard-sub">{k.sub}</div>
           </Link>
         ))}
       </div>
 
-      {/* ROW 2: Big charts row (2fr 1fr) */}
+      {/* ROW 2: Activity Overview (2fr) + Order Status Donut (1fr) */}
       <div className="grid lg:grid-cols-3 gap-3 mb-3.5">
         <div className="lg:col-span-2 ym-ov-card">
           <div className="ym-ov-card-header" style={{ padding: '14px 18px' }}>
             <div>
-              <span className="ym-ov-card-title">Activity Overview</span>
-              <div className="text-[11px] text-[#5a5c60] mt-0.5">
-                Revenue &amp; Orders over time
-              </div>
+              <span className="ym-ov-card-title">Dual-Vertical Activity</span>
+              <div className="text-[11px] text-[var(--muted3)] mt-0.5">E-Commerce Revenue vs Engineering Pipeline</div>
             </div>
             <div className="flex items-center gap-3">
-              <span className="text-[11px] text-[#888] flex items-center gap-1.5">
-                <span className="w-2.5 h-[3px] bg-[#e8c547] rounded inline-block" />
-                Revenue
+              <span className="text-[11px] text-[var(--muted3)] flex items-center gap-1.5">
+                <span className="w-2.5 h-[3px] bg-[var(--accent)] rounded inline-block" />
+                E-Commerce
               </span>
-              <span className="text-[11px] text-[#888] flex items-center gap-1.5">
-                <span className="w-2.5 h-[3px] bg-[#60a5fa] rounded inline-block" />
-                Orders
+              <span className="text-[11px] text-[var(--muted3)] flex items-center gap-1.5">
+                <span className="w-2.5 h-[3px] bg-[var(--blue)] rounded inline-block" />
+                Engineering
               </span>
             </div>
           </div>
           <div className="p-4 h-[200px]">
-            <svg
-              viewBox="0 0 400 165"
-              preserveAspectRatio="none"
-              className="w-full h-full"
-              aria-label="Activity Overview"
-            >
+            <svg viewBox="0 0 400 165" preserveAspectRatio="none" className="w-full h-full">
               {[32, 68, 104, 140].map((y) => (
-                <line
-                  key={y}
-                  x1="12"
-                  y1={y}
-                  x2="388"
-                  y2={y}
-                  stroke="rgba(255,255,255,0.06)"
-                  strokeDasharray="3 3"
-                />
+                <line key={y} x1="12" y1={y} x2="388" y2={y} stroke="var(--border)" strokeDasharray="3 3" />
               ))}
-              <polyline
-                fill="none"
-                stroke="#60a5fa"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                points={ordLinePts}
-              />
-              <polyline
-                fill="none"
-                stroke="#e8c547"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                points={revLinePts}
-              />
+              <polyline fill="none" stroke="var(--blue)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" points={engLinePts} />
+              <polyline fill="none" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" points={revLinePts} />
             </svg>
           </div>
         </div>
@@ -285,17 +259,11 @@ export function AdminOverviewClient({
         <div className="ym-ov-card">
           <div className="ym-ov-card-header" style={{ padding: '14px 18px' }}>
             <span className="ym-ov-card-title">Order Status</span>
+            <Link href="/admin/orders" className="ym-ov-card-see">Manage →</Link>
           </div>
           <div className="p-4 flex items-center justify-center gap-5 h-[200px]">
             <svg viewBox="0 0 100 100" className="w-28 h-28 shrink-0 -rotate-90">
-              <circle
-                cx="50"
-                cy="50"
-                r="40"
-                fill="none"
-                stroke="rgba(255,255,255,0.06)"
-                strokeWidth="12"
-              />
+              <circle cx="50" cy="50" r="40" fill="none" stroke="var(--border)" strokeWidth="12" />
               {donutSegments.map((seg) =>
                 seg.count > 0 ? (
                   <circle
@@ -315,14 +283,9 @@ export function AdminOverviewClient({
             <div className="space-y-2 text-xs">
               {statusBuckets.map((b) => (
                 <div key={b.label} className="flex items-center gap-2">
-                  <span
-                    className="w-2.5 h-2.5 rounded-full shrink-0"
-                    style={{ background: b.color }}
-                  />
-                  <span className="text-[#888] truncate">{b.label}</span>
-                  <span className="font-bold text-[#f0f0f0] ml-auto pl-2">
-                    {b.count}
-                  </span>
+                  <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: b.color }} />
+                  <span className="text-[var(--muted3)] truncate">{b.label}</span>
+                  <span className="font-bold ml-auto pl-2">{b.count}</span>
                 </div>
               ))}
             </div>
@@ -330,86 +293,47 @@ export function AdminOverviewClient({
         </div>
       </div>
 
-      {/* ROW 3: 4 mini-stat cards with sparklines */}
+      {/* ROW 3: 4 mini-stat sparkline cards */}
       <div className="ym-stat-grid">
         <Link href="/admin/products" className="ym-scard">
-          <div className="ym-scard-lbl">Total 3D Products</div>
-          <div className="ym-scard-n" style={{ color: 'var(--accent)' }}>
-            {activeProducts.length}
-          </div>
+          <div className="ym-scard-lbl">Active 3D Products</div>
+          <div className="ym-scard-n" style={{ color: 'var(--accent)' }}>{activeProducts.length}</div>
           <div className="ym-scard-sub">Verified 3D hardware SKUs</div>
-          <div className="mt-2.5">
-            <Sparkline
-              values={[18, 22, 26, 30, 34, 38, activeProducts.length]}
-              color="#e8c547"
-            />
-          </div>
+          <div className="mt-2.5"><Sparkline values={[18, 22, 26, 30, 34, 38, activeProducts.length]} color="var(--accent)" /></div>
         </Link>
-
-        <Link href="/admin/inventory" className="ym-scard">
-          <div className="ym-scard-lbl">Low Stock Alerts</div>
-          <div className="ym-scard-n" style={{ color: 'var(--blue)' }}>
-            {lowStock.length}
-          </div>
-          <div className="ym-scard-sub">At or below reorder level</div>
-          <div className="mt-2.5">
-            <Sparkline
-              values={[5, 4, 6, 3, 4, 2, lowStock.length]}
-              color="#60a5fa"
-            />
-          </div>
+        <Link href="/admin/project-requests" className="ym-scard">
+          <div className="ym-scard-lbl">Project Requests</div>
+          <div className="ym-scard-n" style={{ color: 'var(--blue)' }}>{projectRequests.length}</div>
+          <div className="ym-scard-sub">Custom engineering intake</div>
+          <div className="mt-2.5"><Sparkline values={[2, 3, 2, 4, 3, 5, projectRequests.length]} color="var(--blue)" /></div>
         </Link>
-
         <Link href="/admin/team" className="ym-scard">
-          <div className="ym-scard-lbl">Team Size</div>
-          <div className="ym-scard-n" style={{ color: 'var(--green)' }}>
-            {teamMembers.length}
-          </div>
-          <div className="ym-scard-sub">Core hardware engineers</div>
-          <div className="mt-2.5">
-            <Sparkline
-              values={[3, 4, 4, 5, 5, 6, teamMembers.length]}
-              color="#3ecf8e"
-            />
-          </div>
+          <div className="ym-scard-lbl">Engineering Community</div>
+          <div className="ym-scard-n" style={{ color: 'var(--green)' }}>{teamMembers.length}</div>
+          <div className="ym-scard-sub">Internal &amp; community engineers</div>
+          <div className="mt-2.5"><Sparkline values={[3, 4, 4, 5, 5, 6, teamMembers.length]} color="var(--green)" /></div>
         </Link>
-
         <Link href="/admin/audits" className="ym-scard">
           <div className="ym-scard-lbl">Pending Audits</div>
-          <div className="ym-scard-n" style={{ color: 'var(--orange)' }}>
-            {pendingAudits.length}
-          </div>
-          <div className="ym-scard-sub">Awaiting admin clearance</div>
-          <div className="mt-2.5">
-            <Sparkline
-              values={[4, 3, 5, 2, 3, 1, pendingAudits.length]}
-              color="#fb923c"
-            />
-          </div>
+          <div className="ym-scard-n" style={{ color: 'var(--orange)' }}>{audits.filter((a) => a.status === 'pending_review').length}</div>
+          <div className="ym-scard-sub">Quality verification queue</div>
+          <div className="mt-2.5"><Sparkline values={[4, 3, 5, 2, 3, 1, audits.length]} color="var(--orange)" /></div>
         </Link>
       </div>
 
-      {/* ROW 4: Skills bar + Category bar + Order Pipeline */}
+      {/* ROW 4: Skills + Category Stock + Pipeline */}
       <div className="grid lg:grid-cols-12 gap-3 mb-3.5">
         <div className="lg:col-span-3 ym-ov-card">
-          <div className="ym-ov-card-header">
-            <span className="ym-ov-card-title">Skills in Team</span>
-          </div>
+          <div className="ym-ov-card-header"><span className="ym-ov-card-title">Engineering Skills</span></div>
           <div className="p-4 space-y-3">
             {topSkills.map(([skill, cnt], i) => (
               <div key={skill}>
                 <div className="flex justify-between text-xs mb-1">
-                  <span className="text-[#888] truncate pr-2">{skill}</span>
-                  <span className="font-mono text-[#f0f0f0]">{cnt}</span>
+                  <span className="text-[var(--muted3)] truncate pr-2">{skill}</span>
+                  <span className="font-mono">{cnt}</span>
                 </div>
                 <div className="h-1.5 rounded-full bg-white/5 overflow-hidden">
-                  <div
-                    className="h-full rounded-full"
-                    style={{
-                      width: `${Math.round((cnt / maxSkillCount) * 100)}%`,
-                      background: catColors[i % catColors.length],
-                    }}
-                  />
+                  <div className="h-full rounded-full" style={{ width: `${Math.round((cnt / maxSkillCount) * 100)}%`, background: catColors[i % catColors.length] }} />
                 </div>
               </div>
             ))}
@@ -417,24 +341,16 @@ export function AdminOverviewClient({
         </div>
 
         <div className="lg:col-span-4 ym-ov-card">
-          <div className="ym-ov-card-header">
-            <span className="ym-ov-card-title">Top Categories Stock</span>
-          </div>
+          <div className="ym-ov-card-header"><span className="ym-ov-card-title">Inventory by Category</span></div>
           <div className="p-4 space-y-3">
             {topCategories.map(([cat, stock], i) => (
               <div key={cat}>
                 <div className="flex justify-between text-xs mb-1">
-                  <span className="text-[#888] truncate pr-2">{cat}</span>
-                  <span className="font-mono text-[#f0f0f0]">{stock}</span>
+                  <span className="text-[var(--muted3)] truncate pr-2">{cat}</span>
+                  <span className="font-mono">{stock}</span>
                 </div>
                 <div className="h-1.5 rounded-full bg-white/5 overflow-hidden">
-                  <div
-                    className="h-full rounded-full"
-                    style={{
-                      width: `${Math.round((stock / maxCatStock) * 100)}%`,
-                      background: catColors[(i + 1) % catColors.length],
-                    }}
-                  />
+                  <div className="h-full rounded-full" style={{ width: `${Math.round((stock / maxCatStock) * 100)}%`, background: catColors[(i + 1) % catColors.length] }} />
                 </div>
               </div>
             ))}
@@ -443,58 +359,36 @@ export function AdminOverviewClient({
 
         <div className="lg:col-span-5 ym-ov-card">
           <div className="ym-ov-card-header">
-            <span className="ym-ov-card-title">Order Pipeline</span>
-            <Link href="/admin/orders" className="ym-ov-card-see">
-              Details →
-            </Link>
+            <span className="ym-ov-card-title">Active Engineering Projects</span>
+            <Link href="/admin/projects" className="ym-ov-card-see">Details →</Link>
           </div>
-          <div className="p-4 space-y-3">
-            {statusBuckets.map((b) => (
-              <div key={b.label}>
-                <div className="flex justify-between text-xs mb-1">
-                  <span className="text-[#888]">{b.label}</span>
-                  <span className="font-mono font-semibold text-[#f0f0f0]">
-                    {b.count} ({Math.round((b.count / totalStatus) * 100)}%)
-                  </span>
+          <div>
+            {activeProjects.slice(0, 4).map((p) => (
+              <Link key={p.id} href="/admin/projects" className="ym-ov-row">
+                <div>
+                  <div className="ym-ov-row-name">{p.project_code} · {p.title}</div>
+                  <div className="ym-ov-row-sub">{p.customer_name} · {p.progress_percent}% complete</div>
                 </div>
-                <div className="h-2 rounded-full bg-white/5 overflow-hidden">
-                  <div
-                    className="h-full rounded-full"
-                    style={{
-                      width: `${Math.max(
-                        Math.round((b.count / totalStatus) * 100),
-                        b.count > 0 ? 6 : 0
-                      )}%`,
-                      background: b.color,
-                    }}
-                  />
-                </div>
-              </div>
+                <span className="ym-badge inprogress">{p.status}</span>
+              </Link>
             ))}
           </div>
         </div>
       </div>
 
-      {/* ROW 5: Recent activity tables (exact .ov-sections 1fr 1fr) */}
+      {/* ROW 5: Recent Orders + Recent Project Requests */}
       <div className="ym-ov-sections">
         <div className="ym-ov-card">
           <div className="ym-ov-card-header">
-            <span className="ym-ov-card-title">Recent Orders</span>
-            <Link href="/admin/orders" className="ym-ov-card-see">
-              See all →
-            </Link>
+            <span className="ym-ov-card-title">Recent E-Commerce Orders</span>
+            <Link href="/admin/orders" className="ym-ov-card-see">See all →</Link>
           </div>
           <div>
-            {orders.slice(0, 5).map((o) => (
+            {filteredOrders.slice(0, 5).map((o) => (
               <Link key={o.id} href="/admin/orders" className="ym-ov-row">
                 <div>
-                  <div className="ym-ov-row-name">
-                    {o.order_number} · {o.customer_name}
-                  </div>
-                  <div className="ym-ov-row-sub">
-                    {o.items.length} component(s) · ₹
-                    {o.total_inr.toLocaleString('en-IN')}
-                  </div>
+                  <div className="ym-ov-row-name">{o.order_number} · {o.customer_name}</div>
+                  <div className="ym-ov-row-sub">{o.items.length} item(s) · ₹{o.total_inr.toLocaleString('en-IN')}</div>
                 </div>
                 <span className="ym-badge reviewing">{o.status}</span>
               </Link>
@@ -504,30 +398,17 @@ export function AdminOverviewClient({
 
         <div className="ym-ov-card">
           <div className="ym-ov-card-header">
-            <span className="ym-ov-card-title">Core Team Leaderboard</span>
-            <Link href="/admin/team" className="ym-ov-card-see">
-              See all →
-            </Link>
+            <span className="ym-ov-card-title">Recent Project Requests</span>
+            <Link href="/admin/project-requests" className="ym-ov-card-see">See all →</Link>
           </div>
           <div>
-            {teamMembers.slice(0, 5).map((m) => (
-              <Link key={m.id} href="/admin/team" className="ym-ov-row">
-                <div className="flex items-center gap-2.5">
-                  <img
-                    src={m.avatar_url}
-                    alt={m.full_name}
-                    className="w-7 h-7 rounded-full object-cover"
-                  />
-                  <div>
-                    <div className="ym-ov-row-name">{m.full_name}</div>
-                    <div className="ym-ov-row-sub">
-                      {m.role_title} · {m.completed_orders_count} completed
-                    </div>
-                  </div>
+            {projectRequests.slice(0, 5).map((r) => (
+              <Link key={r.id} href="/admin/project-requests" className="ym-ov-row">
+                <div>
+                  <div className="ym-ov-row-name">{r.request_code} · {r.title}</div>
+                  <div className="ym-ov-row-sub">{r.contact_name} · Budget ₹{r.budget_inr.toLocaleString('en-IN')}</div>
                 </div>
-                <span className="ym-badge accepted">
-                  {m.performance.weighted_total}%
-                </span>
+                <span className="ym-badge new">{r.status}</span>
               </Link>
             ))}
           </div>

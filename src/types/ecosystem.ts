@@ -265,3 +265,202 @@ export interface StockMovement {
   performed_by: string;
   created_at: string;
 }
+
+
+export interface Brand {
+  id: string;
+  name: string;
+  slug: string;
+  website: string;
+  description: string;
+  status: 'active' | 'inactive';
+}
+
+export interface Supplier {
+  id: string;
+  name: string;
+  contact_person: string;
+  email: string;
+  phone: string;
+  address: string;
+  supplied_brands: string[];
+  supplied_categories: string[];
+  payment_terms: string;
+  status: 'active' | 'inactive';
+  notes: string;
+}
+
+export interface PurchaseOrderItem {
+  product_id: string;
+  sku: string;
+  product_name: string;
+  ordered_qty: number;
+  received_qty: number;
+  unit_cost_inr: number;
+}
+
+export interface PurchaseOrder {
+  id: string;
+  po_number: string;
+  supplier_id: string;
+  supplier_name: string;
+  items: PurchaseOrderItem[];
+  total_cost_inr: number;
+  status: 'requested' | 'ordered' | 'confirmed' | 'partial_received' | 'received' | 'cancelled';
+  payment_status: 'unpaid' | 'partial' | 'paid';
+  expected_date: string;
+  created_at: string;
+}
+
+export interface Promotion {
+  id: string;
+  code: string;
+  title: string;
+  discount_type: 'percent' | 'fixed';
+  discount_value: number;
+  min_order_inr: number;
+  max_discount_inr: number;
+  scope: 'all' | 'category' | 'product';
+  usage_limit: number;
+  used_count: number;
+  expires_at: string;
+  is_active: boolean;
+}
+
+export interface SupportTicket {
+  id: string;
+  ticket_number: string;
+  customer_name: string;
+  customer_email: string;
+  ticket_type: 'enquiry' | 'complaint' | 'technical' | 'return' | 'warranty';
+  order_number?: string;
+  subject: string;
+  description: string;
+  priority: 'low' | 'medium' | 'high' | 'urgent';
+  status: 'open' | 'in_progress' | 'waiting_customer' | 'resolved' | 'closed';
+  assigned_to?: string;
+  internal_notes?: string;
+  reply?: string;
+  created_at: string;
+}
+
+export interface ActiveEngineeringProject {
+  id: string;
+  project_code: string;
+  request_id?: string;
+  title: string;
+  customer_name: string;
+  customer_email: string;
+  category: string;
+  description: string;
+  budget_inr: number;
+  status:
+    | 'approved'
+    | 'team_assignment'
+    | 'assigned'
+    | 'in_progress'
+    | 'testing'
+    | 'quality_verification'
+    | 'ready_for_delivery'
+    | 'delivered'
+    | 'completed'
+    | 'on_hold'
+    | 'cancelled';
+  priority: 'low' | 'medium' | 'high' | 'critical';
+  progress_percent: number;
+  project_manager_id?: string;
+  assigned_engineers: { member_id: string; name: string; role: string }[];
+  expected_completion: string;
+  notes: string;
+  created_at: string;
+}
+
+export interface ProjectTask {
+  id: string;
+  project_id: string;
+  project_code: string;
+  title: string;
+  description: string;
+  assigned_engineer_id?: string;
+  assigned_engineer_name?: string;
+  priority: 'low' | 'medium' | 'high';
+  status: 'todo' | 'in_progress' | 'under_review' | 'completed';
+  progress_percent: number;
+  due_date: string;
+  milestone_order: number;
+}
+
+export interface EngineeringQuotation {
+  id: string;
+  quote_number: string;
+  project_id?: string;
+  request_id?: string;
+  customer_name: string;
+  customer_email: string;
+  project_title: string;
+  development_charge_inr: number;
+  labour_charge_inr: number;
+  hardware_cost_inr: number;
+  pcb_cost_inr: number;
+  software_charge_inr: number;
+  testing_charge_inr: number;
+  tax_inr: number;
+  discount_inr: number;
+  total_inr: number;
+  paid_inr: number;
+  status: 'draft' | 'sent' | 'viewed' | 'approved' | 'rejected' | 'expired';
+  created_at: string;
+}
+
+export interface ComponentAllocation {
+  id: string;
+  allocation_code: string;
+  project_id: string;
+  project_code: string;
+  project_title: string;
+  product_id: string;
+  sku: string;
+  product_name: string;
+  requested_qty: number;
+  allocated_qty: number;
+  consumed_qty: number;
+  returned_qty: number;
+  unit_cost_inr: number;
+  status: 'requested' | 'approved' | 'allocated' | 'consumed' | 'returned' | 'rejected';
+  requested_by: string;
+  created_at: string;
+}
+
+export interface WorkspaceDeliverable {
+  id: string;
+  project_id: string;
+  project_code: string;
+  title: string;
+  file_type: 'circuit' | 'firmware' | 'pcb' | 'datasheet' | 'test_report' | 'note';
+  url_or_ref: string;
+  uploaded_by: string;
+  visibility: 'internal' | 'customer';
+  created_at: string;
+}
+
+export interface SiteSettings {
+  business_name: string;
+  tagline: string;
+  gstin: string;
+  currency: string;
+  default_gst_percent: number;
+  shipping_fee_inr: number;
+  free_shipping_above_inr: number;
+  support_email: string;
+  support_phone: string;
+  lab_address: string;
+  announcement_banner: string;
+  maintenance_mode: boolean;
+}
+
+export interface AdminRoleDef {
+  id: string;
+  name: string;
+  description: string;
+  permissions: string[];
+}
