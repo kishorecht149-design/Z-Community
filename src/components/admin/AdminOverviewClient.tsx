@@ -68,7 +68,43 @@ export function AdminOverviewClient({
   );
   const pendingAudits = audits.filter((a) => a.status === 'pending_review');
 
-  // Category stock breakdown (top 5)
+  // Row 1 KPI defs (exact YoungMinds style with trend pill)
+  const kpiDefs = [
+    {
+      label: 'Verified Revenue',
+      n: `₹${totalRevenue.toLocaleString('en-IN')}`,
+      sub: 'Captured Razorpay & Lab orders',
+      trend: 'Live',
+      color: '#e8c547',
+      href: '/admin/orders',
+    },
+    {
+      label: 'Total Orders',
+      n: String(totalOrders),
+      sub: 'All hardware & project orders',
+      trend: `${orders.length} total`,
+      color: '#60a5fa',
+      href: '/admin/orders',
+    },
+    {
+      label: 'Active / Pending',
+      n: String(pendingOrders),
+      sub: 'In verification or assembly',
+      trend: pendingOrders > 0 ? 'Action' : 'Clear',
+      color: '#fb923c',
+      href: '/admin/orders',
+    },
+    {
+      label: 'Approved / Shipped',
+      n: String(completedOrders),
+      sub: 'Cleared by Core Team audit',
+      trend: 'Verified',
+      color: '#3ecf8e',
+      href: '/admin/audits',
+    },
+  ];
+
+  // Category stock breakdown
   const catMap = new Map<string, number>();
   activeProducts.forEach((p) => {
     catMap.set(
@@ -82,7 +118,19 @@ export function AdminOverviewClient({
   const maxCatStock = Math.max(...topCategories.map((c) => c[1]), 1);
   const catColors = ['#e8c547', '#60a5fa', '#3ecf8e', '#a78bfa', '#fb923c'];
 
-  // Order status breakdown for donut
+  // Skills in team breakdown
+  const skillMap = new Map<string, number>();
+  teamMembers.forEach((m) => {
+    (m.skills || []).forEach((sp: string) => {
+      skillMap.set(sp, (skillMap.get(sp) || 0) + 1);
+    });
+  });
+  const topSkills = [...skillMap.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5);
+  const maxSkillCount = Math.max(...topSkills.map((s) => s[1]), 1);
+
+  // Order status breakdown for donut + pipeline
   const statusBuckets = [
     {
       label: 'Pending / Review',
@@ -112,7 +160,6 @@ export function AdminOverviewClient({
     1
   );
 
-  // Build SVG donut arcs
   let accAngle = 0;
   const donutSegments = statusBuckets.map((b) => {
     const frac = b.count / totalStatus;
@@ -122,7 +169,7 @@ export function AdminOverviewClient({
     return { ...b, dash, offset };
   });
 
-  // 7-point activity trend derived from orders or steady baseline
+  // Activity lines
   const recent7 = orders.slice(0, 7).reverse();
   const revSeries =
     recent7.length >= 2
@@ -151,70 +198,58 @@ export function AdminOverviewClient({
     .join(' ');
 
   return (
-    <div className="space-y-4">
-      {/* ROW 1: 4 Primary KPI Cards */}
+    <div>
+      {/* ROW 1: 4 Primary KPI cards with YoungMinds trend pill */}
       <div className="ym-stat-grid">
-        <div className="ym-scard">
-          <div className="ym-scard-lbl">Verified Revenue</div>
-          <div className="ym-scard-n" style={{ color: 'var(--accent)' }}>
-            ₹{totalRevenue.toLocaleString('en-IN')}
-          </div>
-          <div className="ym-scard-sub">Captured Razorpay &amp; Lab orders</div>
-        </div>
-
-        <div className="ym-scard">
-          <div className="ym-scard-lbl">Total Orders</div>
-          <div className="ym-scard-n" style={{ color: 'var(--blue)' }}>
-            {totalOrders}
-          </div>
-          <div className="ym-scard-sub">All hardware &amp; project orders</div>
-        </div>
-
-        <div className="ym-scard">
-          <div className="ym-scard-lbl">Active / Pending</div>
-          <div className="ym-scard-n" style={{ color: 'var(--orange)' }}>
-            {pendingOrders}
-          </div>
-          <div className="ym-scard-sub">In verification or assembly queue</div>
-        </div>
-
-        <div className="ym-scard">
-          <div className="ym-scard-lbl">Approved / Shipped</div>
-          <div className="ym-scard-n" style={{ color: 'var(--green)' }}>
-            {completedOrders}
-          </div>
-          <div className="ym-scard-sub">Cleared by Core Team audit</div>
-        </div>
+        {kpiDefs.map((k) => (
+          <Link key={k.label} href={k.href} className="ym-scard">
+            <div className="flex items-start justify-between mb-2.5">
+              <div className="ym-scard-lbl !mb-0">{k.label}</div>
+              <span
+                className="text-[11px] font-bold px-2 py-0.5 rounded-full"
+                style={{
+                  color: k.color,
+                  background: `${k.color}22`,
+                }}
+              >
+                {k.trend}
+              </span>
+            </div>
+            <div className="ym-scard-n" style={{ color: k.color }}>
+              {k.n}
+            </div>
+            <div className="ym-scard-sub">{k.sub}</div>
+          </Link>
+        ))}
       </div>
 
-      {/* ROW 2: Activity Overview (2fr) + Order Status Donut (1fr) */}
-      <div className="grid lg:grid-cols-3 gap-3">
+      {/* ROW 2: Big charts row (2fr 1fr) */}
+      <div className="grid lg:grid-cols-3 gap-3 mb-3.5">
         <div className="lg:col-span-2 ym-ov-card">
-          <div className="ym-ov-card-header">
+          <div className="ym-ov-card-header" style={{ padding: '14px 18px' }}>
             <div>
-              <div className="ym-ov-card-title">Activity Overview</div>
-              <div className="text-[11px] text-[#6c6f75] mt-0.5">
-                Order velocity &amp; verified revenue pulse
+              <span className="ym-ov-card-title">Activity Overview</span>
+              <div className="text-[11px] text-[#5a5c60] mt-0.5">
+                Revenue &amp; Orders over time
               </div>
             </div>
-            <div className="flex items-center gap-4 text-[11px] text-[#9a9da3]">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-0.5 rounded bg-[#e8c547] inline-block" />
+            <div className="flex items-center gap-3">
+              <span className="text-[11px] text-[#888] flex items-center gap-1.5">
+                <span className="w-2.5 h-[3px] bg-[#e8c547] rounded inline-block" />
                 Revenue
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-0.5 rounded bg-[#60a5fa] inline-block" />
+              <span className="text-[11px] text-[#888] flex items-center gap-1.5">
+                <span className="w-2.5 h-[3px] bg-[#60a5fa] rounded inline-block" />
                 Orders
               </span>
             </div>
           </div>
-
           <div className="p-4 h-[200px]">
             <svg
               viewBox="0 0 400 165"
               preserveAspectRatio="none"
               className="w-full h-full"
-              aria-label="Activity Overview Chart"
+              aria-label="Activity Overview"
             >
               {[32, 68, 104, 140].map((y) => (
                 <line
@@ -248,16 +283,9 @@ export function AdminOverviewClient({
         </div>
 
         <div className="ym-ov-card">
-          <div className="ym-ov-card-header">
-            <div className="ym-ov-card-title">Order Status</div>
-            <Link
-              href="/admin/orders"
-              className="text-[11px] text-[#e8c547] hover:underline"
-            >
-              View all →
-            </Link>
+          <div className="ym-ov-card-header" style={{ padding: '14px 18px' }}>
+            <span className="ym-ov-card-title">Order Status</span>
           </div>
-
           <div className="p-4 flex items-center justify-center gap-5 h-[200px]">
             <svg viewBox="0 0 100 100" className="w-28 h-28 shrink-0 -rotate-90">
               <circle
@@ -284,7 +312,6 @@ export function AdminOverviewClient({
                 ) : null
               )}
             </svg>
-
             <div className="space-y-2 text-xs">
               {statusBuckets.map((b) => (
                 <div key={b.label} className="flex items-center gap-2">
@@ -292,7 +319,7 @@ export function AdminOverviewClient({
                     className="w-2.5 h-2.5 rounded-full shrink-0"
                     style={{ background: b.color }}
                   />
-                  <span className="text-[#9a9da3] truncate">{b.label}</span>
+                  <span className="text-[#888] truncate">{b.label}</span>
                   <span className="font-bold text-[#f0f0f0] ml-auto pl-2">
                     {b.count}
                   </span>
@@ -303,74 +330,83 @@ export function AdminOverviewClient({
         </div>
       </div>
 
-      {/* ROW 3: 4 Mini-Stat Sparkline Cards */}
+      {/* ROW 3: 4 mini-stat cards with sparklines */}
       <div className="ym-stat-grid">
-        <Link href="/admin/products" className="ym-scard ym-scard-link block">
-          <div className="ym-scard-lbl">3D Products</div>
+        <Link href="/admin/products" className="ym-scard">
+          <div className="ym-scard-lbl">Total 3D Products</div>
           <div className="ym-scard-n" style={{ color: 'var(--accent)' }}>
             {activeProducts.length}
           </div>
-          <div className="ym-scard-sub">Verified 3D hardware catalogue</div>
+          <div className="ym-scard-sub">Verified 3D hardware SKUs</div>
           <div className="mt-2.5">
-            <Sparkline values={[18, 22, 26, 30, 34, 38, activeProducts.length]} color="#e8c547" />
+            <Sparkline
+              values={[18, 22, 26, 30, 34, 38, activeProducts.length]}
+              color="#e8c547"
+            />
           </div>
         </Link>
 
-        <Link href="/admin/inventory" className="ym-scard ym-scard-link block">
+        <Link href="/admin/inventory" className="ym-scard">
           <div className="ym-scard-lbl">Low Stock Alerts</div>
-          <div className="ym-scard-n" style={{ color: 'var(--red)' }}>
+          <div className="ym-scard-n" style={{ color: 'var(--blue)' }}>
             {lowStock.length}
           </div>
-          <div className="ym-scard-sub">SKUs at or below reorder threshold</div>
+          <div className="ym-scard-sub">At or below reorder level</div>
           <div className="mt-2.5">
-            <Sparkline values={[5, 4, 6, 3, 4, 2, lowStock.length]} color="#f87171" />
+            <Sparkline
+              values={[5, 4, 6, 3, 4, 2, lowStock.length]}
+              color="#60a5fa"
+            />
           </div>
         </Link>
 
-        <Link href="/admin/team" className="ym-scard ym-scard-link block">
-          <div className="ym-scard-lbl">Core Team Size</div>
+        <Link href="/admin/team" className="ym-scard">
+          <div className="ym-scard-lbl">Team Size</div>
           <div className="ym-scard-n" style={{ color: 'var(--green)' }}>
             {teamMembers.length}
           </div>
-          <div className="ym-scard-sub">Active hardware audit engineers</div>
+          <div className="ym-scard-sub">Core hardware engineers</div>
           <div className="mt-2.5">
-            <Sparkline values={[3, 4, 4, 5, 5, 6, teamMembers.length]} color="#3ecf8e" />
+            <Sparkline
+              values={[3, 4, 4, 5, 5, 6, teamMembers.length]}
+              color="#3ecf8e"
+            />
           </div>
         </Link>
 
-        <Link href="/admin/audits" className="ym-scard ym-scard-link block">
+        <Link href="/admin/audits" className="ym-scard">
           <div className="ym-scard-lbl">Pending Audits</div>
-          <div className="ym-scard-n" style={{ color: 'var(--purple)' }}>
+          <div className="ym-scard-n" style={{ color: 'var(--orange)' }}>
             {pendingAudits.length}
           </div>
-          <div className="ym-scard-sub">Awaiting admin approval</div>
+          <div className="ym-scard-sub">Awaiting admin clearance</div>
           <div className="mt-2.5">
-            <Sparkline values={[4, 3, 5, 2, 3, 1, pendingAudits.length]} color="#a78bfa" />
+            <Sparkline
+              values={[4, 3, 5, 2, 3, 1, pendingAudits.length]}
+              color="#fb923c"
+            />
           </div>
         </Link>
       </div>
 
-      {/* ROW 4: Category Breakdown + Core Team Board + Recent Feed */}
-      <div className="grid lg:grid-cols-12 gap-3">
-        {/* Category Stock Bars */}
+      {/* ROW 4: Skills bar + Category bar + Order Pipeline */}
+      <div className="grid lg:grid-cols-12 gap-3 mb-3.5">
         <div className="lg:col-span-3 ym-ov-card">
           <div className="ym-ov-card-header">
-            <div className="ym-ov-card-title">Stock by Category</div>
+            <span className="ym-ov-card-title">Skills in Team</span>
           </div>
-          <div className="p-4 space-y-3.5">
-            {topCategories.map(([cat, stock], i) => (
-              <div key={cat}>
+          <div className="p-4 space-y-3">
+            {topSkills.map(([skill, cnt], i) => (
+              <div key={skill}>
                 <div className="flex justify-between text-xs mb-1">
-                  <span className="text-[#9a9da3] truncate pr-2">{cat}</span>
-                  <span className="font-mono text-[#f0f0f0] font-medium">
-                    {stock}
-                  </span>
+                  <span className="text-[#888] truncate pr-2">{skill}</span>
+                  <span className="font-mono text-[#f0f0f0]">{cnt}</span>
                 </div>
                 <div className="h-1.5 rounded-full bg-white/5 overflow-hidden">
                   <div
                     className="h-full rounded-full"
                     style={{
-                      width: `${Math.round((stock / maxCatStock) * 100)}%`,
+                      width: `${Math.round((cnt / maxSkillCount) * 100)}%`,
                       background: catColors[i % catColors.length],
                     }}
                   />
@@ -380,93 +416,117 @@ export function AdminOverviewClient({
           </div>
         </div>
 
-        {/* Core Team Performance Leaderboard */}
         <div className="lg:col-span-4 ym-ov-card">
           <div className="ym-ov-card-header">
-            <div className="ym-ov-card-title">Board of Engineers</div>
-            <Link
-              href="/admin/team"
-              className="text-[11px] text-[#e8c547] hover:underline"
-            >
-              Manage →
-            </Link>
+            <span className="ym-ov-card-title">Top Categories Stock</span>
           </div>
-          <div className="p-3 space-y-2">
-            {teamMembers.map((m) => (
-              <div
-                key={m.id}
-                className="rounded-[8px] bg-[#1a1b1d] border border-white/5 px-3 py-2.5 flex items-center justify-between gap-3"
-              >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <img
-                    src={m.avatar_url}
-                    alt={m.full_name}
-                    className="w-8 h-8 rounded-full object-cover shrink-0 border border-white/10"
-                  />
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#f0f0f0] truncate">
-                      {m.full_name}
-                    </p>
-                    <p className="text-[11px] text-[#6c6f75] truncate">
-                      {m.role_title} · {m.completed_orders_count} done
-                    </p>
-                  </div>
+          <div className="p-4 space-y-3">
+            {topCategories.map(([cat, stock], i) => (
+              <div key={cat}>
+                <div className="flex justify-between text-xs mb-1">
+                  <span className="text-[#888] truncate pr-2">{cat}</span>
+                  <span className="font-mono text-[#f0f0f0]">{stock}</span>
                 </div>
-                <span className="text-xs font-mono font-bold text-[#3ecf8e] shrink-0">
-                  {m.performance.weighted_total}%
-                </span>
+                <div className="h-1.5 rounded-full bg-white/5 overflow-hidden">
+                  <div
+                    className="h-full rounded-full"
+                    style={{
+                      width: `${Math.round((stock / maxCatStock) * 100)}%`,
+                      background: catColors[(i + 1) % catColors.length],
+                    }}
+                  />
+                </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Recent Orders & Low-Stock Action Feed */}
         <div className="lg:col-span-5 ym-ov-card">
           <div className="ym-ov-card-header">
-            <div className="ym-ov-card-title">Recent Orders &amp; Stock Alerts</div>
-            <Link
-              href="/admin/orders"
-              className="text-[11px] text-[#e8c547] hover:underline"
-            >
-              Orders &amp; AI →
+            <span className="ym-ov-card-title">Order Pipeline</span>
+            <Link href="/admin/orders" className="ym-ov-card-see">
+              Details →
             </Link>
           </div>
-          <div className="p-3 space-y-2">
-            {orders.slice(0, 4).map((o) => (
-              <div
-                key={o.id}
-                className="rounded-[8px] bg-[#1a1b1d] border border-white/5 px-3 py-2.5 flex items-center justify-between gap-3 text-xs"
-              >
-                <div className="min-w-0">
-                  <p className="font-mono font-semibold text-[#e8c547]">
-                    {o.order_number}
-                  </p>
-                  <p className="text-[11px] text-[#9a9da3] truncate">
-                    {o.customer_name} · {o.items.length} item(s)
-                  </p>
+          <div className="p-4 space-y-3">
+            {statusBuckets.map((b) => (
+              <div key={b.label}>
+                <div className="flex justify-between text-xs mb-1">
+                  <span className="text-[#888]">{b.label}</span>
+                  <span className="font-mono font-semibold text-[#f0f0f0]">
+                    {b.count} ({Math.round((b.count / totalStatus) * 100)}%)
+                  </span>
                 </div>
-                <div className="text-right shrink-0">
-                  <p className="font-semibold text-[#f0f0f0]">
-                    ₹{o.total_inr.toLocaleString('en-IN')}
-                  </p>
-                  <p className="text-[10px] uppercase tracking-wider text-[#60a5fa]">
-                    {o.status}
-                  </p>
+                <div className="h-2 rounded-full bg-white/5 overflow-hidden">
+                  <div
+                    className="h-full rounded-full"
+                    style={{
+                      width: `${Math.max(
+                        Math.round((b.count / totalStatus) * 100),
+                        b.count > 0 ? 6 : 0
+                      )}%`,
+                      background: b.color,
+                    }}
+                  />
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </div>
 
-            {lowStock.slice(0, 3).map((p) => (
-              <Link
-                key={p.id}
-                href="/admin/inventory"
-                className="rounded-[8px] bg-[#1a1b1d] border border-[#f87171]/25 px-3 py-2 flex items-center justify-between gap-3 text-xs hover:border-[#f87171]/50 transition-colors"
-              >
-                <span className="text-[#f0f0f0] truncate">
-                  Low Stock: {p.name}
-                </span>
-                <span className="font-mono font-bold text-[#f87171] shrink-0">
-                  {p.stock_available} left
+      {/* ROW 5: Recent activity tables (exact .ov-sections 1fr 1fr) */}
+      <div className="ym-ov-sections">
+        <div className="ym-ov-card">
+          <div className="ym-ov-card-header">
+            <span className="ym-ov-card-title">Recent Orders</span>
+            <Link href="/admin/orders" className="ym-ov-card-see">
+              See all →
+            </Link>
+          </div>
+          <div>
+            {orders.slice(0, 5).map((o) => (
+              <Link key={o.id} href="/admin/orders" className="ym-ov-row">
+                <div>
+                  <div className="ym-ov-row-name">
+                    {o.order_number} · {o.customer_name}
+                  </div>
+                  <div className="ym-ov-row-sub">
+                    {o.items.length} component(s) · ₹
+                    {o.total_inr.toLocaleString('en-IN')}
+                  </div>
+                </div>
+                <span className="ym-badge reviewing">{o.status}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="ym-ov-card">
+          <div className="ym-ov-card-header">
+            <span className="ym-ov-card-title">Core Team Leaderboard</span>
+            <Link href="/admin/team" className="ym-ov-card-see">
+              See all →
+            </Link>
+          </div>
+          <div>
+            {teamMembers.slice(0, 5).map((m) => (
+              <Link key={m.id} href="/admin/team" className="ym-ov-row">
+                <div className="flex items-center gap-2.5">
+                  <img
+                    src={m.avatar_url}
+                    alt={m.full_name}
+                    className="w-7 h-7 rounded-full object-cover"
+                  />
+                  <div>
+                    <div className="ym-ov-row-name">{m.full_name}</div>
+                    <div className="ym-ov-row-sub">
+                      {m.role_title} · {m.completed_orders_count} completed
+                    </div>
+                  </div>
+                </div>
+                <span className="ym-badge accepted">
+                  {m.performance.weighted_total}%
                 </span>
               </Link>
             ))}
